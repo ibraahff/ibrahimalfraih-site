@@ -25,7 +25,7 @@ AR = lambda s: f'<span dir="rtl" lang="ar">{s}</span>'
 def footer(base):
     return f"""  <footer class="colophon">
     <img class="sig" src="{base}assets/img/signature-light.png?v=2" alt="Ibrahim Alfraih" width="246" height="59">
-    <span class="rights">© {ar.YEAR} Ibrahim Abdulrahman Alfraih. All rights reserved.</span>
+    <span class="rights">© {ar.YEAR} Ibrahim Alfraih. All rights reserved.</span>
     <ul>
       <li><a href="https://x.com/ibalfraih">X</a></li>
       <li><a href="https://www.linkedin.com/in/ibalfraih">LinkedIn</a></li>
