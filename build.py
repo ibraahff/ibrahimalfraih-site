@@ -9,7 +9,7 @@ YEAR = datetime.date.today().year
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 NAV = [
-    ("bio", "السيرة"),
+    ("bio", "نبذة"),
     ("translations", "الترجمات"),
     ("research", "الأبحاث"),
     ("talks", "المشاركات"),
@@ -63,7 +63,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219j">
+<link rel="stylesheet" href="{base}assets/style.css?v=1219k">
 <script src="{base}assets/site.js?v=1219g" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -202,7 +202,7 @@ KINDS = [("all", "الكل"), ("paper", "أوراق علمية"), ("lecture", "�
 
 PAGES = {}
 
-PAGES["bio"] = ("السيرة", "السيـــرة",
+PAGES["bio"] = ("نبذة", "نبـــذة",
     "أستاذ الدراسات الأدبية والثقافية المشارك، وعميد كلية العلوم الإنسانية والاجتماعية بجامعة الملك سعود.",
     "\n".join([
         '    <div class="with-figure">',
@@ -211,7 +211,7 @@ PAGES["bio"] = ("السيرة", "السيـــرة",
         prose("تتركز اهتماماته البحثية في الأدب السعودي المعاصر، والدراسات الثقافية والمقارنة، والترجمة، والسينما والثقافة البصرية، وله أبحاث وترجمات منشورة في هذه المجالات."),
         prose("عميد كلية العلوم الإنسانية والاجتماعية، وكان قبل ذلك وكيلها للتطوير والجودة. يرأس وحدة الأعمال فيها، ويشرف على كرسي الأدب السعودي، وأسس شبكة الدراسات الأدبية والثقافية العربية «ألسن»."),
         '      </div>',
-        '      ' + figure("../", "award-hamad", PHOTOS[0][1]),
+        '      ' + figure("../", "portrait", "إبراهيم الفريح"),
         '    </div>',
         h2("الاهتمامات البحثية", "الاهتمامـــات البحثية"),
         '    <ul class="tags"><li>الدراسات الثقافية</li><li>الأدب السعودي المعاصر</li><li>دراسات الجندر والجسد</li><li>الترجمة والدراسات المقارنة</li><li>السينما والثقافة البصرية</li></ul>',
@@ -398,7 +398,7 @@ def home():
             + ". له " + lem("talks", "ز", "talks/", "مشــاركات") + " في المؤتمرات والندوات، و"
             + lem("articles", "ح", "articles/", "مقــالات وحــوارات") + " في الصحافة.")
     right = "\n".join([
-        note("bio", "أ", "bio/", "السيرة", "دكتوراه من جامعة مانشستر عام 2018. عميد كلية العلوم الإنسانية والاجتماعية منذ 2026."),
+        note("bio", "أ", "bio/", "نبذة", "دكتوراه من جامعة مانشستر عام 2018. عميد كلية العلوم الإنسانية والاجتماعية منذ 2026."),
         note("trans", "ب", "translations/", "الترجمات", "كتابان عن الإنجليزية، نال أولهما جائزتين.",
              '<img src="assets/img/cover-rise.jpg" alt="غلاف كتاب نشأة الكتاب العربي"><img src="assets/img/cover-critique.jpg" alt="غلاف كتاب هل النقد علماني؟">'),
         note("research", "ج", "research/", "الأبحاث", "ثلاث مقالات محكمة بالإنجليزية، وفصلان في كتب، وأبحاث بالعربية."),

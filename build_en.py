@@ -6,7 +6,7 @@ import build as ar
 
 ROOT = ar.ROOT
 OUT = os.path.join(ROOT, "en")
-NAV = [("bio", "Biography"), ("translations", "Translations"), ("research", "Research"), ("talks", "Talks"),
+NAV = [("bio", "About"), ("translations", "Translations"), ("research", "Research"), ("talks", "Talks"),
        ("articles", "Essays and Interviews"), ("blog", "Blog"), ("projects", "Projects"), ("contact", "Contact")]
 WHAT = {
     "bio": "Education, appointments and awards",
@@ -51,7 +51,7 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219j">
+<link rel="stylesheet" href="{base}assets/style.css?v=1219k">
 <script src="{base}assets/site.js?v=1219g" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -164,7 +164,7 @@ assert len(TALKS) == len(ar.TALKS)
 KINDS = [("all", "All"), ("paper", "Papers"), ("lecture", "Lectures"), ("panel", "Panels"), ("chair", "Sessions chaired"), ("media", "Media")]
 
 PAGES = {}
-PAGES["bio"] = ("Biography",
+PAGES["bio"] = ("About",
     "Associate Professor of Literary and Cultural Studies, and Dean of the College of Humanities and Social Sciences at King Saud University.",
     "\n".join([
         '    <div class="with-figure">',
@@ -173,7 +173,7 @@ PAGES["bio"] = ("Biography",
         prose("His research centres on contemporary Saudi literature, cultural and comparative studies, translation, and cinema and visual culture, with published research and translations in these fields."),
         prose("He is Dean of the College of Humanities and Social Sciences, and was previously its Vice Dean for Development and Quality. He heads the college’s Business Unit, supervises the Saudi Literature Chair, and founded the Arabic Literary and Cultural Studies Network (ALCSN)."),
         '      </div>',
-        '      ' + figure("../../", "award-hamad", PHOTOS[0][1]),
+        '      ' + figure("../../", "portrait", "Ibrahim Alfraih"),
         '    </div>',
         h2("Research interests"),
         '    <ul class="tags"><li>Cultural studies</li><li>Contemporary Saudi literature</li><li>Gender and the body</li><li>Translation and comparative studies</li><li>Cinema and visual culture</li></ul>',
