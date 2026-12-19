@@ -373,7 +373,8 @@ PAGES["contact"] = ("Contact",
     "For academic invitations, lectures, and translation and publishing enquiries.",
     "\n".join([
         sijill([
-            ("Email", '<a href="mailto:ialfraih@ksu.edu.sa">' + ar.icon("mail") + 'ialfraih@ksu.edu.sa</a>'),
+            ("Academic", '<a href="mailto:ialfraih@ksu.edu.sa">' + ar.icon("mail") + 'ialfraih@ksu.edu.sa</a>'),
+            ("General", '<a href="mailto:ialfraih@gmail.com">' + ar.icon("mail") + 'ialfraih@gmail.com</a>'),
             ("X", '<a href="https://x.com/ibalfraih">' + ar.icon("x") + '@ibalfraih</a>'),
             ("LinkedIn", '<a href="https://www.linkedin.com/in/ibalfraih">' + ar.icon("linkedin") + 'linkedin.com/in/ibalfraih</a>'),
             ("Scholar", '<a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ">' + ar.icon("scholar") + 'Google Scholar</a>'),
