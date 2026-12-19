@@ -46,6 +46,7 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="alternate" hreflang="ar" href="{ar_href}">
 {ar.FONTS}
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
 <link rel="stylesheet" href="{base}assets/style.css?v=1220s">
