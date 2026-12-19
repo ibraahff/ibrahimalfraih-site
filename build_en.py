@@ -115,6 +115,7 @@ PHOTOS = [
     ("bookfair", "Riyadh International Book Fair, October 2025"),
 ]
 VIDEOS = [
+    ("kL3QoMiqeTo", "What drew the Germans to Arab culture?", "Kitab wa Mun‘ataf with Saad Albazei, alongside Ridwan al-Sayyid. Al-Thaqafiya channel, April 2025. In Arabic"),
     ("X9KpVIHDa70", "The Rise of the Arabic Book", "Lecture at Adab Café, Literary Partner programme, November 2024. In Arabic"),
     ("6jZ_wSifmQ0", "When the Arabs turned from an oral culture to a written one", "Risalat Al-Jamiah, January 2024. In Arabic"),
     ("XKYafk1bin8", "Interview on the 2023 Sheikh Hamad Award for Translation", "The award’s channel, January 2024. In Arabic"),
@@ -136,7 +137,7 @@ TALKS = [
     ("October 2025", "Saudi-Chinese literary salon. King Saud University", "panel"),
     ("September 2025", "How do international book fairs strengthen cultural tourism? Literature, Publishing and Translation Commission", "panel"),
     ("May 2025", "Ghostwriting: theory, concepts and practice. Princess Nourah bint Abdulrahman University", "lecture"),
-    ("April 2025", "The programme “Kitab wa Mun‘ataf”, Al-Thaqafiya channel", "media"),
+    ("April 2025", "What drew the Germans to Arab culture, and was their Orientalism different? Kitab wa Mun‘ataf with Saad Albazei, alongside Ridwan al-Sayyid. Al-Thaqafiya channel", "media"),
     ("February 2025", "A reading of the novel " + AR("«أنا ذئب كان»") + ". Narrative Lab, Alexandria", "lecture"),
     ("February 2025", "Academic criticism and its relation to criticism in the media. Al-Thaqafiya channel", "media"),
     ("January 2025", "The conference on Camels in Arab Culture. Al-Ekhbariya channel and Al Arabiya FM", "media"),
