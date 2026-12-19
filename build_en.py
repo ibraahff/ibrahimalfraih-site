@@ -6,12 +6,12 @@ import build as ar
 
 ROOT = ar.ROOT
 OUT = os.path.join(ROOT, "en")
-NAV = [("bio", "About"), ("translations", "Translations"), ("research", "Research"), ("talks", "Talks"),
+NAV = [("bio", "About"), ("translations", "Translations"), ("research", "Publications"), ("talks", "Talks"),
        ("articles", "Essays and Interviews"), ("blog", "Blog"), ("contact", "Contact")]  # projects hidden for now
 WHAT = {
     "bio": "Education, appointments and awards",
     "translations": "Translated books, translations for Mana and Hekmah, and a translation in preparation",
-    "research": "Journal articles and book chapters",
+    "research": "Books, journal articles and book chapters",
     "talks": "Conferences, lectures and recorded interviews",
     "articles": "Essays and press interviews",
     "blog": "His general essays, published here in Arabic",
@@ -243,9 +243,15 @@ PAGES["translations"] = ("Translations",
         ]),
     ]))
 
-PAGES["research"] = ("Research",
-    "Peer-reviewed articles and book chapters, in English and Arabic.",
+PAGES["research"] = ("Publications",
+    "Books, peer-reviewed articles and book chapters, in English and Arabic.",
     "\n".join([
+        h2("Books"),
+        '    <ul class="books">',
+        '      <li class="book"><div class="cover"><img src="../../assets/img/cover-saudi-cinema.jpg" alt="Cover of Saudi Cinema: Contexts and Modes" loading="lazy"></div>'
+        '<div><span class="title">Saudi Cinema: Contexts and Modes</span><span class="data">Editor. King Saud University Press, in Arabic: ' + AR("السينما السعودية: السياقات والأنماط") + '</span>'
+        '<span class="note">A collective volume in eight chapters; he wrote its general introduction and a chapter on the institutional transformation of Saudi cinema</span></div></li>',
+        '    </ul>',
         h2("Peer-reviewed articles in English"),
         thabat([
             ("Writing the Body: Gender and Identity in Rajaa Alem’s Khatam", "With Hessa Almufarih. Contemporary Women’s Writing, 2026", None,
@@ -263,6 +269,11 @@ PAGES["research"] = ("Research",
             ("Untranslatable: a comparative study of the approaches taken in Arabists’ English translations of al-Hariri’s Maqamat", "Journal of Human Sciences, University of Hail, issue 21, vol. 1, March 2024, pp. 193 to 204", None, None),
             ("The creative self facing the pandemic: Covid-19 in a selection of Arabic novels", "Annals of the Faculty of Arabic Language in Girga, Al-Azhar University, issue 26, 2022", None, None),
             ("Review of Beatrice Gruendler’s The Rise of the Arabic Book", "Al-Markaz: Majallat al-Dirasat al-Arabiyya, 2022, pp. 250 to 256", None, None),
+        ]),
+        h2("In preparation"),
+        thabat([
+            ("Ghostwriting: The Hidden Author and the Making of Voice in the Modern Age", "Authored book, in Arabic", None, None),
+            ("Medical Humanities at the Intersection of Arts and Culture: Arabic and Islamic Perspectives", "Co-edited volume", None, None),
         ]),
         prose('<a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ">His Google Scholar page</a>'),
     ]))
