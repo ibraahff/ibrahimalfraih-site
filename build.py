@@ -470,7 +470,6 @@ def home():
     main = f"""    <div class="title-page">
       <div class="title-text">
         <h1 class="identity rotating" aria-label="الأدب، النقد، الهوية، التراث، السينما، الفنون، الكتابة، الترجمة، الدراسات المقارنة، الإنسانيات الرقمية"><span class="pairs" aria-hidden="true"><span class="pair is-on"><b>الأدب</b> <i>·</i> <b>النقد</b></span><span class="pair"><b>الهوية</b> <i>·</i> <b>التراث</b></span><span class="pair"><b>السينما</b> <i>·</i> <b>الفنون</b></span><span class="pair"><b>الكتابة</b> <i>·</i> <b>الترجمة</b></span><span class="pair"><b>الدراسات المقارنة</b> <i>·</i> <b>الإنسانيات الرقمية</b></span></span></h1>
-        <p class="byline"><strong>إبراهيم الفريح</strong>، أستاذ الدراسات الأدبية والثقافية المشارك، جامعة الملك سعود</p>
       </div>
       <div class="prints-wrap">
         <div class="prints" aria-label="صور">
