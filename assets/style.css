@@ -310,6 +310,7 @@ h2 .kashida { color: inherit; }
 .prints [data-pos="2"] { z-index: 3; transform: translate(-1.9rem, 0.9rem) rotate(-8deg); }
 .prints [data-pos="3"] { z-index: 2; transform: translate(2.4rem, 1.5rem) rotate(10deg); }
 .prints [data-pos="4"] { z-index: 1; transform: translate(-2.3rem, 1.8rem) rotate(-12deg); }
+.prints [data-pos="5"] { z-index: 0; transform: translate(1.2rem, 2.2rem) rotate(7deg); }
 .prints:hover [data-pos="0"] { transform: rotate(-1deg) translateY(-0.4rem); box-shadow: 0 0 0 1px #1c191514, 0.8rem 1.6rem 3rem #1c191559; }
 .prints .print.fly { z-index: 6; transform: translate(-115%, -6%) rotate(-22deg); }
 .prints-hint { text-align: center; font-size: 0.82rem; color: var(--ink-soft); margin: 2.4rem 0 0; }
@@ -484,6 +485,3 @@ html[lang="en"] .title-page h1.identity { line-height: 1.1; font-size: clamp(2.2
 .title-page h1.identity span { white-space: nowrap; }
 .title-page .byline { margin: clamp(1.6rem, 4vw, 2.6rem) 0 0; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--rubric); line-height: 1.8; }
 .title-page .byline strong { color: var(--ink); font-weight: 700; }
-
-/* الصورة الشخصية مفرّغة الخلفية فوق العنوان في الواجهة */
-.title-page .portrait { display: block; width: clamp(6.5rem, 11vw, 9.5rem); height: auto; margin: 0 0 1.4rem; }

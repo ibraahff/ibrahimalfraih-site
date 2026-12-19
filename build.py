@@ -63,7 +63,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219i">
+<link rel="stylesheet" href="{base}assets/style.css?v=1219j">
 <script src="{base}assets/site.js?v=1219g" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -417,7 +417,7 @@ def home():
     cards = "\n".join(
         f'        <li><a class="print" href="talks/"><img src="assets/img/{n}.jpg" alt="" loading="lazy"><span class="date">{d}</span><span class="title">{x}</span></a></li>'
         for n, d, x in news)
-    stack = [PHOTOS[0], PHOTOS[1], PHOTOS[2], PHOTOS[4], PHOTOS[6]]
+    stack = [("portrait", "إبراهيم الفريح"), PHOTOS[0], PHOTOS[1], PHOTOS[2], PHOTOS[4], PHOTOS[6]]
     prints = "\n".join(
         f'          <button type="button" class="print" data-pos="{k}"><img src="assets/img/{n}.jpg" alt="{c}"><span class="cap">{c}</span></button>'
         for k, (n, c) in enumerate(stack))
@@ -437,7 +437,6 @@ def home():
 """
     main = f"""    <div class="title-page">
       <div class="title-text">
-        <img class="portrait" src="assets/img/portrait.png" alt="إبراهيم الفريح" width="316" height="306">
         <h1 class="identity" aria-label="الأدب، الثقافة، النقد، الترجمة"><span>الأدب <i>·</i> الثقافة</span><span>النقد <i>·</i> الترجمة</span></h1>
         <p class="byline"><strong>إبراهيم الفريح</strong>، أستاذ الدراسات الأدبية والثقافية المشارك، جامعة الملك سعود</p>
       </div>
