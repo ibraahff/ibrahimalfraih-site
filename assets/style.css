@@ -653,3 +653,8 @@ html[lang="en"] .post-card .go .q-arrow { transform: scaleX(-1); }
 .post-card:hover .go .q-arrow { transform: translateX(-0.3rem); }
 html[lang="en"] .post-card:hover .go .q-arrow { transform: scaleX(-1) translateX(-0.3rem); }
 @media (prefers-reduced-motion: reduce) { .post-card:hover .go .ink-pen { animation: none; stroke-dashoffset: 0; } }
+
+/* صفحة المقالة: عمود قراءة في وسط الصفحة */
+.post-page .page-head, .post-page .post, .post-page > .more { max-width: 46rem; margin-inline: auto; }
+.post-page .page-head .lead { max-width: none; }
+.post-page .post { font-size: 1.12rem; }

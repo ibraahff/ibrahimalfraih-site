@@ -91,7 +91,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220g">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220h">
 <script src="{base}assets/site.js?v=1220d" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -754,7 +754,7 @@ def post_page(x):
     </article>
     <p class="more"><a href="../">كل المقالات</a></p>"""
     return shell("../../", f'{x["title"]} | إبراهيم الفريح', '<a class="logo" href="../../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../../assets/img/signature.png?v=2" alt="إبراهيم الفريح" width="267" height="64"></a>',
-                 f'<ul class="sections">\n{nav}\n    </ul>', main, "inner")
+                 f'<ul class="sections">\n{nav}\n    </ul>', main, "inner post-page")
 
 
 for x in POSTS:
