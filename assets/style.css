@@ -488,3 +488,6 @@ html[lang="en"] .title-page h1.identity { line-height: 1.1; font-size: clamp(2.2
 
 /* صورة صفحة النبذة: ترتفع لتحاذي العنوان على الشاشات العريضة */
 @media (min-width: 58rem) { .with-figure .portrait-shot { margin-top: -13.5rem; } }
+/* صورة النبذة مفرّغة بلا خلفية */
+.with-figure .portrait-shot .zoom { background: none; }
+.with-figure .portrait-shot img { aspect-ratio: auto; object-fit: contain; }
