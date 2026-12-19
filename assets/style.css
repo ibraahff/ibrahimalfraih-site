@@ -679,3 +679,6 @@ html[lang="en"] .post-card:hover .go .q-arrow { transform: scaleX(-1) translateX
 .post-page .post { font-size: clamp(1.18rem, 1.1rem + 0.45vw, 1.34rem); line-height: 2.05; }
 .post-page .page-head, .post-page .post, .post-page > .more, .post-foot, .post-page .series-list { max-width: 48rem; }
 .post-page .post { font-size: clamp(1.25rem, 1.05rem + 0.55vw, 1.45rem); }
+.post-page .page-head { max-width: 64rem; }
+.post-page .page-head h1 { font-size: clamp(2rem, 3.9vw, 3.6rem); line-height: 1.45; text-wrap: balance; }
+.post-page .page-head .lead { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); margin-top: 0.6rem; }
