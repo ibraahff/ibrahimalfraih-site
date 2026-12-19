@@ -91,7 +91,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220i">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220j">
 <script src="{base}assets/site.js?v=1220d" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -790,7 +790,7 @@ def series_page():
 {items}
       </ol>
     </section>
-    <p class="more"><a href="../">كل المقالات</a></p>"""
+    <nav class="post-foot"><a href="../">العودة إلى المدونة{ARROW}</a></nav>"""
     return shell("../../", f'{SERIES["title"]} | إبراهيم الفريح', '<a class="logo" href="../../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../../assets/img/signature.png?v=2" alt="إبراهيم الفريح" width="267" height="64"></a>',
                  f'<ul class="sections">\n{nav}\n    </ul>', main, "inner post-page")
 
@@ -810,6 +810,10 @@ def post_page(x):
     if ser_text and SERIES["key"] in ser_text:
         ser_text = f'<a href="../{SERIES["slug"]}/">{ser_text}</a>'
     ser = f'\n      <p class="post-series">{ser_text}</p>' if x["series"] else ""
+    if x["series"] and SERIES["key"] in x["series"]:
+        back = f'<a href="../{SERIES["slug"]}/">رسائل «{SERIES["title"]}»{ARROW}</a><a href="../">المدونة{ARROW}</a>'
+    else:
+        back = f'<a href="../">العودة إلى المدونة{ARROW}</a>'
     sub = f'\n      <p class="lead">{x["subtitle"]}</p>' if x["subtitle"] else ""
     main = f"""    <div class="page-head">
       <p class="post-date">{x["date"]}</p>{ser}
@@ -818,7 +822,7 @@ def post_page(x):
     <article class="post">
 {body}
     </article>
-    <p class="more"><a href="../">كل المقالات</a></p>"""
+    <nav class="post-foot">{back}</nav>"""
     return shell("../../", f'{x["title"]} | إبراهيم الفريح', '<a class="logo" href="../../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../../assets/img/signature.png?v=2" alt="إبراهيم الفريح" width="267" height="64"></a>',
                  f'<ul class="sections">\n{nav}\n    </ul>', main, "inner post-page")
 

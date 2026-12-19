@@ -662,3 +662,14 @@ html[lang="en"] .post-card:hover .go .q-arrow { transform: scaleX(-1) translateX
 .post-series a:hover { color: var(--rubric); border-color: var(--rubric); }
 .post-page .series-list { max-width: 46rem; margin: clamp(2.5rem, 6vw, 4rem) auto 0; }
 .post-page .series-list h2 { margin-bottom: 1rem; }
+
+/* صفحة المقالة: رأس في الوسط، ومتن مضبوط الحافتين */
+.post-page .page-head { text-align: center; }
+.post-page .page-head .lead, .post-page .page-head h1 { margin-inline: auto; }
+.post-page .post p { text-align: justify; text-justify: inter-word; }
+.post-page .post .verse, .post-page .post .bayt { text-align: center; }
+.post-foot { max-width: 46rem; margin: clamp(2.5rem, 6vw, 4rem) auto 0; padding-top: 1.4rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 0.8rem 2.2rem; }
+.post-foot a { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--rubric); text-decoration: none; }
+.post-foot a .q-arrow { width: 1.5rem; height: 0.7rem; transition: transform .35s ease; }
+.post-foot a:hover .q-arrow { transform: translateX(-0.3rem); }
+.post-foot a:hover { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
