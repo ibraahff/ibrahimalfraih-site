@@ -673,3 +673,5 @@ html[lang="en"] .post-card:hover .go .q-arrow { transform: scaleX(-1) translateX
 .post-foot a .q-arrow { width: 1.5rem; height: 0.7rem; transition: transform .35s ease; }
 .post-foot a:hover .q-arrow { transform: translateX(-0.3rem); }
 .post-foot a:hover { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+.series-list .ord { display: block; font-family: var(--display); font-weight: 700; color: var(--rubric); font-size: 1rem; margin-bottom: 0.2rem; }
+.series-list .ord + .date { color: var(--ink-soft); }

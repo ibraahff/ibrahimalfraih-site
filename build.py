@@ -91,7 +91,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220j">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220k">
 <script src="{base}assets/site.js?v=1220d" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -772,9 +772,11 @@ def series_bayan():
 
 def series_page():
     nav = "\n".join(f'      <li><a href="../../{s}/"' + (' aria-current="page"' if s == "blog" else "") + f'>{n}</a></li>' for s, n in NAV)
+    ords = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة",
+            "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة"]
     items = "\n".join(
-        f'      <li><a href="../{x["slug"]}/"><span class="date">{x["date"]}</span><span class="title">{x["title"]}</span>'
-        + (f'<span class="sub">{x["subtitle"]}</span>' if x["subtitle"] else "") + '</a></li>' for x in series_posts())
+        f'      <li><a href="../{x["slug"]}/"><span class="ord">الرسالة {ords[k] if k < len(ords) else k + 1}</span><span class="date">{x["date"]}</span><span class="title">{x["title"]}</span>'
+        + (f'<span class="sub">{x["subtitle"]}</span>' if x["subtitle"] else "") + '</a></li>' for k, x in enumerate(series_posts()))
     main = f"""    <div class="page-head">
       <p class="post-series">سلسلة رسائل</p>
       <h1>{SERIES["title"]}</h1>
