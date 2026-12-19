@@ -244,13 +244,18 @@ PAGES["translations"] = ("Translations",
     ]))
 
 PAGES["research"] = ("Publications",
-    "Books, peer-reviewed articles and book chapters, in English and Arabic.",
+    "Books, book chapters and peer-reviewed articles, in English and Arabic.",
     "\n".join([
         h2("Books"),
         '    <ul class="books">',
         '      <li class="book"><div class="cover"><img src="../../assets/img/cover-saudi-cinema.jpg" alt="Cover of Saudi Cinema: Contexts and Modes" loading="lazy"></div>'
         '<div><span class="title">Saudi Cinema: Contexts and Modes</span><span class="data">Editor. King Saud University Press, in Arabic: ' + AR("السينما السعودية: السياقات والأنماط") + '</span>'
         '<span class="note">A collective volume in eight chapters; he wrote its general introduction and a chapter on the institutional transformation of Saudi cinema</span></div></li>',
+        '    </ul>',
+        h2("Book chapters"),
+        '    <ul class="books" dir="ltr" lang="en">',
+        '      <li class="book"><div class="cover"><img src="../../assets/img/cover-arab-women-revolutionaries.jpg" alt="" loading="lazy"></div><div><span class="title">Troubling Gender in Contemporary Saudi Women’s Fiction: Ambiguity, Embodiment, and Resistance</span><span class="data">In Radical Voices of Change: Contemporary Arab Women Revolutionaries, edited by Raad Khair Allah, 2026</span></div></li>',
+        '      <li class="book"><div class="cover"><img src="../../assets/img/cover-necessary-travel.jpg" alt="" loading="lazy"></div><div><span class="title">Blurring the Boundaries of History and Fiction: Re-imagining the Past and Re-defining the Present through the Lens of Saudi Women Novelists</span><span class="data">With Zahia Salhi. In Necessary Travel: New Area Studies and Canada in Comparative Perspective, edited by Susan Hodgett and Patrick James, 2018</span></div></li>',
         '    </ul>',
         h2("Peer-reviewed articles in English"),
         thabat([
@@ -261,12 +266,7 @@ PAGES["research"] = ("Publications",
             ("Sexuality and the Politics of the Body in Zainab Hifni’s Features", "With Zahia Salhi. Journal of Gender Studies, 2022", None,
              "https://www.tandfonline.com/doi/abs/10.1080/09589236.2020.1799766"),
         ]),
-        h2("Book chapters"),
-        thabat([
-            ("Troubling Gender in Contemporary Saudi Women’s Fiction: Ambiguity, Embodiment, and Resistance", "In Radical Voices of Change: Contemporary Arab Women Revolutionaries, edited by Raad Khair Allah, 2026", None, None),
-            ("Blurring the Boundaries of History and Fiction: Re-imagining the Past and Re-defining the Present through the Lens of Saudi Women Novelists", "With Zahia Salhi. In Necessary Travel: New Area Studies and Canada in Comparative Perspective, edited by Susan Hodgett and Patrick James, 2018", None, None),
-        ]),
-        h2("Research in Arabic"),
+        h2("Peer-reviewed articles in Arabic"),
         thabat([
             ("Untranslatable: a comparative study of the approaches taken in Arabists’ English translations of al-Hariri’s Maqamat", "Journal of Human Sciences, University of Hail, issue 21, vol. 1, March 2024, pp. 193 to 204", None, None),
             ("The creative self facing the pandemic: Covid-19 in a selection of Arabic novels", "Annals of the Faculty of Arabic Language in Girga, Al-Azhar University, issue 26, 2022", None, None),

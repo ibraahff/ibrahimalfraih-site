@@ -311,14 +311,19 @@ PAGES["translations"] = ("الترجمات", "الترجمـــات",
     ]))
 
 PAGES["research"] = ("الإنتاج العلمي", "الإنتـــاج العلمي",
-    "كتب ومقالات محكمة وفصول في كتب، بالعربية والإنجليزية.",
+    "كتب، وفصول في كتب، وأبحاث محكّمة، بالعربية والإنجليزية.",
     "\n".join([
         h2("كتب", "كتـــب"),
         '    <ul class="books">',
         book("../", "cover-saudi-cinema", "السينما السعودية: السياقات والأنماط", "تحرير. دار جامعة الملك سعود للنشر",
              "كتاب جماعي في ثمانية فصول، كتب مقدمته العامة وفصلًا عن تحولات السينما السعودية المؤسسية"),
         '    </ul>',
-        h2("مقالات محكمة بالإنجليزية", "مقـــالات محكمة بالإنجليزية"),
+        h2("فصول في كتب", "فصـــول في كتب"),
+        '    <ul class="books" dir="ltr" lang="en">',
+        '      <li class="book"><div class="cover"><img src="../assets/img/cover-arab-women-revolutionaries.jpg" alt="" loading="lazy"></div><div><span class="title">Troubling Gender in Contemporary Saudi Women’s Fiction: Ambiguity, Embodiment, and Resistance</span><span class="data">In Radical Voices of Change: Contemporary Arab Women Revolutionaries, edited by Raad Khair Allah, 2026</span></div></li>',
+        '      <li class="book"><div class="cover"><img src="../assets/img/cover-necessary-travel.jpg" alt="" loading="lazy"></div><div><span class="title">Blurring the Boundaries of History and Fiction: Re-imagining the Past and Re-defining the Present through the Lens of Saudi Women Novelists</span><span class="data">With Zahia Salhi. In Necessary Travel: New Area Studies and Canada in Comparative Perspective, edited by Susan Hodgett and Patrick James, 2018</span></div></li>',
+        '    </ul>',
+        h2("أبحاث محكّمة بالإنجليزية", "أبحـــاث محكّمة بالإنجليزية"),
         thabat([
             ("Writing the Body: Gender and Identity in Rajaa Alem’s Khatam", "With Hessa Almufarih. Contemporary Women’s Writing, 2026", None,
              "https://academic.oup.com/cww/article-abstract/doi/10.1093/cww/vpag007/8756884"),
@@ -327,12 +332,7 @@ PAGES["research"] = ("الإنتاج العلمي", "الإنتـــاج الع
             ("Sexuality and the Politics of the Body in Zainab Hifni’s Features", "With Zahia Salhi. Journal of Gender Studies, 2022", None,
              "https://www.tandfonline.com/doi/abs/10.1080/09589236.2020.1799766"),
         ], ltr=True),
-        h2("فصول في كتب", "فصـــول في كتب"),
-        thabat([
-            ("Troubling Gender in Contemporary Saudi Women’s Fiction: Ambiguity, Embodiment, and Resistance", "In Radical Voices of Change: Contemporary Arab Women Revolutionaries, edited by Raad Khair Allah, 2026", None, None),
-            ("Blurring the Boundaries of History and Fiction: Re-imagining the Past and Re-defining the Present through the Lens of Saudi Women Novelists", "With Zahia Salhi. In Necessary Travel: New Area Studies and Canada in Comparative Perspective, edited by Susan Hodgett and Patrick James, 2018", None, None),
-        ], ltr=True),
-        h2("أبحاث بالعربية", "أبحـــاث بالعربية"),
+        h2("أبحاث محكّمة بالعربية", "أبحـــاث محكّمة بالعربية"),
         thabat([
             ("عصيّ على الترجمة: دراسة مقارنة لمناهج ترجمات المستعربين الإنجليزية لمقامات الحريري", "مجلة العلوم الإنسانية، جامعة حائل، العدد 21، المجلد الأول، مارس 2024، ص 193 إلى 204", None, None),
             ("الذات المبدعة في مواجهة الجائحة: تجليات جائحة كورونا في نماذج روائية عربية", "حولية كلية اللغة العربية بجرجا، جامعة الأزهر، العدد 26، 2022", None, None),
