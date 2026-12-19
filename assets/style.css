@@ -686,3 +686,7 @@ html[lang="en"] .post-card:hover .go .q-arrow { transform: scaleX(-1) translateX
 .post-page .post-cover { max-width: 60rem; margin: clamp(1.8rem, 4vw, 2.8rem) auto clamp(2.2rem, 5vw, 3.4rem); }
 .post-page .post-cover img { display: block; width: 100%; height: auto; border-radius: 2px; box-shadow: 0 1px 0 #fff8 inset, 0 0.8rem 2rem #1c191526; }
 .post-page .post-cover { max-width: 36rem; }
+.newsletter { max-width: var(--measure); }
+.newsletter .nl-title { font-family: var(--display); font-weight: 700; font-size: 1.2rem; margin: 0 0 0.4rem; }
+.newsletter .prose { margin-bottom: 0.8rem; }
+.newsletter .nl-link .ico { margin-inline-end: 0.5em; color: var(--rubric); }

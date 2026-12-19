@@ -92,7 +92,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220s">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220sn">
 <script src="{base}assets/site.js?v=1220d" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
@@ -451,8 +451,13 @@ PAGES["contact"] = ("التواصل", "التواصـــل",
             ("ORCID", '<a href="https://orcid.org/0000-0002-1049-971X" dir="ltr" lang="en">' + icon("orcid") + '0000-0002-1049-971X</a>'),
             ("ResearchGate", '<a href="https://www.researchgate.net/profile/Ibrahim-Alfraih-3" dir="ltr" lang="en">' + icon("researchgate") + 'ResearchGate</a>'),
             ("Web of Science", '<a href="https://www.webofscience.com/wos/author/record/AFQ-8548-2022" dir="ltr" lang="en">' + icon("wos") + 'AFQ-8548-2022</a>'),
-            ("النشرة", '<a href="https://alcsn.substack.com" dir="ltr" lang="en">' + icon("substack") + 'alcsn.substack.com</a>'),
         ], "contact"),
+        h2("نشرة ألسن", "نشـــرة ألسن"),
+        '    <div class="newsletter">',
+        '      <p class="nl-title">نشرة شبكة الدراسات الأدبية والثقافية العربية (ألسن)</p>',
+        prose("نشرة بالإنجليزية تتابع الجوائز والكتب والمؤتمرات وأبرز الفرص الدولية في الدراسات الأدبية والثقافية العربية."),
+        '      <p><a class="nl-link" href="https://alcsn.substack.com" dir="ltr" lang="en">' + icon("substack") + 'alcsn.substack.com</a></p>',
+        '    </div>',
     ]))
 
 
