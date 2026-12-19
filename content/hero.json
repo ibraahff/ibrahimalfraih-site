@@ -7,13 +7,13 @@
       "question": "كيف يبدو صوت الكاتب في لغة أخرى؟",
       "highlight": "صوت الكاتب",
       "photo": "award-hamad",
-      "link_text": "ترجماته",
+      "link_text": "ترجمات",
       "link_href": "translations/",
       "en": {
         "domain": "Translation",
         "question": "What does a writer’s voice sound like in another language?",
         "highlight": "a writer’s voice",
-        "link_text": "His translations"
+        "link_text": "Translations"
       }
     },
     {
@@ -21,13 +21,13 @@
       "question": "ما الذي يقوله النص حين يصمت مؤلفه؟",
       "highlight": "يصمت مؤلفه",
       "photo": "bookfair",
-      "link_text": "أبحاثه في النقد",
+      "link_text": "كتب وأبحاث",
       "link_href": "research/",
       "en": {
         "domain": "Literature and criticism",
         "question": "What does a text say when its author falls silent?",
         "highlight": "its author falls silent",
-        "link_text": "His research"
+        "link_text": "Publications"
       }
     },
     {
@@ -49,13 +49,13 @@
       "question": "هل نحكي ما نحن عليه، أم نصير ما نحكيه؟",
       "highlight": "نصير ما نحكيه",
       "photo": "",
-      "link_text": "أبحاثه في السرد",
+      "link_text": "كتب وأبحاث",
       "link_href": "research/",
       "en": {
         "domain": "Narrative and identity",
         "question": "Do we tell what we are, or become what we tell?",
         "highlight": "become what we tell",
-        "link_text": "His research"
+        "link_text": "Publications"
       }
     },
     {
@@ -63,7 +63,7 @@
       "question": "كم من الماضي يسكن حاضرنا؟",
       "highlight": "يسكن حاضرنا",
       "photo": "camels",
-      "link_text": "مقالاته وحواراته",
+      "link_text": "مقالات وحوارات",
       "link_href": "articles/",
       "en": {
         "domain": "Heritage",
@@ -77,13 +77,13 @@
       "question": "ماذا نكتشف في أدبنا حين نقرأ أدب الآخرين؟",
       "highlight": "أدب الآخرين",
       "photo": "philosophy",
-      "link_text": "أبحاثه المقارنة",
+      "link_text": "كتب وأبحاث",
       "link_href": "research/",
       "en": {
         "domain": "Comparative studies",
         "question": "What do we discover in our literature when we read the literature of others?",
         "highlight": "the literature of others",
-        "link_text": "His research"
+        "link_text": "Publications"
       }
     },
     {
