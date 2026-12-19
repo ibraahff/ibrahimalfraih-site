@@ -811,7 +811,7 @@ def post_page(x):
     sub = f'\n      <p class="lead">{x["subtitle"]}</p>' if x["subtitle"] else ""
     main = f"""    <div class="page-head">
       <p class="post-date">{x["date"]}</p>{ser}
-      <h1>{x["title"]}</h1>{sub}
+      <h1 aria-label="{x["title"]}">{re.sub(r"ط(?=[\u0621-\u064A])", "طـ", x["title"])}</h1>{sub}
     </div>
     <article class="post">
 {body}
