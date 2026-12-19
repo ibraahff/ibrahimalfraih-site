@@ -370,7 +370,7 @@ PAGES["articles"] = ("المقالات والحوارات", "المقـــال�
             ("هل يمكن إنقاذ الجامعة بإضعافها؟ تأملات في تجربة جامعة إكستر", "7 أغسطس 2026", None, "https://x.com/ibalfraih/status/2085683881148113124"),
             ("سوق العمل بوصفه حجة مضلِّلة", "23 أبريل 2026", None, "https://x.com/ibalfraih/status/2047384740550914541"),
         ]),
-        h2("حوارات معه", "حـــوارات معه"),
+        h2("حوارات", "حـــوارات"),
         thabat([
             ('<span dir="ltr" lang="en">Writing Is Rediscovering the Tangible</span>', "حاوره أحمد الحقيل. ArabLit، أكتوبر 2026، بالإنجليزية", None,
              "https://arablit.org/2026/10/08/writing-is-rediscovering-the-tangible/"),

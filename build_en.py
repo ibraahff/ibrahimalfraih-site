@@ -300,7 +300,7 @@ PAGES["articles"] = ("Essays and Interviews",
             (AR("هل يمكن إنقاذ الجامعة بإضعافها؟ تأملات في تجربة جامعة إكستر"), "Can a university be saved by weakening it? On the University of Exeter. 7 August 2026, in Arabic", None, "https://x.com/ibalfraih/status/2085683881148113124"),
             (AR("سوق العمل بوصفه حجة مضلِّلة"), "The labour market as a misleading argument. 23 April 2026, in Arabic", None, "https://x.com/ibalfraih/status/2047384740550914541"),
         ]),
-        h2("Interviews with him"),
+        h2("Interviews"),
         thabat([
             ("Writing Is Rediscovering the Tangible", "Interviewed by Ahmed Alhokail. ArabLit, October 2026", None,
              "https://arablit.org/2026/10/08/writing-is-rediscovering-the-tangible/"),
