@@ -10,7 +10,7 @@ NAV = [("bio", "About"), ("translations", "Translations"), ("research", "Researc
        ("articles", "Essays and Interviews"), ("blog", "Blog"), ("contact", "Contact")]  # projects hidden for now
 WHAT = {
     "bio": "Education, appointments and awards",
-    "translations": "Translated books, translations for Mana and Hekmah, and work in preparation",
+    "translations": "Translated books, translations for Mana and Hekmah, and a translation in preparation",
     "research": "Journal articles and book chapters",
     "talks": "Conferences, lectures and recorded interviews",
     "articles": "Essays and press interviews",
@@ -212,7 +212,7 @@ PAGES["bio"] = ("About",
     ]))
 
 PAGES["translations"] = ("Translations",
-    "Two books translated from English into Arabic, shorter translations for the Mana and Hekmah platforms, and three books in preparation. Arabic pieces are listed under their Arabic titles.",
+    "Two books translated from English into Arabic, shorter translations for the Mana and Hekmah platforms, and a translation in preparation. Arabic pieces are listed under their Arabic titles.",
     "\n".join([
         '    <ul class="books">',
         book("../../", "cover-rise", "The Rise of the Arabic Book", "Beatrice Gruendler. Arabic edition: Dar Mana, 2022",
@@ -233,11 +233,10 @@ PAGES["translations"] = ("Translations",
             (AR("حوار مع صبا محمود: الحرية الدينية والأقليات والإسلام"), "An interview with Saba Mahmood on religious freedom, minorities and Islam. March 2016", None, None),
         ]),
         h2("In preparation"),
-        thabat([
-            ("Ghostwriting: The Hidden Author and the Making of Voice in the Modern Age", "Authored book, in Arabic", None, None),
-            ("Saudi Cinema: Contexts and Modes", "Edited scholarly volume, in Arabic", None, None),
-            ("Medical Humanities at the Intersection of Arts and Culture: Arabic and Islamic Perspectives", "Co-edited volume", None, None),
-        ]),
+        '    <ul class="books">',
+        book("../../", "cover-romanov", "Digital Humanities for Arabic and Islamic Studies: A Proposition for the Field",
+             "Maxim Romanov. Brill. Arabic translation in preparation, under the title " + AR("الإنسانيات الرقمية للدراسات العربية والإسلامية: تصور مقترح للحقل")),
+        '    </ul>',
     ]))
 
 PAGES["research"] = ("Research",
