@@ -676,3 +676,6 @@ html[lang="en"] .post-card:hover .go .q-arrow { transform: scaleX(-1) translateX
 .series-list .ord { display: block; font-family: var(--display); font-weight: 700; color: var(--rubric); font-size: 1rem; margin-bottom: 0.2rem; }
 .series-list .ord + .date { color: var(--ink-soft); }
 .post-page .page-head .post-series { margin-bottom: clamp(1.4rem, 3vw, 2.2rem); }
+.post-page .post { font-size: clamp(1.18rem, 1.1rem + 0.45vw, 1.34rem); line-height: 2.05; }
+.post-page .page-head, .post-page .post, .post-page > .more, .post-foot, .post-page .series-list { max-width: 48rem; }
+.post-page .post { font-size: clamp(1.25rem, 1.05rem + 0.55vw, 1.45rem); }
