@@ -91,7 +91,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219u">
+<link rel="stylesheet" href="{base}assets/style.css?v=1219v">
 <script src="{base}assets/site.js?v=1219h" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -352,7 +352,7 @@ PAGES["research"] = ("الإنتاج العلمي", "الإنتـــاج الع
 PAGES["talks"] = ("المشاركات", "المشاركـــات",
     "أوراق علمية ومحاضرات وجلسات حوارية ولقاءات إعلامية، من الأحدث إلى الأقدم.",
     "\n".join([
-        h2("اللقاءات والحوارات", "اللقـــاءات والحوارات"),
+        h2("صوت وصورة", "صـــوت وصورة"),
         '    <ul class="videos">',
         "\n".join(video(*v) for v in VIDEOS),
         '    </ul>',
