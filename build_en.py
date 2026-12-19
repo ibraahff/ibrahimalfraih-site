@@ -51,7 +51,7 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219h">
+<link rel="stylesheet" href="{base}assets/style.css?v=1219i">
 <script src="{base}assets/site.js?v=1219g" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -384,6 +384,7 @@ def home():
 """
     main = f"""    <div class="title-page">
       <div class="title-text">
+        <img class="portrait" src="../assets/img/portrait.png" alt="Ibrahim Alfraih" width="316" height="306">
         <h1 class="identity" aria-label="Literature, Culture, Criticism, Translation"><span>Literature <i>·</i> Culture</span><span>Criticism <i>·</i> Translation</span></h1>
         <p class="byline"><strong>Ibrahim Alfraih</strong>, Associate Professor of Literary and Cultural Studies, King Saud University</p>
       </div>
