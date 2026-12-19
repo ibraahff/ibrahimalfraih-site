@@ -115,6 +115,7 @@ PHOTOS = [
     ("bookfair", "Riyadh International Book Fair, October 2025"),
 ]
 VIDEOS = [
+    ("dvjgk2ptvWs", "Translation as another life for the text: how meaning shifts across languages", "Lecture at the Centre for Translation, Arabization and the Arabic Language, Gulf Cooperation Council Secretariat, February 2026. In Arabic"),
     ("kL3QoMiqeTo", "What drew the Germans to Arab culture?", "Kitab wa Mun‘ataf with Saad Albazei, alongside Ridwan al-Sayyid. Al-Thaqafiya channel, April 2025. In Arabic"),
     ("X9KpVIHDa70", "The Rise of the Arabic Book", "Lecture at Adab Café, Literary Partner programme, November 2024. In Arabic"),
     ("6jZ_wSifmQ0", "When the Arabs turned from an oral culture to a written one", "Risalat Al-Jamiah, January 2024. In Arabic"),
@@ -144,7 +145,8 @@ TALKS = [
     ("2025", "The Saudi novel and dialogues of self and other. Abu Dhabi International Book Fair", "paper"),
     ("November 2024", "The Rise of the Arabic Book. Literary Partner programme, Adab Café", "lecture"),
     ("November 2024", "Ghostwriting: opportunities and challenges. Baseera Cultural Club", "lecture"),
-    ("July 2024", "Language as a bridge between cultures. Radio of the Jordan Academy of Arabic", "media"),
+    ("June 2024", "Language as a bridge between cultures, with Imtinan Al-Smadi, on translation. Radio of the Jordan Academy of Arabic", "media"),
+    ("May 2024", "Tajwal programme, on 66 years since the founding of the College of Humanities and Social Sciences. Jeddah Radio", "media"),
     ("2024", "The effect of criticism labs on critical activity in the Arab world. Riyadh International Book Fair", "panel"),
     ("2024", "Linguistic challenges in Arab cinema. King Salman Global Academy for Arabic Language", "paper"),
     ("January 2024", "The image of the man in books of noble character. Ghazi Al-Gosaibi Chair for Development and Cultural Studies", "chair"),
@@ -154,7 +156,7 @@ TALKS = [
     ("December 2023", "Lecture on World Arabic Language Day. Riyadh Saudi Club", "lecture"),
     ("2023", "The tales of Naguib Mahfouz. Jeddah International Book Fair", "paper"),
     ("May 2023", "The comparative literature association, cultural management and translation. Qareb podcast", "media"),
-    ("March 2023", "Literature and translation. Bahw Al-Jamiah podcast", "media"),
+    ("March 2023", "Bahw Al-Jamiah podcast, in two parts: technology in education and his field, then translation", "media"),
     ("October 2022", "Open meeting with Professor Beatrice Gruendler, chair of Arabic Studies at Freie Universität Berlin. Department of Arabic", "chair"),
     ("December 2016", "Gendered Voices: The Politics of the Body in the Contemporary Saudi Women’s Novel. University of Freiburg, Germany", "paper"),
     ("October 2016", "The Body, Veiling and the Politics of Location in Umayma al-Khamīs’ al-Wārifa. University of Gdańsk, Poland", "paper"),
@@ -284,10 +286,16 @@ PAGES["research"] = ("Publications",
 PAGES["talks"] = ("Talks",
     "Papers, lectures, panels and media interviews, newest first. Titles of Arabic-language talks are given in translation.",
     "\n".join([
-        h2("Recorded interviews"),
+        h2("Interviews and conversations"),
         '    <ul class="videos">',
         "\n".join(video(*v) for v in VIDEOS),
         '    </ul>',
+        thabat([
+            ("Language as a bridge between cultures, with Imtinan Al-Smadi, on translation", "Radio of the Jordan Academy of Arabic, June 2024. In Arabic", None, "https://facebook.com/share/v/LBGLWM1GbpgxHaCQ/"),
+            ("Tajwal: 66 years of the College of Humanities and Social Sciences", "Jeddah Radio, May 2024 (clip on the station’s X account). In Arabic", None, "https://x.com/Jeddah_Radio/status/1788222808645910830"),
+            ("Bahw Al-Jamiah podcast, part 1: technology in education and his field", "March 2023. In Arabic", None, "https://on.soundcloud.com/MMxPDU8ZhF"),
+            ("Bahw Al-Jamiah podcast, part 2: translation", "March 2023. In Arabic", None, "https://soundcloud.com/maher-team/cr8xgjo3ejgy"),
+        ]),
         h2("Record of talks"),
         '    <div class="filter" role="group" aria-label="Filter talks">'
         + "".join('<button type="button" data-filter="%s" aria-pressed="%s">%s</button>' % (k, "true" if k == "all" else "false", n) for k, n in KINDS)
