@@ -91,8 +91,8 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220c">
-<script src="{base}assets/site.js?v=1219i" defer></script>
+<link rel="stylesheet" href="{base}assets/style.css?v=1220f">
+<script src="{base}assets/site.js?v=1220d" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
 {before}<div class="sheet">
@@ -454,6 +454,64 @@ PAGES["contact"] = ("التواصل", "التواصـــل",
     ]))
 
 
+
+# القسم الافتتاحي: أسئلة تشغله، تُحرَّر من content/hero.json
+import json
+HERO = json.load(open(os.path.join(ROOT, "content", "hero.json"), encoding="utf-8"))
+INK_SHAPE = "M299,8.2 C252,12.4 172,17.2 106,16.9 C63,16.6 31,11.9 2,3.4 C28,13.6 60,22.4 105,24.1 C172,26 252,19.6 299,10.1 Z"
+INK_PEN = "M299,9.1 C252,16 172,21.6 105,20.5 C62,19.6 30,13 2,3.4"
+
+
+def ink(k):
+    return (f'<svg class="ink" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+            f'<defs><mask id="ink-{k}" maskUnits="userSpaceOnUse" x="-10" y="-10" width="320" height="44">'
+            f'<path class="ink-pen" d="{INK_PEN}" pathLength="1" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/></mask></defs>'
+            f'<path d="{INK_SHAPE}" fill="currentColor" mask="url(#ink-{k})"/></svg>')
+
+
+ARROW = ('<svg class="q-arrow" viewBox="0 0 26 12" aria-hidden="true" focusable="false">'
+         '<path d="M25 6H1.6M6.2 1.4 1.6 6l4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+PAUSE = '<svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2v8M8.5 2v8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
+PLAY = '<svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2 9.5 6l-6 3.8z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>'
+
+
+def hero_block(lang="ar", name="إبراهيم الفريح"):
+    is_ar = lang == "ar"
+    qs = []
+    for k, q in enumerate(HERO["questions"]):
+        t = q if is_ar else dict(q, **q["en"])
+        text = t["question"]
+        hl = t["highlight"]
+        if hl in text:
+            text = text.replace(hl, '<span class="hl">' + hl + ink(lang + str(k)) + '</span>', 1)
+        on = k == 0
+        cls = "q is-on" if on else "q"
+        hid = "" if on else ' aria-hidden="true"'
+        tab = "" if on else ' tabindex="-1"'
+        qs.append(
+            f'          <article class="{cls}" data-photo="{q.get("photo", "")}"{hid}>\n'
+            f'            <p class="q-domain"><span>{t["domain"]}</span></p>\n'
+            f'            <p class="q-text">{text}</p>\n'
+            f'            <a class="q-link" href="{q["link_href"]}"{tab}>{t["link_text"]}{ARROW}</a>\n'
+            f'          </article>')
+    n = len(qs)
+    if is_ar:
+        lab = ("أسئلة تشغله", "السؤال السابق", "السؤال التالي", "إيقاف التنقل التلقائي", "→", "←")
+    else:
+        lab = ("Questions he works on", "Previous question", "Next question", "Pause automatic rotation", "←", "→")
+    interval = int(float(HERO.get("interval_seconds", 8)) * 1000)
+    return (f'        <h1 class="vh">{name}</h1>\n'
+            f'        <div class="qs" data-interval="{interval}" aria-roledescription="carousel" aria-label="{lab[0]}">\n'
+            f'          <div class="qs-stage">\n' + "\n".join(qs) + '\n          </div>\n'
+            f'          <div class="qs-ctrl">\n'
+            f'            <button type="button" class="qs-prev" aria-label="{lab[1]}">{lab[4]}</button>\n'
+            f'            <button type="button" class="qs-pause" aria-label="{lab[3]}" aria-pressed="false">{PAUSE}{PLAY}</button>\n'
+            f'            <button type="button" class="qs-next" aria-label="{lab[2]}">{lab[5]}</button>\n'
+            f'            <span class="qs-count" aria-hidden="true"><b>1</b> / {n}</span>\n'
+            f'          </div>\n'
+            f'        </div>')
+
+
 def home():
     nav = "\n".join(f'      <li><a href="{s}/">{n}</a></li>' for s, n in NAV)
 
@@ -492,9 +550,9 @@ def home():
     cards = "\n".join(
         f'        <li><a class="print" href="talks/"><img src="assets/img/{n}.jpg" alt="" loading="lazy"><span class="date">{d}</span><span class="title">{x}</span></a></li>'
         for n, d, x in news)
-    stack = [PHOTOS[0], PHOTOS[1], PHOTOS[2], PHOTOS[4], PHOTOS[6]]
+    stack = list(PHOTOS)
     prints = "\n".join(
-        f'          <button type="button" class="print" data-pos="{k}"><img src="assets/img/{n}.jpg" alt="{c}"><span class="cap">{c}</span></button>'
+        f'          <button type="button" class="print" data-pos="{k}" data-key="{n}"><img src="assets/img/{n}.jpg" alt="{c}"><span class="cap">{c}</span></button>'
         for k, (n, c) in enumerate(stack))
     fihris = "\n".join(
         f'        <li><a href="{s}/"><span class="dot" aria-hidden="true"></span><span class="name">{n}</span><span class="what">{WHAT[s]}</span></a></li>'
@@ -512,7 +570,7 @@ def home():
 """
     main = f"""    <div class="title-page">
       <div class="title-text">
-        <h1 class="identity rotating" aria-label="الأدب، النقد، الهوية، التراث، السينما، الفنون، الكتابة، الترجمة، الدراسات الثقافية، الدراسات المقارنة، الإنسانيات الرقمية"><span class="pairs" aria-hidden="true"><span class="pair is-on"><b>الأدب</b> <i>∵</i> <b>النقد</b></span><span class="pair"><b>الهوية</b> <i>∵</i> <b>التراث</b></span><span class="pair"><b>السينما</b> <i>∵</i> <b>الفنون</b></span><span class="pair"><b>الكتابة</b> <i>∵</i> <b>الترجمة</b></span><span class="pair"><b>الدراسات الثقافية</b><i class="stack">∵</i><b>الدراسات المقارنة</b><i class="stack">∵</i><b>الإنسانيات الرقمية</b></span></span></h1>
+{hero_block("ar")}
       </div>
       <div class="prints-wrap">
         <div class="prints" aria-label="صور">

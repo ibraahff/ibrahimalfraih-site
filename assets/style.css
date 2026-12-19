@@ -598,3 +598,47 @@ html[lang="en"] .latest-track .title { font-weight: 500; font-size: 1.15rem; lin
 .safha .latest-nav .all { color: var(--touch-light); }
 @media (max-width: 40rem) { .safha .latest-track li { border-inline-start-color: transparent; } }
 .safha.safha-latest { padding-top: clamp(2.2rem, 4.5vw, 3.6rem); padding-bottom: clamp(2.6rem, 5vw, 4.2rem); }
+
+/* ===== القسم الافتتاحي: أسئلة تشغله ===== */
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.prints [data-pos="6"] { z-index: 0; transform: translate(-1.4rem, 2.4rem) rotate(-5deg); }
+.qs { width: 100%; }
+.qs-stage { display: grid; }
+.q { grid-area: 1 / 1; align-self: start; opacity: 0; visibility: hidden; transition: opacity 0.9s ease, visibility 0s linear 0.9s; }
+.q.is-on { opacity: 1; visibility: visible; transition: opacity 0.9s ease 0.15s, visibility 0s; }
+.q-domain { margin: 0 0 1.1rem; display: flex; align-items: center; gap: 0.75rem; color: var(--rubric); font-size: clamp(0.95rem, 1.2vw, 1.05rem); }
+.q-domain::after { content: ""; display: block; width: 2.4rem; height: 1px; background: var(--rubric); opacity: 0.85; }
+.q-text { margin: 0; max-width: 17em; font-family: var(--display); font-weight: 700; color: var(--ink);
+  font-size: clamp(1.85rem, 3.4vw, 3rem); line-height: 1.6; text-wrap: balance; }
+html[lang="en"] .q-text { font-weight: 500; line-height: 1.3; max-width: 15em; font-size: clamp(1.8rem, 3.2vw, 2.8rem); }
+.hl { position: relative; white-space: nowrap; }
+.hl .ink { position: absolute; inset-inline: -0.06em; width: calc(100% + 0.12em); top: calc(100% - 0.12em); height: 0.34em; color: var(--rubric); overflow: visible; pointer-events: none; }
+html[lang="en"] .hl .ink { top: calc(100% - 0.02em); height: 0.3em; transform: scaleX(-1); }
+.ink-pen { stroke-dasharray: 1 1.02; stroke-dashoffset: 1.01; }
+.q.is-on .ink-pen { animation: pen 0.8s cubic-bezier(.55, .05, .35, 1) 0.55s forwards; }
+@keyframes pen { to { stroke-dashoffset: 0; } }
+.q-link { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.5rem; color: var(--rubric); text-decoration: none; font-size: 1rem; }
+.q-link .q-arrow { width: 1.6rem; height: 0.75rem; transition: transform 0.35s ease; }
+html[lang="en"] .q-link .q-arrow { transform: scaleX(-1); }
+.q-link:hover .q-arrow, .q-link:focus-visible .q-arrow { transform: translateX(-0.3rem); }
+html[lang="en"] .q-link:hover .q-arrow, html[lang="en"] .q-link:focus-visible .q-arrow { transform: scaleX(-1) translateX(-0.3rem); }
+.q-link:hover, .q-link:focus-visible { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+.qs-ctrl { display: flex; align-items: center; gap: 0.35rem; margin-top: clamp(1.8rem, 3.5vw, 2.6rem); }
+.qs-ctrl button { font: inherit; font-size: 0.95rem; line-height: 1; width: 1.9rem; height: 1.9rem; display: inline-grid; place-items: center; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: none; color: var(--ink-soft); cursor: pointer; transition: border-color .3s, color .3s; }
+.qs-ctrl button:hover, .qs-ctrl button:focus-visible { border-color: var(--rubric); color: var(--rubric); }
+.qs-ctrl svg { width: 0.7rem; height: 0.7rem; }
+.qs-ctrl .i-play { display: none; }
+.qs-ctrl .qs-pause[aria-pressed="true"] .i-pause { display: none; }
+.qs-ctrl .qs-pause[aria-pressed="true"] .i-play { display: block; }
+html[dir="rtl"] .qs-ctrl .i-play, html[lang="ar"] .qs-ctrl .i-play { transform: scaleX(-1); }
+.qs-count { margin-inline-start: 0.7rem; font-size: 0.82rem; color: var(--ink-soft); letter-spacing: 0.05em; }
+.qs-count b { font-weight: 400; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .q, .q.is-on { transition: opacity 0.3s linear, visibility 0s; }
+  .ink-pen, .q.is-on .ink-pen { animation: none; stroke-dashoffset: 0; }
+}
+.hl .ink { left: -0.08em; right: -0.08em; inset-inline: auto; width: auto; top: calc(100% - 0.18em); height: 0.42em; }
+.hl .ink { left: -0.08em; right: -0.08em; }
+html[lang="en"] .hl .ink { top: calc(100% - 0.06em); height: 0.36em; }
+.hl .ink { left: -0.08em; right: auto; width: calc(100% + 0.16em); top: calc(100% - 0.05em); }
+html[lang="en"] .hl .ink { top: calc(100% - 0.02em); }

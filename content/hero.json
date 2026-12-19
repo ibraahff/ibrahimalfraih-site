@@ -1,0 +1,118 @@
+{
+  "_help": "أسئلة القسم الافتتاحي. رتّبها كما تريد أن تظهر. interval_seconds: مدة بقاء كل سؤال. highlight: العبارة التي يوضع تحتها الخط، ويجب أن تكون جزءًا من السؤال حرفيًّا. photo: اسم صورة من رزمة الصور (award-hamad, gruendler, kapsarc, brussels, philosophy, camels, bookfair) أو اتركه فارغًا. ثم شغّل build.py و build_en.py.",
+  "interval_seconds": 8,
+  "questions": [
+    {
+      "domain": "الترجمة",
+      "question": "كيف يبدو صوت الكاتب في لغة أخرى؟",
+      "highlight": "صوت الكاتب",
+      "photo": "award-hamad",
+      "link_text": "ترجماته",
+      "link_href": "translations/",
+      "en": {
+        "domain": "Translation",
+        "question": "What does a writer’s voice sound like in another language?",
+        "highlight": "a writer’s voice",
+        "link_text": "His translations"
+      }
+    },
+    {
+      "domain": "الأدب والنقد",
+      "question": "ما الذي يقوله النص حين يصمت مؤلفه؟",
+      "highlight": "يصمت مؤلفه",
+      "photo": "bookfair",
+      "link_text": "أبحاثه في النقد",
+      "link_href": "research/",
+      "en": {
+        "domain": "Literature and criticism",
+        "question": "What does a text say when its author falls silent?",
+        "highlight": "its author falls silent",
+        "link_text": "His research"
+      }
+    },
+    {
+      "domain": "السينما",
+      "question": "كيف نرى أنفسنا حين نصبح صورة؟",
+      "highlight": "نصبح صورة",
+      "photo": "",
+      "link_text": "السينما السعودية",
+      "link_href": "research/",
+      "en": {
+        "domain": "Cinema",
+        "question": "How do we see ourselves once we become an image?",
+        "highlight": "become an image",
+        "link_text": "Saudi cinema"
+      }
+    },
+    {
+      "domain": "السرد والهوية",
+      "question": "هل نحكي ما نحن عليه، أم نصير ما نحكيه؟",
+      "highlight": "نصير ما نحكيه",
+      "photo": "",
+      "link_text": "أبحاثه في السرد",
+      "link_href": "research/",
+      "en": {
+        "domain": "Narrative and identity",
+        "question": "Do we tell what we are, or become what we tell?",
+        "highlight": "become what we tell",
+        "link_text": "His research"
+      }
+    },
+    {
+      "domain": "التراث",
+      "question": "كم من الماضي يسكن حاضرنا؟",
+      "highlight": "يسكن حاضرنا",
+      "photo": "camels",
+      "link_text": "مقالاته وحواراته",
+      "link_href": "articles/",
+      "en": {
+        "domain": "Heritage",
+        "question": "How much of the past lives in our present?",
+        "highlight": "lives in our present",
+        "link_text": "Essays and interviews"
+      }
+    },
+    {
+      "domain": "الدراسات المقارنة",
+      "question": "ماذا نكتشف في أدبنا حين نقرأ أدب الآخرين؟",
+      "highlight": "أدب الآخرين",
+      "photo": "philosophy",
+      "link_text": "أبحاثه المقارنة",
+      "link_href": "research/",
+      "en": {
+        "domain": "Comparative studies",
+        "question": "What do we discover in our literature when we read the literature of others?",
+        "highlight": "the literature of others",
+        "link_text": "His research"
+      }
+    },
+    {
+      "domain": "الإنسانيات الرقمية",
+      "question": "ماذا ترى الآلة في النص مما يغيب عن القارئ؟",
+      "highlight": "ترى الآلة",
+      "photo": "brussels",
+      "link_text": "نوافذ والإنسانيات الرقمية",
+      "link_href": "https://x.com/ibalfraih/status/2107189951796335097",
+      "en": {
+        "domain": "Digital humanities",
+        "question": "What does the machine see in a text that the reader misses?",
+        "highlight": "the machine see",
+        "link_text": "Nawafidh and the digital humanities"
+      }
+    },
+    {
+      "domain": "الكتابة",
+      "question": "لمن تنتمي الكلمات حين يغيب اسم كاتبها؟",
+      "highlight": "تنتمي الكلمات",
+      "photo": "gruendler",
+      "link_text": "كتابة الظل",
+      "link_href": "research/",
+      "en": {
+        "domain": "Writing",
+        "question": "Whom do words belong to when their writer’s name is absent?",
+        "highlight": "words belong",
+        "link_text": "Ghostwriting"
+      }
+    }
+  ]
+}

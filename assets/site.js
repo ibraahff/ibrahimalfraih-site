@@ -198,3 +198,58 @@
   window.addEventListener('resize', update);
   update();
 })();
+
+/* القسم الافتتاحي: تبديل الأسئلة ومزامنة الصور */
+(function () {
+  var qs = document.querySelector('.qs');
+  if (!qs) return;
+  var items = [].slice.call(qs.querySelectorAll('.q')), n = items.length;
+  if (!n) return;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var interval = +qs.dataset.interval || 8000;
+  var i = 0, timer = null, held = false, paused = calm;
+  var pauseBtn = qs.querySelector('.qs-pause'), countEl = qs.querySelector('.qs-count b');
+  var prints = document.querySelector('.prints');
+  function photo(key) {
+    if (!key || !prints) return;
+    var all = [].slice.call(prints.querySelectorAll('.print'));
+    var t = -1;
+    all.forEach(function (p, j) { if (p.dataset.key === key) t = j; });
+    if (t < 0 || all[t].dataset.pos === '0') return;
+    var m = all.length;
+    all.forEach(function (p, j) { p.dataset.pos = (j - t + m) % m; });
+  }
+  function show(k) {
+    var old = items[i];
+    old.classList.remove('is-on'); old.setAttribute('aria-hidden', 'true');
+    var a = old.querySelector('.q-link'); if (a) a.setAttribute('tabindex', '-1');
+    i = (k + n) % n;
+    var cur = items[i];
+    cur.classList.add('is-on'); cur.removeAttribute('aria-hidden');
+    a = cur.querySelector('.q-link'); if (a) a.removeAttribute('tabindex');
+    if (countEl) countEl.textContent = i + 1;
+    photo(cur.dataset.photo);
+    schedule();
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && !held && !document.hidden) timer = setTimeout(function () { show(i + 1); }, interval);
+  }
+  qs.querySelector('.qs-next').addEventListener('click', function () { show(i + 1); });
+  qs.querySelector('.qs-prev').addEventListener('click', function () { show(i - 1); });
+  function setPaused(v) {
+    paused = v; pauseBtn.setAttribute('aria-pressed', v ? 'true' : 'false');
+    var ar = document.documentElement.lang === 'ar';
+    pauseBtn.setAttribute('aria-label', v ? (ar ? 'تشغيل التنقل التلقائي' : 'Resume automatic rotation') : (ar ? 'إيقاف التنقل التلقائي' : 'Pause automatic rotation'));
+    schedule();
+  }
+  pauseBtn.addEventListener('click', function () { setPaused(!paused); });
+  qs.addEventListener('mouseenter', function () { held = true; schedule(); });
+  qs.addEventListener('mouseleave', function () { held = false; schedule(); });
+  qs.addEventListener('focusin', function () { held = true; schedule(); });
+  qs.addEventListener('focusout', function () { held = false; schedule(); });
+  document.addEventListener('visibilitychange', schedule);
+  if (calm) setPaused(true);
+  photo(items[0].dataset.photo);
+  schedule();
+})();
