@@ -642,3 +642,14 @@ html[dir="rtl"] .qs-ctrl .i-play, html[lang="ar"] .qs-ctrl .i-play { transform: 
 html[lang="en"] .hl .ink { top: calc(100% - 0.06em); height: 0.36em; }
 .hl .ink { left: -0.08em; right: auto; width: calc(100% + 0.16em); top: calc(100% - 0.05em); }
 html[lang="en"] .hl .ink { top: calc(100% - 0.02em); }
+
+/* «أكمل القراءة»: سهم رفيع وضربة قلم تُرسم عند المرور */
+.post-card .go { display: inline-flex; align-items: center; gap: 0.55rem; border-bottom: 0; color: var(--rubric); }
+.post-card .go .hl .ink { top: calc(100% - 0.02em); height: 0.42em; }
+.post-card .go .ink-pen { stroke-dashoffset: 1.01; transition: stroke-dashoffset 0.4s ease; }
+.post-card:hover .go .ink-pen, .post-card:focus-visible .go .ink-pen { animation: pen 0.8s cubic-bezier(.55, .05, .35, 1) forwards; }
+.post-card .go .q-arrow { width: 1.5rem; height: 0.7rem; transition: transform 0.35s ease; }
+html[lang="en"] .post-card .go .q-arrow { transform: scaleX(-1); }
+.post-card:hover .go .q-arrow { transform: translateX(-0.3rem); }
+html[lang="en"] .post-card:hover .go .q-arrow { transform: scaleX(-1) translateX(-0.3rem); }
+@media (prefers-reduced-motion: reduce) { .post-card:hover .go .ink-pen { animation: none; stroke-dashoffset: 0; } }

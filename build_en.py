@@ -48,7 +48,7 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220f">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220g">
 <script src="{base}assets/site.js?v=1220d" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -449,7 +449,7 @@ def home():
         latest = f"""    <section class="from-blog">
       <h2>From the blog</h2>
       <a class="post-card" href="../blog/{x["slug"]}/"><span class="date">In Arabic</span><span class="title" lang="ar" dir="rtl">{x["title"]}</span>
-        <span class="excerpt">His latest essay, published in Arabic.</span><span class="go">Read the essay</span></a>
+        <span class="excerpt">His latest essay, published in Arabic.</span><span class="go"><span class="hl">Continue reading{ar.ink("go-en")}</span>{ar.ARROW}</span></a>
     </section>
 
 """

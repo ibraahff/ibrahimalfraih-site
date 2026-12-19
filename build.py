@@ -91,7 +91,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220f">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220g">
 <script src="{base}assets/site.js?v=1220d" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -564,7 +564,7 @@ def home():
         latest = f"""    <section class="from-blog">
       <h2 aria-label="من المدونة">مـــن المدونة</h2>
       <a class="post-card" href="blog/{x["slug"]}/"><span class="date">{x["date"]}</span><span class="title">{x["title"]}</span>{sub}
-        <span class="excerpt">{x["excerpt"]}</span><span class="go">اقرأ المقالة</span></a>
+        <span class="excerpt">{x["excerpt"]}</span><span class="go"><span class="hl">أكمل القراءة{ink("go-ar")}</span>{ARROW}</span></a>
     </section>
 
 """
