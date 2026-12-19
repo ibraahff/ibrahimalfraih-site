@@ -41,6 +41,8 @@ ICON_PATHS = {
     "scholar": '<path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>',
     "orcid": '<path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/>',
     "substack": '<path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>',
+    "researchgate": '<path d="M3 0h18a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" letter-spacing="-.4" fill="var(--ico-bg, #fff)">RG</text>',
+    "wos": '<path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24z"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" letter-spacing="-.3" fill="var(--ico-bg, #fff)">WoS</text>',
     "mail": '<path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2.3V18h20V6.3l-10 7.2zM3.6 6 12 12.05 20.4 6z"/>',
 }
 
@@ -52,6 +54,8 @@ SOCIAL = [
     ("linkedin", "https://www.linkedin.com/in/ibalfraih", "LinkedIn"),
     ("scholar", "https://scholar.google.com/citations?user=lIjFvCMAAAAJ", "Google Scholar"),
     ("orcid", "https://orcid.org/0000-0002-1049-971X", "ORCID"),
+    ("researchgate", "https://www.researchgate.net/profile/Ibrahim-Alfraih-3", "ResearchGate"),
+    ("wos", "https://www.webofscience.com/wos/author/record/AFQ-8548-2022", "Web of Science"),
     ("substack", "https://alcsn.substack.com", "Substack"),
     ("mail", "mailto:ialfraih@ksu.edu.sa", "Email"),
 ]
@@ -87,7 +91,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219o">
+<link rel="stylesheet" href="{base}assets/style.css?v=1219p">
 <script src="{base}assets/site.js?v=1219g" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -400,8 +404,10 @@ PAGES["contact"] = ("التواصل", "التواصـــل",
             ("LinkedIn", '<a href="https://www.linkedin.com/in/ibalfraih" dir="ltr" lang="en">' + icon("linkedin") + 'linkedin.com/in/ibalfraih</a>'),
             ("Scholar", '<a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ" dir="ltr" lang="en">' + icon("scholar") + 'Google Scholar</a>'),
             ("ORCID", '<a href="https://orcid.org/0000-0002-1049-971X" dir="ltr" lang="en">' + icon("orcid") + '0000-0002-1049-971X</a>'),
+            ("ResearchGate", '<a href="https://www.researchgate.net/profile/Ibrahim-Alfraih-3" dir="ltr" lang="en">' + icon("researchgate") + 'ResearchGate</a>'),
+            ("Web of Science", '<a href="https://www.webofscience.com/wos/author/record/AFQ-8548-2022" dir="ltr" lang="en">' + icon("wos") + 'AFQ-8548-2022</a>'),
             ("النشرة", '<a href="https://alcsn.substack.com" dir="ltr" lang="en">' + icon("substack") + 'alcsn.substack.com</a>'),
-        ]),
+        ], "contact"),
     ]))
 
 

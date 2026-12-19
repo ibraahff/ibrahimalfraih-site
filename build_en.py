@@ -49,7 +49,7 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219o">
+<link rel="stylesheet" href="{base}assets/style.css?v=1219p">
 <script src="{base}assets/site.js?v=1219g" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -335,8 +335,10 @@ PAGES["contact"] = ("Contact",
             ("LinkedIn", '<a href="https://www.linkedin.com/in/ibalfraih">' + ar.icon("linkedin") + 'linkedin.com/in/ibalfraih</a>'),
             ("Scholar", '<a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ">' + ar.icon("scholar") + 'Google Scholar</a>'),
             ("ORCID", '<a href="https://orcid.org/0000-0002-1049-971X">' + ar.icon("orcid") + '0000-0002-1049-971X</a>'),
+            ("ResearchGate", '<a href="https://www.researchgate.net/profile/Ibrahim-Alfraih-3">' + ar.icon("researchgate") + 'ResearchGate</a>'),
+            ("Web of Science", '<a href="https://www.webofscience.com/wos/author/record/AFQ-8548-2022">' + ar.icon("wos") + 'AFQ-8548-2022</a>'),
             ("Newsletter", '<a href="https://alcsn.substack.com">' + ar.icon("substack") + 'alcsn.substack.com</a>'),
-        ]),
+        ], "contact"),
     ]))
 
 if ar.POSTS:

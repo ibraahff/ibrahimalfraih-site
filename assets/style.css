@@ -500,3 +500,11 @@ html[lang="en"] .title-page h1.identity { line-height: 1.1; font-size: clamp(2.2
 .colophon ul.social .ico { width: 1.35rem; height: 1.35rem; filter: drop-shadow(0 1px 6px #00000080); }
 .sijill a .ico { margin-inline-end: 0.5em; color: var(--rubric); }
 .sijill a[href*="orcid.org"] { font-family: "EB Garamond", serif; font-size: 1.08em; }
+
+.colophon ul.social .ico { --ico-bg: #2a2440; }
+.sijill a .ico { --ico-bg: var(--paper); }
+.colophon ul.social { gap: 0.3rem 0.7rem; }
+.colophon .rights { white-space: nowrap; }
+.sijill a[href*="webofscience"] { font-family: "EB Garamond", serif; font-size: 1.08em; }
+.sijill.contact > div { grid-template-columns: 8.5rem 1fr; }
+@media (max-width: 40rem) { .sijill.contact > div { grid-template-columns: 1fr; gap: 0.15rem; } }
