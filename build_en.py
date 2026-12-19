@@ -216,7 +216,7 @@ PAGES["translations"] = ("Translations",
     "\n".join([
         '    <ul class="books">',
         book("../../", "cover-rise", "The Rise of the Arabic Book", "Beatrice Gruendler. Arabic edition: Dar Mana, 2022",
-             "Sheikh Hamad Award for Translation and International Understanding 2023, and first place in the KAPSARC Arabic Language Award 2025"),
+             "Sheikh Hamad Award for Translation and International Understanding 2023"),
         book("../../", "cover-critique", "Is Critique Secular?", "Talal Asad, Wendy Brown, Judith Butler, Saba Mahmood. Arabic edition: Dar Jadawel, 2017"),
         '      <li class="book"><div class="cover"><img src="../../assets/img/cover-handicrafts.jpg" alt="Cover of the Arabic book Handicrafts" loading="lazy"></div>'
         '<div><span class="title">Handicrafts</span><span class="data">English translation of the Arabic book ' + AR("الحرف اليدوية") + '. An initiative of the Prince Mohammed bin Salman Award for Cultural Cooperation and King Abdulaziz Public Library, for the Year of Handicrafts 2025</span>'
