@@ -1,0 +1,601 @@
+#!/usr/bin/env python3
+"""يبني صفحات الموقع العربية من المحتوى أدناه.
+التشغيل: python3 build.py
+المحتوى مأخوذ من سيرة الدكتور إبراهيم المحدثة (نوفمبر 2026) ومصادر مسجلة في sources.txt خارج المستودع."""
+import os
+import re, datetime
+YEAR = datetime.date.today().year
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+
+NAV = [
+    ("bio", "السيرة"),
+    ("translations", "الترجمات"),
+    ("research", "الأبحاث"),
+    ("talks", "المشاركات"),
+    ("articles", "المقالات والحوارات"),
+    ("blog", "المدونة"),
+    ("projects", "المشاريع"),
+    ("contact", "التواصل"),
+]
+MARKS = ["أ", "ب", "ج", "د", "هـ", "و", "ز"]
+WHAT = {
+    "bio": "الدراسة والمناصب والجوائز",
+    "translations": "الكتب المترجمة وما هو قيد الإعداد",
+    "research": "المقالات المحكمة وفصول الكتب",
+    "talks": "المؤتمرات والمحاضرات واللقاءات المصورة",
+    "articles": "مقالات وترجمات وحوارات صحفية",
+    "blog": "مقالاته العامة التي ينشرها هنا",
+    "projects": "كرسي الأدب السعودي، شبكة «ألسن»، والعمل التحريري",
+    "contact": "البريد والحسابات",
+}
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">')
+
+
+def footer(base):
+    return f"""  <footer class="colophon">
+    <img class="sig" src="{base}assets/img/signature-light.png" alt="إبراهيم الفريح" width="246" height="100">
+    <span class="rights">جميع الحقوق محفوظة © {YEAR} إبراهيم بن عبدالرحمن الفريح</span>
+    <ul>
+      <li><a href="https://x.com/ibalfraih" dir="ltr" lang="en">X</a></li>
+      <li><a href="https://www.linkedin.com/in/ibalfraih" dir="ltr" lang="en">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ" dir="ltr" lang="en">Google Scholar</a></li>
+    </ul>
+    <a class="made-by" href="https://wajh.net" aria-label="تصميم وتطوير: وجه">
+      <span>تصميم وتطوير</span>
+      <img src="{base}assets/img/wajh-light.svg" alt="وجه" width="46" height="43">
+    </a>
+  </footer>"""
+
+
+def shell(base, title, head_right, head_left, main, main_class="", before="", body_class=""):
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="الموقع الشخصي للدكتور إبراهيم بن عبدالرحمن الفريح، أستاذ الدراسات الأدبية والثقافية المشارك وعميد كلية العلوم الإنسانية والاجتماعية بجامعة الملك سعود.">
+{FONTS}
+<link rel="stylesheet" href="{base}assets/fonts.css">
+<link rel="stylesheet" href="{base}assets/style.css?v=1219g">
+<script src="{base}assets/site.js?v=1219g" defer></script>
+</head>
+<body{(' class="' + body_class + '"') if body_class else ""}>
+{before}<div class="sheet">
+
+  <header class="running-head">
+    {head_right}
+    {head_left}
+  </header>
+
+  <main{' class="' + main_class + '"' if main_class else ''}>
+{main}
+  </main>
+
+{footer(base)}
+
+</div>
+<dialog class="lightbox" aria-label="صورة مكبرة"><button type="button" aria-label="إغلاق">إغلاق</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
+</body>
+</html>
+"""
+
+
+def page(slug, title, kashida, lead, body):
+    cur = ' aria-current="page"'
+    nav = "\n".join(f'      <li><a href="../{s}/"{cur if s == slug else ""}>{n}</a></li>' for s, n in NAV)
+    main = f"""    <div class="page-head">
+      <h1 aria-label="{title}">{kashida}</h1>
+      <p class="lead">{lead}</p>
+    </div>
+{body}"""
+    return shell("../", f"{title} | إبراهيم الفريح", '<a class="logo" href="../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../assets/img/signature.png" alt="إبراهيم الفريح" width="150" height="64"></a>',
+                 f'<ul class="sections">\n{nav}\n      <li><a class="lang" href="../en/{slug}/" lang="en" dir="ltr">English</a></li>\n    </ul>', main, "inner")
+
+
+def sijill(rows, cls=""):
+    items = "\n".join(
+        '      <div' + (f' data-kind="{r[2]}"' if len(r) > 2 else '') + f'><dt>{r[0]}</dt><dd>{r[1]}</dd></div>'
+        for r in rows)
+    return f'    <dl class="sijill {cls}">\n{items}\n    </dl>'
+
+
+def thabat(rows, ltr=False):
+    out = []
+    for title, data, note, href in rows:
+        t = f'<a href="{href}">{title}</a>' if href else title
+        n = f'\n        <span class="note">{note}</span>' if note else ""
+        out.append(f'      <li>\n        <span class="title">{t}</span>\n        <span class="data">{data}</span>{n}\n      </li>')
+    attr = ' dir="ltr" lang="en"' if ltr else ""
+    return f'    <ul class="thabat"{attr}>\n' + "\n".join(out) + "\n    </ul>"
+
+
+def h2(text, kashida=None):
+    return f'    <h2 aria-label="{text}">{kashida or text}</h2>'
+
+
+def prose(text):
+    return f'    <p class="prose">{text}</p>'
+
+
+def figure(base, name, caption, cls=""):
+    return (f'<figure class="shot {cls}"><button type="button" class="zoom" data-full="{base}assets/img/{name}.jpg" data-caption="{caption}">'
+            f'<img src="{base}assets/img/{name}.jpg" alt="{caption}" loading="lazy"></button><figcaption>{caption}</figcaption></figure>')
+
+
+def book(base, img, title, data, note=None):
+    n = f'<span class="note">{note}</span>' if note else ""
+    return (f'      <li class="book"><div class="cover"><img src="{base}assets/img/{img}.jpg" alt="غلاف كتاب {title}" loading="lazy"></div>'
+            f'<div><span class="title">{title}</span><span class="data">{data}</span>{n}</div></li>')
+
+
+def video(vid, title, source):
+    return (f'      <li><button type="button" class="video" data-id="{vid}" aria-label="تشغيل: {title}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button>'
+            f'<span class="title">{title}</span><span class="data">{source}</span></li>')
+
+
+PHOTOS = [
+    ("award-hamad", "مع جائزة الشيخ حمد للترجمة والتفاهم الدولي، ديسمبر 2023"),
+    ("gruendler", "مع بياتريس غروندلر مؤلفة «نشأة الكتاب العربي»، جامعة الملك سعود، أكتوبر 2022"),
+    ("kapsarc", "تكريم الفائزين بجائزة كابسارك للغة العربية، مسار الترجمة، ديسمبر 2025"),
+    ("brussels", "ورقته في مؤتمر ESPRit عن الدوريات والعالم، بروكسل، سبتمبر 2026"),
+    ("philosophy", "مع د. حمّو النقاري ود. عبدالرزاق بلعقروز، مؤتمر الرياض الدولي للفلسفة، ديسمبر 2025"),
+    ("camels", "مؤتمر الإبل في الثقافة العربية، جامعة الملك سعود، يناير 2025"),
+    ("bookfair", "معرض الرياض الدولي للكتاب، أكتوبر 2025"),
+]
+
+VIDEOS = [
+    ("X9KpVIHDa70", "نشأة الكتاب العربي", "محاضرة في مقهى أدب، الشريك الأدبي، نوفمبر 2024"),
+    ("6jZ_wSifmQ0", "حين تحول العرب من أمة شفاهية إلى أمة كتابية", "رسالة الجامعة، يناير 2024"),
+    ("XKYafk1bin8", "لقاء بمناسبة الدورة 2023 لجائزة الشيخ حمد للترجمة", "قناة الجائزة، يناير 2024"),
+    ("FmExwL3nRwE", "عن جمعية الأدب المقارن والإدارة الثقافية والترجمة وشجونها", "بودكاست قارب، مايو 2023"),
+]
+
+# (التاريخ، النص، النوع)  الأنواع: paper ورقة علمية، lecture محاضرة، panel جلسة حوارية، chair إدارة ندوة، media لقاء إعلامي
+EN = lambda s: f'<span dir="ltr" lang="en">{s}</span>'
+TALKS = [
+    ("سبتمبر 2026", EN("World-Making Elsewhere: Translation and the Epistemic Invisibility of Arabic Periodicals") + "، مؤتمر ESPRit 2026، المكتبة الملكية البلجيكية، بروكسل", "paper"),
+    ("سبتمبر 2026", "في ذكرى أحمد أبو دهمان: رواية «الحزام»، قراءات متعددة في الذاكرة والسرد والهوية. كرسي الأدب السعودي", "chair"),
+    ("يونيو 2026", EN("Sport Orientalism as Imperial Mediation: Discursive Patterns in Western Coverage of Gulf Mega-Events") + "، مؤتمر BRISMES السنوي، جامعة SOAS، لندن", "paper"),
+    ("أبريل 2026", "الذكاء الاصطناعي وعلاقته بالكتابة القصصية. وحدة أبحاث السرديات، جامعة الملك سعود", "chair"),
+    ("فبراير 2026", EN("Performing Gender and Memory: Voice and Cultural Negotiation in Contemporary Saudi Women’s Fiction") + "، الاجتماع السنوي لجمعية الأدب المقارن الأمريكية ACLA، مونتريال", "paper"),
+    ("فبراير 2026", "الترجمة بوصفها حياةً أخرى للنص: قراءة في تحوّلات المعنى عبر اللغات. مركز الترجمة والتعريب والاهتمام باللغة العربية، مجلس التعاون الخليجي", "lecture"),
+    ("ديسمبر 2025", "الدرعية: واحة اللغة والثقافات. ملتقى الدرعية الدولي", "panel"),
+    ("ديسمبر 2025", EN("Cinematic Reflections: Exploring Cultural Identity in Contemporary Saudi Cinema") + "، مؤتمر المستشرقين الألمان DOT، جامعة إرلانغن نورنبرغ", "paper"),
+    ("ديسمبر 2025", "ماهية التفلسف وطبيعته، مع د. حمّو النقاري ود. عبدالرزاق بلعقروز. مؤتمر الرياض الدولي للفلسفة", "chair"),
+    ("نوفمبر 2025", "فنون التراجم الأدبية: أحاسيس اللغة ولغة الأحاسيس. ملتقى الترجمة الدولي", "panel"),
+    ("نوفمبر 2025", "عصيّ على الترجمة: دراسة مقارنة لمناهج الترجمات الإنجليزية لمقامات الحريري. ملتقى الترجمة الدولي", "lecture"),
+    ("أكتوبر 2025", "اللغة والتراث الحرفي: قراءة في المعجم والأنطولوجيا، مع أ.د. نوال الحلوة. معرض الرياض الدولي للكتاب", "chair"),
+    ("أكتوبر 2025", "صالون الأدب السعودي الصيني: بصمات العصر وأصداء الأدب. جامعة الملك سعود", "panel"),
+    ("سبتمبر 2025", "كيف تساهم معارض الكتاب الدولية في تعزيز السياحة الثقافية؟ هيئة الأدب والنشر والترجمة", "panel"),
+    ("مايو 2025", "كتابة الظل: الأبعاد النظرية والمفاهيمية والتطبيقية. جامعة الأميرة نورة", "lecture"),
+    ("أبريل 2025", "برنامج «كتاب ومنعطف»، القناة الثقافية", "media"),
+    ("فبراير 2025", "قراءة في رواية «أنا ذئب كان». مختبر السرديات، الإسكندرية", "lecture"),
+    ("فبراير 2025", "واقع النقد الأكاديمي وعلاقته بالنقد الإعلامي. القناة الثقافية", "media"),
+    ("يناير 2025", "مؤتمر الإبل في الثقافة العربية. قناة الإخبارية وإذاعة العربية FM", "media"),
+    ("2025", "الرواية السعودية وحوارات الذات والآخر. معرض أبوظبي الدولي للكتاب", "paper"),
+    ("نوفمبر 2024", "نشأة الكتاب العربي. الشريك الأدبي، مقهى أدب", "lecture"),
+    ("نوفمبر 2024", "كتابة الظل: الفرص والتحديات. نادي بصيرة الثقافي", "lecture"),
+    ("يوليو 2024", "اللغة جسر التثاقف. إذاعة مجمع اللغة العربية الأردني", "media"),
+    ("2024", "أثر مختبرات النقد على الحراك النقدي في العالم العربي. معرض الرياض الدولي للكتاب", "panel"),
+    ("2024", "التحديات اللغوية في السينما العربية. مجمع الملك سلمان العالمي للغة العربية", "paper"),
+    ("يناير 2024", "صورة الرجل في كتب مكارم الأخلاق. كرسي غازي القصيبي للدراسات التنموية والثقافية", "chair"),
+    ("يناير 2024", "لقاء بمناسبة جائزة الشيخ حمد للترجمة، ولقاء «رسالة الجامعة» عن جائزة الترجمة", "media"),
+    ("يناير 2024", "مجالس اللغة العربية. إذاعة القرآن الكريم", "media"),
+    ("ديسمبر 2023", "أزمة الإنسانيات. مركز حمد الجاسر", "chair"),
+    ("ديسمبر 2023", "محاضرة في اليوم العالمي للغة العربية. نادي الرياض السعودي", "lecture"),
+    ("2023", "حكايا نجيب محفوظ. معرض جدة الدولي للكتاب", "paper"),
+    ("مايو 2023", "جمعية الأدب المقارن والإدارة الثقافية والترجمة وشجونها. بودكاست قارب", "media"),
+    ("مارس 2023", "لقاء الأدب والترجمة. بودكاست بهو الجامعة", "media"),
+    ("أكتوبر 2022", "لقاء مفتوح مع البروفيسورة بياتريس غروندلر، رئيسة قسم الدراسات العربية في جامعة برلين الحرة. قسم اللغة العربية", "chair"),
+    ("ديسمبر 2016", EN("Gendered Voices: The Politics of the Body in the Contemporary Saudi Women’s Novel") + "، جامعة فرايبورغ، ألمانيا", "paper"),
+    ("أكتوبر 2016", EN("The Body, Veiling and the Politics of Location in Umayma al-Khamīs’ al-Wārifa") + "، جامعة غدانسك، بولندا", "paper"),
+]
+KINDS = [("all", "الكل"), ("paper", "أوراق علمية"), ("lecture", "محاضرات"), ("panel", "جلسات حوارية"), ("chair", "إدارة ندوات"), ("media", "لقاءات إعلامية")]
+
+PAGES = {}
+
+PAGES["bio"] = ("السيرة", "السيـــرة",
+    "أستاذ الدراسات الأدبية والثقافية المشارك، وعميد كلية العلوم الإنسانية والاجتماعية بجامعة الملك سعود.",
+    "\n".join([
+        '    <div class="with-figure">',
+        '      <div>',
+        prose("أكاديمي ومترجم ومستشار في الشؤون الثقافية والأكاديمية. نال الماجستير والدكتوراه من جامعة مانشستر في المملكة المتحدة."),
+        prose("تتركز اهتماماته البحثية في الأدب السعودي المعاصر، والدراسات الثقافية والمقارنة، والترجمة، والسينما والثقافة البصرية، وله أبحاث وترجمات منشورة في هذه المجالات."),
+        prose("عميد كلية العلوم الإنسانية والاجتماعية، وكان قبل ذلك وكيلها للتطوير والجودة. يرأس وحدة الأعمال فيها، ويشرف على كرسي الأدب السعودي، وأسس شبكة الدراسات الأدبية والثقافية العربية «ألسن»."),
+        '      </div>',
+        '      ' + figure("../", "award-hamad", PHOTOS[0][1]),
+        '    </div>',
+        h2("الاهتمامات البحثية", "الاهتمامـــات البحثية"),
+        '    <ul class="tags"><li>الدراسات الثقافية</li><li>الأدب السعودي المعاصر</li><li>دراسات الجندر والجسد</li><li>الترجمة والدراسات المقارنة</li><li>السينما والثقافة البصرية</li></ul>',
+        h2("الدراسة", "الدراســـة"),
+        sijill([
+            ("2018", "دكتوراه الدراسات الشرق الأوسطية (الدراسات الأدبية والثقافية العربية)، جامعة مانشستر"),
+            ("2011", "ماجستير الدراسات العربية (الأدب المقارن)، جامعة مانشستر"),
+            ("2007", "بكالوريوس اللغة العربية، جامعة الإمام محمد بن سعود الإسلامية"),
+        ]),
+        h2("المناصب", "المناصـــب"),
+        sijill([
+            ("2026", "عميد كلية العلوم الإنسانية والاجتماعية، جامعة الملك سعود"),
+            ("2024", "أستاذ مشارك، قسم اللغة العربية وآدابها"),
+            ("2023", "المشرف على كرسي الأدب السعودي، ورئيس وحدة الأعمال بالكلية"),
+            ("2023 إلى 2026", "وكيل كلية العلوم الإنسانية والاجتماعية للتطوير والجودة"),
+            ("2023 إلى 2024", "مستشار غير متفرغ في المركز الوطني للوثائق والمخطوطات"),
+            ("2022 إلى 2023", "مدير مركز التدريب اللغوي، جامعة الملك سعود"),
+            ("2021 إلى 2023", "مساعد رئيس قسم اللغة العربية وآدابها"),
+            ("2019 إلى 2021", "مساعد وكيل كلية الآداب للتطوير والجودة"),
+            ("2018 إلى 2024", "أستاذ مساعد، قسم اللغة العربية وآدابها"),
+            ("2016", "محاضر متعاون، قسم الدراسات الشرق الأوسطية، جامعة مانشستر"),
+            ("2008 إلى 2018", "معيد ثم محاضر، قسم اللغة العربية وآدابها"),
+        ]),
+        h2("الجوائز والمنح", "الجوائـــز والمنح"),
+        sijill([
+            ("2025", "المرتبة الأولى في جائزة كابسارك للغة العربية، مسار الترجمة"),
+            ("2024", "التميز في النشر العلمي، جامعة الملك سعود (وسبق أن نالها عام 2021)"),
+            ("2024", "منحة بحثية من مرصد الترجمة"),
+            ("2024", "وثيقة مترجم معتمد ضمن مسار ذوي الخبرة، هيئة الأدب والنشر والترجمة"),
+            ("2023", "جائزة الشيخ حمد للترجمة والتفاهم الدولي، عن ترجمة «نشأة الكتاب العربي»"),
+            ("2022", "منحة جائزة التميز في التعلم والتعليم، جامعة الملك سعود (وسبق أن نالها عام 2020)"),
+            ("2017", "جائزة التفوق من الملحقية الثقافية السعودية في بريطانيا (وسبق أن نالها عام 2016)"),
+            ("2017", "جائزة عالم جديد من جامعة الملك سعود (وسبق أن نالها عام 2015)"),
+        ]),
+        h2("العضويات", "العضويـــات"),
+        '    <ul class="tags"><li>جمعية الأدب المقارن الأمريكية ACLA</li><li>الجمعية البريطانية لدراسات الشرق الأوسط BRISMES</li><li>الجمعية السعودية للأدب المقارن، عضو مجلس الإدارة</li><li>جمعية الأدب</li><li>جمعية الترجمة</li></ul>',
+    ]))
+
+PAGES["translations"] = ("الترجمات", "الترجمـــات",
+    "كتابان مترجمان عن الإنجليزية، وثلاثة كتب قيد الإعداد.",
+    "\n".join([
+        '    <ul class="books">',
+        book("../", "cover-rise", "نشأة الكتاب العربي", "بياتريس غروندلر. دار معنى، 2022",
+             "جائزة الشيخ حمد للترجمة والتفاهم الدولي 2023، والمرتبة الأولى في جائزة كابسارك للغة العربية 2025"),
+        book("../", "cover-critique", "هل النقد علماني؟", "طلال أسد، ويندي براون، جوديث بتلر، صبا محمود. دار جداول، 2017"),
+        '    </ul>',
+        '    ' + figure("../", "gruendler", PHOTOS[1][1], "wide"),
+        h2("قيد الإعداد", "قيـــد الإعداد"),
+        thabat([
+            ("كتابة الظل: المؤلف الخفي وصناعة الصوت في العصر الحديث", "تأليف", None, None),
+            ("السينما السعودية: السياقات والأنماط", "تحرير كتاب علمي", None, None),
+            ('<span dir="ltr" lang="en">Medical Humanities at the Intersection of Arts and Culture: Arabic and Islamic Perspectives</span>', "تحرير مشترك", None, None),
+        ]),
+    ]))
+
+PAGES["research"] = ("الأبحاث", "الأبحـــاث",
+    "مقالات محكمة وفصول كتب، بالعربية والإنجليزية.",
+    "\n".join([
+        h2("مقالات محكمة بالإنجليزية", "مقـــالات محكمة بالإنجليزية"),
+        thabat([
+            ("Writing the Body: Gender and Identity in Rajaa Alem’s Khatam", "With Hessa Almufarih. Contemporary Women’s Writing, 2026", None,
+             "https://academic.oup.com/cww/article-abstract/doi/10.1093/cww/vpag007/8756884"),
+            ("Exploring the Metaphors of the Body in the Novels of Rajaa Alem: Special Focus on Khātam and Ḥubbā", "With Hessa Almufarih. British Journal of Middle Eastern Studies, 2024", None, None),
+            ("Sexuality and the Politics of the Body in Zainab Hifni’s Features", "With Zahia Salhi. Journal of Gender Studies, 2022", None, None),
+        ], ltr=True),
+        h2("فصول في كتب", "فصـــول في كتب"),
+        thabat([
+            ("Troubling Gender in Contemporary Saudi Women’s Fiction: Ambiguity, Embodiment, and Resistance", "In Radical Voices of Change: Contemporary Arab Women Revolutionaries, edited by Raad Khair Allah, 2026", None, None),
+            ("Blurring the Boundaries of History and Fiction: Re-imagining the Past and Re-defining the Present through the Lens of Saudi Women Novelists", "With Zahia Salhi. In Necessary Travel: New Area Studies and Canada in Comparative Perspective, edited by Susan Hodgett and Patrick James, 2018", None, None),
+        ], ltr=True),
+        h2("أبحاث بالعربية", "أبحـــاث بالعربية"),
+        thabat([
+            ("عصيّ على الترجمة: دراسة مقارنة لمناهج ترجمات المستعربين الإنجليزية لمقامات الحريري", "مجلة العلوم الإنسانية، جامعة حائل، العدد 21، المجلد الأول، مارس 2024، ص 193 إلى 204", None, None),
+            ("الذات المبدعة في مواجهة الجائحة: تجليات جائحة كورونا في نماذج روائية عربية", "حولية كلية اللغة العربية بجرجا، جامعة الأزهر، العدد 26، 2022", None, None),
+            ("مراجعة علمية لكتاب The Rise of the Arabic Book لبياتريس غروندلر", "المركز: مجلة الدراسات العربية، 2022، ص 250 إلى 256", None, None),
+        ]),
+        prose('<a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ">صفحته في Google Scholar</a>'),
+    ]))
+
+PAGES["talks"] = ("المشاركات", "المشاركـــات",
+    "أوراق علمية ومحاضرات وجلسات حوارية ولقاءات إعلامية، من الأحدث إلى الأقدم.",
+    "\n".join([
+        h2("لقاءات مصورة", "لقـــاءات مصورة"),
+        '    <ul class="videos">',
+        "\n".join(video(*v) for v in VIDEOS),
+        '    </ul>',
+        h2("سجل المشاركات", "سجـــل المشاركات"),
+        '    <div class="filter" role="group" aria-label="تصفية المشاركات">'
+        + "".join('<button type="button" data-filter="%s" aria-pressed="%s">%s</button>' % (k, "true" if k == "all" else "false", n)
+                  for k, n in KINDS)
+        + '<span class="count" aria-live="polite"></span></div>',
+        sijill(TALKS, "talks"),
+        h2("صور", "صـــور"),
+        '    <div class="gallery">' + "".join(figure("../", n, c) for n, c in PHOTOS[2:]) + '</div>',
+    ]))
+
+PAGES["articles"] = ("المقالات والحوارات", "المقـــالات والحـــوارات",
+    "مقالات كتبها، ونصوص ترجمها، وحوارات صحفية أُجريت معه.",
+    "\n".join([
+        h2("مقالات", "مقـــالات"),
+        thabat([
+            ("الدراسات الثقافية: تشكّل الحقل وحدود التلقي", "المجلة العربية، 2025", None, None),
+            ("مقدمة كتاب «الإبل في الثقافة العربية»", "مجمع الملك سلمان العالمي للغة العربية", None, None),
+        ]),
+        h2("حوارات معه", "حـــوارات معه"),
+        thabat([
+            ('<span dir="ltr" lang="en">Writing Is Rediscovering the Tangible</span>', "حاوره أحمد الحقيل. ArabLit، أكتوبر 2026، بالإنجليزية", None,
+             "https://arablit.org/2026/10/08/writing-is-rediscovering-the-tangible/"),
+            ("كرسي الأدب السعودي أصدر أكثر من 100 كتاب ودراسة وترجمة", "حاوره علي القحطاني. الجزيرة الثقافية، يونيو 2024", None,
+             "https://www.al-jazirah.com/2024/20240607/cm3.htm"),
+        ]),
+        h2("ترجمات في منصة معنى", "ترجمـــات في منصة معنى"),
+        thabat([
+            ("المخطوطات العربية", "بياتريس غروندلر. أبريل 2021", None, None),
+            ("المحاكاة السردية بوصفها سبيلًا إلى معرفة الذات وتطويرها", "موجكا كوبلين. مارس 2021", None, None),
+            ("هل يتمحور السرد الأدبي حول الحقيقة أو المعنى؟", "لين فيرهاين. نوفمبر 2020", None, None),
+        ]),
+        h2("ترجمات في منصة حكمة", "ترجمـــات في منصة حكمة"),
+        thabat([
+            ("الفكر الديني والعاطفة العلمانية: انقسام غير قابل للقياس", "مارس 2018", None, None),
+            ("حوار مع الروائي الياباني هاروكي موراكامي", "أغسطس 2016", None, None),
+            ("حوار مع صبا محمود: الحرية الدينية والأقليات والإسلام", "مارس 2016", None, None),
+        ]),
+    ]))
+
+PAGES["projects"] = ("المشاريع", "المشـــاريع",
+    "كرسي بحثي، وشبكة علمية، وعمل تحريري في مجلات محكمة.",
+    "\n".join([
+        h2("كرسي الأدب السعودي", "كرســـي الأدب السعودي"),
+        prose("كرسي بحثي في جامعة الملك سعود يُعنى بالأدب السعودي ودراساته. يشرف عليه منذ عام 2023، وأصدر الكرسي أكثر من 100 كتاب ودراسة وترجمة."),
+        prose('<a href="https://saudi-literature.com" dir="ltr" lang="en">saudi-literature.com</a>'),
+        h2("شبكة ألسن", "شبكـــة ألسن"),
+        prose("شبكة الدراسات الأدبية والثقافية العربية ALCSN، أسسها عام 2026 ويرأس تحرير نشرتها الصادرة بالعربية والإنجليزية."),
+        prose('<a href="https://alcsn.substack.com" dir="ltr" lang="en">alcsn.substack.com</a>'),
+        h2("العمل التحريري", "العمـــل التحريري"),
+        sijill([
+            ("2026", 'قائد مشروع تأسيس مجلة <span dir="ltr" lang="en">Journal of Arabian Heritage Studies</span>، بالشراكة بين وزارة الثقافة وجامعة الملك سعود و Wiley'),
+            ("2026", "عضو هيئة تحرير المجلة الدولية لتطوير التعليم والقيادة الأكاديمية، جامعة الملك عبدالعزيز"),
+            ("2026", "عضو الهيئة الاستشارية لمجلة الدراسات الثقافية والأنثروبولوجية"),
+            ("2024", "عضو هيئة تحرير مجلة «تجسير»، مركز ابن خلدون للعلوم الإنسانية والاجتماعية، جامعة قطر"),
+            ("2022", "مؤسس ورئيس تحرير نشرة «سياق»، الجمعية السعودية للأدب المقارن"),
+        ]),
+        h2("مجموعة السرد السعودي الحديث", "مجموعـــة السرد السعودي الحديث"),
+        prose("مجموعة بحثية أسسها في جامعة الملك سعود، وهو الباحث الرئيس فيها."),
+        h2("مشاريع قادها", "مشاريـــع قادها"),
+        sijill([
+            ("2025", "خدمات استشارية لإنشاء وتشغيل مجلة علمية محكمة في الدراسات الثقافية، لوزارة الثقافة"),
+            ("2024", "دراسة سمات الفيلم السعودي، لهيئة الأفلام"),
+            ("2024", "دبلوم التصحيح اللغوي، لمجمع الملك سلمان العالمي للغة العربية"),
+            ("2023", "تطوير المرجع الموحد لمعايير الخطوط العربية ومنهاج الإجازة، لوزارة الثقافة"),
+            ("2023", "دراسات بحثية ثقافية، لوزارة الثقافة"),
+        ]),
+    ]))
+
+PAGES["contact"] = ("التواصل", "التواصـــل",
+    "للدعوات العلمية والمحاضرات وطلبات الترجمة والنشر.",
+    "\n".join([
+        sijill([
+            ("البريد", '<a href="mailto:ialfraih@ksu.edu.sa" dir="ltr" lang="en">ialfraih@ksu.edu.sa</a>'),
+            ("X", '<a href="https://x.com/ibalfraih" dir="ltr" lang="en">@ibalfraih</a>'),
+            ("LinkedIn", '<a href="https://www.linkedin.com/in/ibalfraih" dir="ltr" lang="en">linkedin.com/in/ibalfraih</a>'),
+            ("Scholar", '<a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ" dir="ltr" lang="en">Google Scholar</a>'),
+            ("النشرة", '<a href="https://alcsn.substack.com" dir="ltr" lang="en">alcsn.substack.com</a>'),
+        ]),
+    ]))
+
+
+def home():
+    nav = "\n".join(f'      <li><a href="{s}/">{n}</a></li>' for s, n in NAV)
+
+    def lem(key, mark, href, text):
+        return f'<a class="lemma" href="{href}">{text}</a>'
+
+    def note(key, mark, href, name, gloss, pics=""):
+        p = f'<span class="pics">{pics}</span>' if pics else ""
+        return (f'        <li id="h-{key}" data-note="{key}"><a href="{href}"><span class="mark">{mark}</span>'
+                f'<span class="name">{name}</span><span class="gloss">{gloss}</span>{p}</a></li>')
+
+    matn = ("إبراهيــم الفريــح " + lem("bio", "أ", "bio/", "أكاديمــي") + " و" + lem("trans", "ب", "translations/", "متــرجم")
+            + " ومستشار في الشؤون الثقافية والأكاديمية. يبحث في " + lem("research", "ج", "research/", "الأدب السعــودي المعــاصر")
+            + " والدراسات الثقافية والمقارنة والترجمة و" + lem("cinema", "د", "translations/", "السيــنما")
+            + ". يشرف على " + lem("chair", "هـ", "projects/", "كرســي الأدب السعــودي")
+            + " في جامعة الملك سعود، وأسس شبكة الدراسات الأدبية والثقافية العربية " + lem("alsun", "و", "projects/", "«ألسن»")
+            + ". له " + lem("talks", "ز", "talks/", "مشــاركات") + " في المؤتمرات والندوات، و"
+            + lem("articles", "ح", "articles/", "مقــالات وحــوارات") + " في الصحافة.")
+    right = "\n".join([
+        note("bio", "أ", "bio/", "السيرة", "دكتوراه من جامعة مانشستر عام 2018. عميد كلية العلوم الإنسانية والاجتماعية منذ 2026."),
+        note("trans", "ب", "translations/", "الترجمات", "كتابان عن الإنجليزية، نال أولهما جائزتين.",
+             '<img src="assets/img/cover-rise.jpg" alt="غلاف كتاب نشأة الكتاب العربي"><img src="assets/img/cover-critique.jpg" alt="غلاف كتاب هل النقد علماني؟">'),
+        note("research", "ج", "research/", "الأبحاث", "ثلاث مقالات محكمة بالإنجليزية، وفصلان في كتب، وأبحاث بالعربية."),
+        note("cinema", "د", "translations/", "قيد الإعداد", "يحرر كتابًا علميًا عنوانه «السينما السعودية: السياقات والأنماط»."),
+    ])
+    left = "\n".join([
+        note("chair", "هـ", "projects/", "كرسي الأدب السعودي", "يشرف عليه منذ عام 2023."),
+        note("alsun", "و", "projects/", "شبكة «ألسن»", "يرأس تحرير نشرتها، وتصدر بالعربية والإنجليزية."),
+        note("talks", "ز", "talks/", "المشاركات", f"{len(TALKS)} مشاركة وأربعة لقاءات مصورة.",
+             '<img class="wide" src="https://i.ytimg.com/vi/X9KpVIHDa70/mqdefault.jpg" alt="محاضرة نشأة الكتاب العربي">'),
+        note("articles", "ح", "articles/", "المقالات والحوارات", "مقالات وترجمات وحوارات صحفية."),
+    ])
+    news = [("brussels", "سبتمبر 2026", "ورقة في مؤتمر ESPRit عن الدوريات والعالم، بروكسل"),
+            ("kapsarc", "ديسمبر 2025", "المرتبة الأولى في جائزة كابسارك للغة العربية، مسار الترجمة"),
+            ("philosophy", "ديسمبر 2025", "مؤتمر الرياض الدولي للفلسفة")]
+    cards = "\n".join(
+        f'        <li><a class="print" href="talks/"><img src="assets/img/{n}.jpg" alt="" loading="lazy"><span class="date">{d}</span><span class="title">{x}</span></a></li>'
+        for n, d, x in news)
+    stack = [PHOTOS[0], PHOTOS[1], PHOTOS[2], PHOTOS[4], PHOTOS[6]]
+    prints = "\n".join(
+        f'          <button type="button" class="print" data-pos="{k}"><img src="assets/img/{n}.jpg" alt="{c}"><span class="cap">{c}</span></button>'
+        for k, (n, c) in enumerate(stack))
+    fihris = "\n".join(
+        f'        <li><a href="{s}/"><span class="dot" aria-hidden="true"></span><span class="name">{n}</span><span class="what">{WHAT[s]}</span></a></li>'
+        for k, (s, n) in enumerate(NAV))
+    latest = ""
+    if POSTS:
+        x = POSTS[0]
+        sub = f'<span class="sub">{x["subtitle"]}</span>' if x["subtitle"] else ""
+        latest = f"""    <section class="from-blog">
+      <h2 aria-label="من المدونة">مـــن المدونة</h2>
+      <a class="post-card" href="blog/{x["slug"]}/"><span class="date">{x["date"]}</span><span class="title">{x["title"]}</span>{sub}
+        <span class="excerpt">{x["excerpt"]}</span><span class="go">اقرأ المقالة</span></a>
+    </section>
+
+"""
+    main = f"""    <div class="title-page">
+      <div class="title-text">
+        <h1 aria-label="إبراهيم الفريح">إبراهيـــم الفريـــح</h1>
+        <ul class="roles">
+          <li>أستاذ الدراسات الأدبية والثقافية المشارك</li>
+          <li>عميد كلية العلوم الإنسانية والاجتماعية، جامعة الملك سعود</li>
+        </ul>
+      </div>
+      <div class="prints-wrap">
+        <div class="prints" aria-label="صور">
+{prints}
+        </div>
+        <p class="prints-hint">اضغط الصورة لترى التالية</p>
+      </div>
+    </div>
+
+    <div class="safha">
+      <div class="matn"><p>{matn}</p></div>
+      <ol class="fihris">
+{fihris}
+      </ol>
+    </div>
+
+    <section class="rows">
+      <a class="row" href="translations/">
+        <span class="cover"><img src="assets/img/cover-rise.jpg" alt="غلاف كتاب نشأة الكتاب العربي" loading="lazy"></span>
+        <span class="row-text"><h2 aria-label="نشأة الكتاب العربي">نشـــأة الكتاب العربي</h2>
+        <p>ترجمته لكتاب بياتريس غروندلر، صدرت عن دار معنى عام 2022.</p>
+        <p class="note">جائزة الشيخ حمد للترجمة والتفاهم الدولي 2023، والمرتبة الأولى في جائزة كابسارك للغة العربية 2025.</p></span>
+      </a>
+      <a class="row" href="translations/">
+        <span class="cover"><img src="assets/img/cover-critique.jpg" alt="غلاف كتاب هل النقد علماني؟" loading="lazy"></span>
+        <span class="row-text"><h2 aria-label="هل النقد علماني؟">هل النقـــد علماني؟</h2>
+        <p>ترجمته لكتاب طلال أسد وويندي براون وجوديث بتلر وصبا محمود، صدرت عن دار جداول عام 2017.</p></span>
+      </a>
+    </section>
+
+{latest}    <section class="memories">
+      <h2 aria-label="من صوره">مـــن صوره</h2>
+      <ul>
+        <li><figure class="print"><button type="button" class="zoom" data-full="assets/img/wing.jpg" data-caption="في طائرة العودة إلى الوطن، أبريل 2020"><img src="assets/img/wing.jpg" alt="جناح طائرة فوق الغيم وقت الغروب" loading="lazy"></button>
+          <figcaption><span class="date">أبريل 2020</span><p class="story">من نافذة الطائرة في رحلة عودته إلى الوطن ليستقر فيه، بعد سنوات طويلة من الاغتراب.</p></figcaption></figure></li>
+        <li><figure class="print"><button type="button" class="zoom" data-full="assets/img/krumlov.jpg" data-caption="قرية في جنوب التشيك وقت الغروب"><img src="assets/img/krumlov.jpg" alt="قرية على نهر في جنوب التشيك وقت الغروب" loading="lazy"></button>
+          <figcaption><span class="date">جنوب التشيك</span><p class="story">التقطها في قرية على النهر وقت الغروب. والذي شدّه مع الغروب عاشقان جالسان على حافة النهر.</p></figcaption></figure></li>
+      </ul>
+    </section>
+
+    <section class="news">
+      <h2 aria-label="آخر المشاركات">آخـــر المشاركات</h2>
+      <ul>
+{cards}
+      </ul>
+      <p class="more"><a href="talks/">كل المشاركات واللقاءات المصورة</a></p>
+    </section>"""
+    return shell("", "إبراهيم الفريح", '<a class="logo" href="./" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="assets/img/signature.png" alt="إبراهيم الفريح" width="150" height="64"></a>',
+                 f'<ul class="sections">\n{nav}\n      <li><a class="lang" href="en/" lang="en" dir="ltr">English</a></li>\n    </ul>', main, body_class="home")
+
+
+# المدونة: كل مقالة ملف نصي في مجلد posts، سطره الأول title: والثاني date: ثم سطر --- ثم الفقرات
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def inline(s):
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+
+
+def plain(s):
+    return re.sub(r"[*>^#]", "", s).strip()
+
+
+def render_post(blocks):
+    """فقرات المقالة: ## باب، ### عنوان فرعي، > بيت شعر (الشطران بينهما /)، - مرجع، ^ خاتمة صغيرة."""
+    out, refs = [], []
+
+    def close():
+        if refs:
+            out.append('      <ul class="refs">\n' + "\n".join(f"        <li>{inline(r)}</li>" for r in refs) + "\n      </ul>")
+            refs.clear()
+    for b in blocks:
+        if b.startswith("- "):
+            refs.append(b[2:]); continue
+        close()
+        if b.startswith("### "):
+            out.append(f"      <h3>{b[4:]}</h3>")
+        elif b.startswith("## "):
+            out.append(f"      <h2>{b[3:]}</h2>")
+        elif b.startswith("> "):
+            rows = []
+            for line in b.split("\n"):
+                halves = [h.strip() for h in line.lstrip("> ").split(" / ")]
+                rows.append('<span class="bayt">' + "".join(f"<span>{h}</span>" for h in halves) + "</span>")
+            out.append('      <p class="verse">' + "".join(rows) + "</p>")
+        elif b.startswith("% "):
+            out.append(f'      <p class="sub-title">{b[2:]}</p>')
+        elif b.startswith("^ "):
+            out.append(f'      <p class="signoff">{inline(b[2:])}</p>')
+        else:
+            out.append(f"      <p>{inline(b)}</p>")
+    close()
+    return "\n".join(out)
+
+
+def load_posts():
+    folder = os.path.join(ROOT, "posts")
+    posts = []
+    if not os.path.isdir(folder):
+        return posts
+    for name in sorted(os.listdir(folder)):
+        if name.startswith("_") or not name.endswith(".md"):
+            continue
+        head, _, text = open(os.path.join(folder, name), encoding="utf-8").read().partition("\n---\n")
+        meta = dict((k.strip(), v.strip()) for k, _, v in (line.partition(":") for line in head.splitlines() if ":" in line))
+        y, m, d = meta["date"].split("-")
+        paras = [x.strip() for x in text.split("\n\n") if x.strip()]
+        first = plain(next(x for x in paras if not x.startswith(("#", ">", "-", "^", "%"))))
+        excerpt = first if len(first) <= 190 else first[:190].rsplit(" ", 1)[0] + "…"
+        posts.append({"slug": name[:-3], "title": meta["title"], "subtitle": meta.get("subtitle", ""), "series": meta.get("series", ""), "sort": meta["date"],
+                      "date": f"{int(d)} {AR_MONTHS[int(m) - 1]} {y}", "paras": paras, "excerpt": excerpt})
+    return sorted(posts, key=lambda x: x["sort"], reverse=True)
+
+
+POSTS = load_posts()
+if POSTS:
+    items = "\n".join(
+        f'      <li><a href="{x["slug"]}/"><span class="date">{x["date"]}</span><span class="title">{x["title"]}</span>'
+        + (f'<span class="sub">{x["subtitle"]}</span>' if x["subtitle"] else "")
+        + f'<span class="excerpt">{x["excerpt"]}</span></a></li>' for x in POSTS)
+    blog_body = f'    <ul class="posts">\n{items}\n    </ul>'
+else:
+    blog_body = '    <p class="empty">لم تُنشر مقالات بعد.</p>'
+PAGES["blog"] = ("المدونة", "المدونـــة", "مقالات عامة يكتبها إبراهيم الفريح.", blog_body)
+
+
+def post_page(x):
+    nav = "\n".join(f'      <li><a href="../../{s}/"' + (' aria-current="page"' if s == "blog" else "") + f'>{n}</a></li>' for s, n in NAV)
+    body = render_post(x["paras"])
+    ser = f'\n      <p class="post-series">{x["series"]}</p>' if x["series"] else ""
+    sub = f'\n      <p class="lead">{x["subtitle"]}</p>' if x["subtitle"] else ""
+    main = f"""    <div class="page-head">
+      <p class="post-date">{x["date"]}</p>{ser}
+      <h1>{x["title"]}</h1>{sub}
+    </div>
+    <article class="post">
+{body}
+    </article>
+    <p class="more"><a href="../">كل المقالات</a></p>"""
+    return shell("../../", f'{x["title"]} | إبراهيم الفريح', '<a class="logo" href="../../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../../assets/img/signature.png" alt="إبراهيم الفريح" width="150" height="64"></a>',
+                 f'<ul class="sections">\n{nav}\n    </ul>', main, "inner")
+
+
+for x in POSTS:
+    d = os.path.join(ROOT, "blog", x["slug"])
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(post_page(x))
+    print("built post", x["slug"])
+
+with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+    f.write(home())
+print("built home")
+for slug, (title, kashida, lead, body) in PAGES.items():
+    d = os.path.join(ROOT, slug)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page(slug, title, kashida, lead, body))
+    print("built", slug)
