@@ -6,8 +6,7 @@ import build as ar
 
 ROOT = ar.ROOT
 OUT = os.path.join(ROOT, "en")
-NAV = [("bio", "About"), ("translations", "Translations"), ("research", "Publications"), ("talks", "Audio and Video"),
-       ("articles", "Essays and Interviews"), ("blog", "Blog"), ("contact", "Contact")]  # projects hidden for now
+NAV = [("bio", "About"), ("blog", "Blog"), ("translations", "Translations"), ("research", "Publications"), ("talks", "Audio and Video"), ("articles", "Essays and Interviews"), ("contact", "Contact")]  # projects hidden for now
 WHAT = {
     "bio": "Education, appointments and awards",
     "translations": "Translated books, translations for Mana and Hekmah, and a translation in preparation",
@@ -49,7 +48,7 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219z">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220a">
 <script src="{base}assets/site.js?v=1219i" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>

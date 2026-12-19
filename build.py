@@ -10,11 +10,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 NAV = [
     ("bio", "نبذة"),
-    ("translations", "الترجمات"),
-    ("research", "الإنتاج العلمي"),
-    ("talks", "صوت وصورة"),
-    ("articles", "المقالات والحوارات"),
     ("blog", "المدونة"),
+    ("translations", "ترجمات"),
+    ("research", "كتب وأبحاث"),
+    ("talks", "صوت وصورة"),
+    ("articles", "مقالات وحوارات"),
     # ("projects", "المشاريع"),  مخفية مؤقتًا حتى يراجعها
     ("contact", "التواصل"),
 ]
@@ -91,7 +91,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219z">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220a">
 <script src="{base}assets/site.js?v=1219i" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -309,7 +309,7 @@ PAGES["bio"] = ("نبذة", "نبـــذة",
         '    <ul class="tags"><li>جمعية الأدب المقارن الأمريكية ACLA</li><li>الجمعية البريطانية لدراسات الشرق الأوسط BRISMES</li><li>الجمعية السعودية للأدب المقارن، عضو مجلس الإدارة</li><li>جمعية الأدب</li><li>جمعية الترجمة</li></ul>',
     ]))
 
-PAGES["translations"] = ("الترجمات", "الترجمـــات",
+PAGES["translations"] = ("ترجمات", "ترجمـــات",
     "كتب مترجمة من الإنجليزية وإليها، وترجمات في منصتي معنى وحكمة، وترجمة قيد الإعداد.",
     "\n".join([
         h2("قيد الإعداد", "قيـــد الإعداد"),
@@ -340,7 +340,7 @@ PAGES["translations"] = ("الترجمات", "الترجمـــات",
         ]),
     ]))
 
-PAGES["research"] = ("الإنتاج العلمي", "الإنتـــاج العلمي",
+PAGES["research"] = ("كتب وأبحاث", "كتـــب وأبحاث",
     "كتب، وفصول في كتب، وأبحاث محكّمة، بالعربية والإنجليزية.",
     "\n".join([
         h2("كتب", "كتـــب"),
@@ -398,7 +398,7 @@ PAGES["talks"] = ("صوت وصورة", "صـــوت وصورة",
         '    <div class="gallery">' + "".join(figure("../", n, c) for n, c in PHOTOS[2:]) + '</div>',
     ]))
 
-PAGES["articles"] = ("المقالات والحوارات", "المقـــالات والحـــوارات",
+PAGES["articles"] = ("مقالات وحوارات", "مقـــالات وحـــوارات",
     "مقالات كتبها، وحوارات صحفية أُجريت معه.",
     "\n".join([
         h2("مقالات", "مقـــالات"),
@@ -474,9 +474,9 @@ def home():
             + lem("articles", "ح", "articles/", "مقــالات وحــوارات") + " في الصحافة.")
     right = "\n".join([
         note("bio", "أ", "bio/", "نبذة", "دكتوراه من جامعة مانشستر عام 2018. عميد كلية العلوم الإنسانية والاجتماعية منذ 2026."),
-        note("trans", "ب", "translations/", "الترجمات", "كتابان عن الإنجليزية، نال أولهما جائزتين.",
+        note("trans", "ب", "translations/", "ترجمات", "كتابان عن الإنجليزية، نال أولهما جائزتين.",
              '<img src="assets/img/cover-rise.jpg" alt="غلاف كتاب نشأة الكتاب العربي"><img src="assets/img/cover-critique.jpg" alt="غلاف كتاب هل النقد علماني؟">'),
-        note("research", "ج", "research/", "الإنتاج العلمي", "كتاب محرَّر، وثلاث مقالات محكمة بالإنجليزية، وفصلان في كتب، وأبحاث بالعربية."),
+        note("research", "ج", "research/", "كتب وأبحاث", "كتاب محرَّر، وثلاث مقالات محكمة بالإنجليزية، وفصلان في كتب، وأبحاث بالعربية."),
         note("cinema", "د", "translations/", "قيد الإعداد", "يحرر كتابًا علميًا عنوانه «السينما السعودية: السياقات والأنماط»."),
     ])
     left = "\n".join([
@@ -484,7 +484,7 @@ def home():
         note("alsun", "و", "https://alcsn.substack.com", "شبكة «ألسن»", "يرأس تحرير نشرتها، وتصدر بالعربية والإنجليزية."),
         note("talks", "ز", "talks/", "صوت وصورة", f"{len(TALKS)} مشاركة وأربعة لقاءات مصورة.",
              '<img class="wide" src="https://i.ytimg.com/vi/X9KpVIHDa70/mqdefault.jpg" alt="محاضرة نشأة الكتاب العربي">'),
-        note("articles", "ح", "articles/", "المقالات والحوارات", "مقالات وترجمات وحوارات صحفية."),
+        note("articles", "ح", "articles/", "مقالات وحوارات", "مقالات وحوارات صحفية."),
     ])
     news = [("brussels", "سبتمبر 2026", "ورقة في مؤتمر ESPRit عن الدوريات والعالم، بروكسل"),
             ("kapsarc", "ديسمبر 2025", "المرتبة الأولى في جائزة كابسارك للغة العربية، مسار الترجمة"),

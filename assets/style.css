@@ -581,3 +581,4 @@ html[lang="en"] .latest-track .title { font-weight: 500; font-size: 1.15rem; lin
   .title-page h1.identity.rotating { font-size: 2rem; line-height: 1.25; }
 }
 @media (max-width: 40rem) { .latest-track .date { margin-top: 0.3rem; } .latest-track a { height: auto; } }
+.running-head .sections { column-gap: 1.7rem; }
