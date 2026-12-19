@@ -682,3 +682,4 @@ html[lang="en"] .post-card:hover .go .q-arrow { transform: scaleX(-1) translateX
 .post-page .page-head { max-width: 64rem; }
 .post-page .page-head h1 { font-size: clamp(2rem, 3.9vw, 3.6rem); line-height: 1.45; text-wrap: balance; }
 .post-page .page-head .lead { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); margin-top: 0.6rem; }
+.post-page .page-head h1 .kashida { color: inherit !important; }
