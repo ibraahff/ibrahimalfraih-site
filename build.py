@@ -664,7 +664,7 @@ def load_posts():
         paras = [x.strip() for x in text.split("\n\n") if x.strip()]
         first = plain(next(x for x in paras if not x.startswith(("#", ">", "-", "^", "%"))))
         excerpt = first if len(first) <= 190 else first[:190].rsplit(" ", 1)[0] + "…"
-        posts.append({"slug": name[:-3], "title": meta["title"], "subtitle": meta.get("subtitle", ""), "series": meta.get("series", ""), "sort": meta["date"],
+        posts.append({"slug": name[:-3], "title": meta["title"], "subtitle": meta.get("subtitle", ""), "series": meta.get("series", ""), "image": meta.get("image", ""), "sort": meta["date"],
                       "date": f"{int(d)} {AR_MONTHS[int(m) - 1]} {y}", "paras": paras, "excerpt": excerpt})
     return sorted(posts, key=lambda x: x["sort"], reverse=True)
 
@@ -805,6 +805,8 @@ def post_page(x):
     if ser_text and SERIES["key"] in ser_text:
         ser_text = f'<a href="../{SERIES["slug"]}/">{ser_text}</a>'
     ser = f'\n      <p class="post-series">{ser_text}</p>' if x["series"] else ""
+    cover = (f'    <figure class="post-cover"><img src="../../assets/img/{x["image"]}" alt="" loading="eager"></figure>\n'
+             if x.get("image") else "")
     if x["series"] and SERIES["key"] in x["series"]:
         back = f'<a href="../{SERIES["slug"]}/">رسائل «{SERIES["title"]}»{ARROW}</a><a href="../">المدونة{ARROW}</a>'
     else:
@@ -814,7 +816,7 @@ def post_page(x):
       <p class="post-date">{x["date"]}</p>{ser}
       <h1 aria-label="{x["title"]}">{re.sub(r"ط(?=[\u0621-\u064A])", "طـ", x["title"])}</h1>{sub}
     </div>
-    <article class="post">
+{cover}    <article class="post">
 {body}
     </article>
     <nav class="post-foot">{back}</nav>"""
