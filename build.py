@@ -583,19 +583,6 @@ def home():
     <div class="safha safha-latest">
 {latest_section(LATEST[:9], "أحدث الإضافات", "أحـــدث الإضافات", "latest/", "عرض الكل", "السابق", "التالي", "→", "←", "أحدث الإضافات")}    </div>
 
-    <section class="rows">
-      <a class="row" href="translations/">
-        <span class="cover"><img src="assets/img/cover-rise.jpg" alt="غلاف كتاب نشأة الكتاب العربي" loading="lazy"></span>
-        <span class="row-text"><h2 aria-label="نشأة الكتاب العربي">نشـــأة الكتاب العربي</h2>
-        <p>ترجمته لكتاب بياتريس غروندلر، صدرت عن دار معنى عام 2022.</p>
-        <p class="note">جائزة الشيخ حمد للترجمة والتفاهم الدولي 2023، والمرتبة الأولى في جائزة كابسارك للغة العربية 2025.</p></span>
-      </a>
-      <a class="row" href="translations/">
-        <span class="cover"><img src="assets/img/cover-critique.jpg" alt="غلاف كتاب هل النقد علماني؟" loading="lazy"></span>
-        <span class="row-text"><h2 aria-label="هل النقد علماني؟">هل النقـــد علماني؟</h2>
-        <p>ترجمته لكتاب طلال أسد وويندي براون وجوديث بتلر وصبا محمود، صدرت عن دار جداول عام 2017.</p></span>
-      </a>
-    </section>
 
 {latest}    <section class="memories">
       <h2 aria-label="صور">صـــور</h2>

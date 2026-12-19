@@ -468,19 +468,6 @@ def home():
     <div class="safha safha-latest">
 {ar.latest_section(LATEST[:9], "Latest additions", "Latest additions", "latest/", "View all", "Previous", "Next", "←", "→", "Latest additions")}    </div>
 
-    <section class="rows">
-      <a class="row" href="translations/">
-        <span class="cover"><img src="../assets/img/cover-rise.jpg" alt="Cover of the Arabic edition of The Rise of the Arabic Book" loading="lazy"></span>
-        <span class="row-text"><h2>The Rise of the Arabic Book</h2>
-        <p>His Arabic translation of Beatrice Gruendler’s book, published by Dar Mana in 2022.</p>
-        <p class="note">Sheikh Hamad Award for Translation and International Understanding 2023, and first place in the KAPSARC Arabic Language Award 2025.</p></span>
-      </a>
-      <a class="row" href="translations/">
-        <span class="cover"><img src="../assets/img/cover-critique.jpg" alt="Cover of the Arabic edition of Is Critique Secular?" loading="lazy"></span>
-        <span class="row-text"><h2>Is Critique Secular?</h2>
-        <p>His Arabic translation of the book by Talal Asad, Wendy Brown, Judith Butler and Saba Mahmood, published by Dar Jadawel in 2017.</p></span>
-      </a>
-    </section>
 
 {latest}    <section class="memories">
       <h2>Photographs</h2>
