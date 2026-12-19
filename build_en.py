@@ -390,7 +390,7 @@ if ar.POSTS:
     blog_body = f'    <ul class="posts">\n{items}\n    </ul>'
 else:
     blog_body = '    <p class="empty">No essays have been published yet.</p>'
-PAGES["blog"] = ("Blog", "General essays by Ibrahim Alfraih. They are written and published in Arabic.", blog_body)
+PAGES["blog"] = ("Blog", "", blog_body)
 
 
 EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
