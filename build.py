@@ -375,7 +375,6 @@ PAGES["research"] = ("كتب وأبحاث", "كتـــب وأبحاث",
             ("كتابة الظل: المؤلف الخفي وصناعة الصوت في العصر الحديث", "تأليف", None, None),
             ('<span dir="ltr" lang="en">Medical Humanities at the Intersection of Arts and Culture: Arabic and Islamic Perspectives</span>', "تحرير مشترك", None, None),
         ]),
-        prose('<a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ">صفحته في Google Scholar</a>'),
     ]))
 
 PAGES["talks"] = ("صوت وصورة", "صـــوت وصورة",

@@ -306,7 +306,6 @@ PAGES["research"] = ("Publications",
             ("Ghostwriting: The Hidden Author and the Making of Voice in the Modern Age", "Authored book, in Arabic", None, None),
             ("Medical Humanities at the Intersection of Arts and Culture: Arabic and Islamic Perspectives", "Co-edited volume", None, None),
         ]),
-        prose('<a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ">His Google Scholar page</a>'),
     ]))
 
 PAGES["talks"] = ("Audio and Video",
