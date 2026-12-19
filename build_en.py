@@ -256,8 +256,10 @@ PAGES["research"] = ("Publications",
         thabat([
             ("Writing the Body: Gender and Identity in Rajaa Alem’s Khatam", "With Hessa Almufarih. Contemporary Women’s Writing, 2026", None,
              "https://academic.oup.com/cww/article-abstract/doi/10.1093/cww/vpag007/8756884"),
-            ("Exploring the Metaphors of the Body in the Novels of Rajaa Alem: Special Focus on Khātam and Ḥubbā", "With Hessa Almufarih. British Journal of Middle Eastern Studies, 2024", None, None),
-            ("Sexuality and the Politics of the Body in Zainab Hifni’s Features", "With Zahia Salhi. Journal of Gender Studies, 2022", None, None),
+            ("Exploring the Metaphors of the Body in the Novels of Rajaa Alem: Special Focus on Khātam and Ḥubbā", "With Hessa Almufarih. British Journal of Middle Eastern Studies, 2024", None,
+             "https://www.tandfonline.com/doi/abs/10.1080/13530194.2023.2215186"),
+            ("Sexuality and the Politics of the Body in Zainab Hifni’s Features", "With Zahia Salhi. Journal of Gender Studies, 2022", None,
+             "https://www.tandfonline.com/doi/abs/10.1080/09589236.2020.1799766"),
         ]),
         h2("Book chapters"),
         thabat([
