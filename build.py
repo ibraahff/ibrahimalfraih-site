@@ -37,7 +37,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
 
 def footer(base):
     return f"""  <footer class="colophon">
-    <img class="sig" src="{base}assets/img/signature-light.png" alt="إبراهيم الفريح" width="246" height="100">
+    <img class="sig" src="{base}assets/img/signature-light.png" alt="إبراهيم الفريح" width="246" height="69">
     <span class="rights">جميع الحقوق محفوظة © {YEAR} إبراهيم بن عبدالرحمن الفريح</span>
     <ul>
       <li><a href="https://x.com/ibalfraih" dir="ltr" lang="en">X</a></li>
@@ -95,7 +95,7 @@ def page(slug, title, kashida, lead, body):
       <p class="lead">{lead}</p>
     </div>
 {body}"""
-    return shell("../", f"{title} | إبراهيم الفريح", '<a class="logo" href="../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../assets/img/signature.png" alt="إبراهيم الفريح" width="150" height="64"></a>',
+    return shell("../", f"{title} | إبراهيم الفريح", '<a class="logo" href="../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../assets/img/signature.png" alt="إبراهيم الفريح" width="228" height="64"></a>',
                  f'<ul class="sections">\n{nav}\n      <li><a class="lang" href="../en/{slug}/" lang="en" dir="ltr">English</a></li>\n    </ul>', main, "inner")
 
 
@@ -489,7 +489,7 @@ def home():
       </ul>
       <p class="more"><a href="talks/">كل المشاركات واللقاءات المصورة</a></p>
     </section>"""
-    return shell("", "إبراهيم الفريح", '<a class="logo" href="./" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="assets/img/signature.png" alt="إبراهيم الفريح" width="150" height="64"></a>',
+    return shell("", "إبراهيم الفريح", '<a class="logo" href="./" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="assets/img/signature.png" alt="إبراهيم الفريح" width="228" height="64"></a>',
                  f'<ul class="sections">\n{nav}\n      <li><a class="lang" href="en/" lang="en" dir="ltr">English</a></li>\n    </ul>', main, body_class="home")
 
 
@@ -581,7 +581,7 @@ def post_page(x):
 {body}
     </article>
     <p class="more"><a href="../">كل المقالات</a></p>"""
-    return shell("../../", f'{x["title"]} | إبراهيم الفريح', '<a class="logo" href="../../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../../assets/img/signature.png" alt="إبراهيم الفريح" width="150" height="64"></a>',
+    return shell("../../", f'{x["title"]} | إبراهيم الفريح', '<a class="logo" href="../../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../../assets/img/signature.png" alt="إبراهيم الفريح" width="228" height="64"></a>',
                  f'<ul class="sections">\n{nav}\n    </ul>', main, "inner")
 
 
