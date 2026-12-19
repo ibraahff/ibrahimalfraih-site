@@ -417,7 +417,7 @@ def home():
     cards = "\n".join(
         f'        <li><a class="print" href="talks/"><img src="assets/img/{n}.jpg" alt="" loading="lazy"><span class="date">{d}</span><span class="title">{x}</span></a></li>'
         for n, d, x in news)
-    stack = [("portrait", "إبراهيم الفريح"), PHOTOS[0], PHOTOS[1], PHOTOS[2], PHOTOS[4], PHOTOS[6]]
+    stack = [PHOTOS[0], PHOTOS[1], PHOTOS[2], PHOTOS[4], PHOTOS[6]]
     prints = "\n".join(
         f'          <button type="button" class="print" data-pos="{k}"><img src="assets/img/{n}.jpg" alt="{c}"><span class="cap">{c}</span></button>'
         for k, (n, c) in enumerate(stack))
