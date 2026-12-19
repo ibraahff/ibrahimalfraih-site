@@ -26,10 +26,8 @@ def footer(base):
     return f"""  <footer class="colophon">
     <img class="sig" src="{base}assets/img/signature-light.png?v=2" alt="Ibrahim Alfraih" width="246" height="59">
     <span class="rights">© {ar.YEAR} Ibrahim Alfraih. All rights reserved.</span>
-    <ul>
-      <li><a href="https://x.com/ibalfraih">X</a></li>
-      <li><a href="https://www.linkedin.com/in/ibalfraih">LinkedIn</a></li>
-      <li><a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ">Google Scholar</a></li>
+    <ul class="social">
+{ar.social_list()}
     </ul>
     <a class="made-by" href="https://wajh.net" aria-label="Designed and developed by Wajh">
       <span>Designed and developed by</span>
@@ -51,7 +49,7 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219n">
+<link rel="stylesheet" href="{base}assets/style.css?v=1219o">
 <script src="{base}assets/site.js?v=1219g" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -332,11 +330,12 @@ PAGES["contact"] = ("Contact",
     "For academic invitations, lectures, and translation and publishing enquiries.",
     "\n".join([
         sijill([
-            ("Email", '<a href="mailto:ialfraih@ksu.edu.sa">ialfraih@ksu.edu.sa</a>'),
-            ("X", '<a href="https://x.com/ibalfraih">@ibalfraih</a>'),
-            ("LinkedIn", '<a href="https://www.linkedin.com/in/ibalfraih">linkedin.com/in/ibalfraih</a>'),
-            ("Scholar", '<a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ">Google Scholar</a>'),
-            ("Newsletter", '<a href="https://alcsn.substack.com">alcsn.substack.com</a>'),
+            ("Email", '<a href="mailto:ialfraih@ksu.edu.sa">' + ar.icon("mail") + 'ialfraih@ksu.edu.sa</a>'),
+            ("X", '<a href="https://x.com/ibalfraih">' + ar.icon("x") + '@ibalfraih</a>'),
+            ("LinkedIn", '<a href="https://www.linkedin.com/in/ibalfraih">' + ar.icon("linkedin") + 'linkedin.com/in/ibalfraih</a>'),
+            ("Scholar", '<a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ">' + ar.icon("scholar") + 'Google Scholar</a>'),
+            ("ORCID", '<a href="https://orcid.org/0000-0002-1049-971X">' + ar.icon("orcid") + '0000-0002-1049-971X</a>'),
+            ("Newsletter", '<a href="https://alcsn.substack.com">' + ar.icon("substack") + 'alcsn.substack.com</a>'),
         ]),
     ]))
 

@@ -491,3 +491,12 @@ html[lang="en"] .title-page h1.identity { line-height: 1.1; font-size: clamp(2.2
 /* صورة النبذة مفرّغة بلا خلفية */
 .with-figure .portrait-shot .zoom { background: none; }
 .with-figure .portrait-shot img { aspect-ratio: auto; object-fit: contain; }
+
+/* أيقونات الحسابات */
+.ico { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.18em; flex: none; }
+.colophon ul.social { gap: 0.4rem 1.4rem; align-items: center; }
+.colophon ul.social a { display: inline-flex; padding: 0.35rem; text-decoration: none; opacity: 0.88; transition: opacity .2s, color .2s; }
+.colophon ul.social a:hover, .colophon ul.social a:focus-visible { opacity: 1; }
+.colophon ul.social .ico { width: 1.35rem; height: 1.35rem; filter: drop-shadow(0 1px 6px #00000080); }
+.sijill a .ico { margin-inline-end: 0.5em; color: var(--rubric); }
+.sijill a[href*="orcid.org"] { font-family: "EB Garamond", serif; font-size: 1.08em; }
