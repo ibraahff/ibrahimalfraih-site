@@ -508,3 +508,17 @@ html[lang="en"] .title-page h1.identity { line-height: 1.1; font-size: clamp(2.2
 .sijill a[href*="webofscience"] { font-family: "EB Garamond", serif; font-size: 1.08em; }
 .sijill.contact > div { grid-template-columns: 8.5rem 1fr; }
 @media (max-width: 40rem) { .sijill.contact > div { grid-template-columns: 1fr; gap: 0.15rem; } }
+
+/* العنوان المتناوب في الواجهة: ثنائية واحدة في كل مرة */
+.title-page h1.identity.rotating { line-height: 1.3; }
+.title-page h1.identity.rotating .pairs { display: grid; }
+.title-page h1.identity.rotating .pair { grid-area: 1 / 1; display: block; white-space: normal; text-wrap: balance;
+  opacity: 0; transform: translateY(0.18em); filter: blur(3px);
+  transition: opacity 1.1s ease, transform 1.1s ease, filter 1.1s ease; }
+.title-page h1.identity.rotating .pair.is-on { opacity: 1; transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) { .title-page h1.identity.rotating .pair { transition: opacity 0.6s linear; transform: none; filter: none; } }
+
+.title-page h1.identity.rotating { font-size: clamp(2.3rem, 5.4vw, 5rem); }
+html[lang="en"] .title-page h1.identity.rotating { font-size: clamp(2rem, 4.4vw, 3.9rem); }
+.title-page h1.identity.rotating .pair { align-self: center; }
+.title-page h1.identity.rotating .pair b { font-weight: inherit; white-space: nowrap; }

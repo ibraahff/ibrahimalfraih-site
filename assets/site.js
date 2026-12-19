@@ -161,3 +161,21 @@
     });
   }
 })();
+
+/* تناوب ثنائيات العنوان في الواجهة */
+(function () {
+  var box = document.querySelector('.identity.rotating .pairs');
+  if (!box) return;
+  var items = box.querySelectorAll('.pair');
+  if (items.length < 2) return;
+  var i = 0, timer = null;
+  function next() {
+    items[i].classList.remove('is-on');
+    i = (i + 1) % items.length;
+    items[i].classList.add('is-on');
+  }
+  function start() { if (!timer) timer = setInterval(next, 3600); }
+  function stop() { clearInterval(timer); timer = null; }
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  start();
+})();
