@@ -51,7 +51,7 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219k">
+<link rel="stylesheet" href="{base}assets/style.css?v=1219l">
 <script src="{base}assets/site.js?v=1219g" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -173,7 +173,8 @@ PAGES["bio"] = ("About",
         prose("His research centres on contemporary Saudi literature, cultural and comparative studies, translation, and cinema and visual culture, with published research and translations in these fields."),
         prose("He is Dean of the College of Humanities and Social Sciences, and was previously its Vice Dean for Development and Quality. He heads the college’s Business Unit, supervises the Saudi Literature Chair, and founded the Arabic Literary and Cultural Studies Network (ALCSN)."),
         '      </div>',
-        '      ' + figure("../../", "portrait", "Ibrahim Alfraih"),
+        '      ' + (f'<figure class="shot portrait-shot"><button type="button" class="zoom" data-full="../../assets/img/portrait.jpg" data-caption="Ibrahim Alfraih">'
+              f'<img src="../../assets/img/portrait.jpg" alt="Ibrahim Alfraih" loading="lazy"></button></figure>'),
         '    </div>',
         h2("Research interests"),
         '    <ul class="tags"><li>Cultural studies</li><li>Contemporary Saudi literature</li><li>Gender and the body</li><li>Translation and comparative studies</li><li>Cinema and visual culture</li></ul>',

@@ -63,7 +63,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219k">
+<link rel="stylesheet" href="{base}assets/style.css?v=1219l">
 <script src="{base}assets/site.js?v=1219g" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -211,7 +211,8 @@ PAGES["bio"] = ("نبذة", "نبـــذة",
         prose("تتركز اهتماماته البحثية في الأدب السعودي المعاصر، والدراسات الثقافية والمقارنة، والترجمة، والسينما والثقافة البصرية، وله أبحاث وترجمات منشورة في هذه المجالات."),
         prose("عميد كلية العلوم الإنسانية والاجتماعية، وكان قبل ذلك وكيلها للتطوير والجودة. يرأس وحدة الأعمال فيها، ويشرف على كرسي الأدب السعودي، وأسس شبكة الدراسات الأدبية والثقافية العربية «ألسن»."),
         '      </div>',
-        '      ' + figure("../", "portrait", "إبراهيم الفريح"),
+        '      ' + (f'<figure class="shot portrait-shot"><button type="button" class="zoom" data-full="../assets/img/portrait.jpg" data-caption="إبراهيم الفريح">'
+              f'<img src="../assets/img/portrait.jpg" alt="إبراهيم الفريح" loading="lazy"></button></figure>'),
         '    </div>',
         h2("الاهتمامات البحثية", "الاهتمامـــات البحثية"),
         '    <ul class="tags"><li>الدراسات الثقافية</li><li>الأدب السعودي المعاصر</li><li>دراسات الجندر والجسد</li><li>الترجمة والدراسات المقارنة</li><li>السينما والثقافة البصرية</li></ul>',
