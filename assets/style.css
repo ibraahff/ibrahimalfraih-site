@@ -582,3 +582,19 @@ html[lang="en"] .latest-track .title { font-weight: 500; font-size: 1.15rem; lin
 }
 @media (max-width: 40rem) { .latest-track .date { margin-top: 0.3rem; } .latest-track a { height: auto; } }
 .running-head .sections { column-gap: 1.7rem; }
+
+/* أحدث الإضافات داخل الشريط الداكن */
+.safha.safha-latest { display: block; }
+.safha .latest { border-top: 0; padding-top: 0; margin: 0; }
+.safha .latest-head h2 { color: var(--touch-light); }
+.safha .latest-track li { border-inline-start-color: #ffffff2e; }
+.safha .latest-track li:first-child { border-inline-start-color: transparent; }
+.safha .latest-track .cat { color: var(--touch-light); }
+.safha .latest-track .title { color: #fff; }
+.safha .latest-track .date { color: #ffffff99; }
+.safha .latest-track a:hover .title, .safha .latest-track a:focus-visible .title { color: var(--touch-light); }
+.safha .latest-nav button { border-color: #ffffff4d; color: #fff; }
+.safha .latest-nav button:hover:not(:disabled), .safha .latest-nav button:focus-visible { border-color: var(--touch-light); color: var(--touch-light); }
+.safha .latest-nav .all { color: var(--touch-light); }
+@media (max-width: 40rem) { .safha .latest-track li { border-inline-start-color: transparent; } }
+.safha.safha-latest { padding-top: clamp(2.2rem, 4.5vw, 3.6rem); padding-bottom: clamp(2.6rem, 5vw, 4.2rem); }
