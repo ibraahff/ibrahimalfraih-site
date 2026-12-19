@@ -18,13 +18,13 @@ WHAT = {
     "projects": "Saudi Literature Chair, ALCSN, and editorial work",
     "contact": "Email and accounts",
 }
-LOGO = '<a class="logo" href="{home}" aria-label="Ibrahim Alfraih, home"><img src="{base}assets/img/signature.png" alt="Ibrahim Alfraih" width="228" height="64"></a>'
+LOGO = '<a class="logo" href="{home}" aria-label="Ibrahim Alfraih, home"><img src="{base}assets/img/signature.png?v=2" alt="Ibrahim Alfraih" width="267" height="64"></a>'
 AR = lambda s: f'<span dir="rtl" lang="ar">{s}</span>'
 
 
 def footer(base):
     return f"""  <footer class="colophon">
-    <img class="sig" src="{base}assets/img/signature-light.png" alt="Ibrahim Alfraih" width="246" height="69">
+    <img class="sig" src="{base}assets/img/signature-light.png?v=2" alt="Ibrahim Alfraih" width="246" height="59">
     <span class="rights">© {ar.YEAR} Ibrahim Abdulrahman Alfraih. All rights reserved.</span>
     <ul>
       <li><a href="https://x.com/ibalfraih">X</a></li>
