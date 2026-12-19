@@ -179,3 +179,22 @@
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
   start();
 })();
+
+/* أحدث الإضافات: سهمان للتنقل دون حركة تلقائية */
+(function () {
+  var t = document.querySelector('.latest-track');
+  if (!t) return;
+  var box = t.closest('.latest'), prev = box.querySelector('.prev'), next = box.querySelector('.next');
+  var rtl = getComputedStyle(t).direction === 'rtl';
+  function step() { var li = t.querySelector('li'); return li ? li.getBoundingClientRect().width : t.clientWidth; }
+  function go(n) { t.scrollBy({ left: (rtl ? -1 : 1) * n * step() }); }
+  function update() {
+    var max = t.scrollWidth - t.clientWidth, x = Math.abs(t.scrollLeft);
+    prev.disabled = x < 4; next.disabled = x > max - 4;
+  }
+  prev.addEventListener('click', function () { go(-1); });
+  next.addEventListener('click', function () { go(1); });
+  t.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();

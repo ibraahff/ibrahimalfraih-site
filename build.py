@@ -91,8 +91,8 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219w">
-<script src="{base}assets/site.js?v=1219h" defer></script>
+<link rel="stylesheet" href="{base}assets/style.css?v=1219z">
+<script src="{base}assets/site.js?v=1219i" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
 {before}<div class="sheet">
@@ -231,6 +231,32 @@ TALKS = [
     ("أكتوبر 2016", EN("The Body, Veiling and the Politics of Location in Umayma al-Khamīs’ al-Wārifa") + "، جامعة غدانسك، بولندا", "paper"),
 ]
 KINDS = [("all", "الكل"), ("paper", "أوراق علمية"), ("lecture", "محاضرات"), ("panel", "جلسات حوارية"), ("chair", "إدارة ندوات"), ("media", "لقاءات إعلامية")]
+
+# المقالات والحوارات: (العنوان، البيانات، ملاحظة، الرابط، تاريخ النشر للترتيب)
+ARTICLES = [
+            ('<span dir="ltr" lang="en">After Eighteen Novels: The Long Silence of Rabee Jaber</span>', "ArabLit، ديسمبر 2026، بالإنجليزية", None,
+             "https://arablit.org/2026/12/16/after-eighteen-novels-the-long-silence-of-rabee-jaber/", '2026-12-16'),
+            ("أن تعود المدينة إلى الإنسان (2‑2)", "صحيفة الجزيرة، 11 ديسمبر 2026", None, "https://www.al-jazirah.com/2026/20261211/ph1.htm", '2026-12-11'),
+            ("جائزة الأمير عبدالعزيز بن عيّاف مدخلًا إلى سؤال الأنسنة والعلوم الإنسانية (1‑2)", "صحيفة الجزيرة، 10 ديسمبر 2026", None, "https://www.al-jazirah.com/2026/20261210/ph1.htm", '2026-12-10'),
+            ("العالم القادم عبر (نوافذ): في سياسات الترجمة وجغرافيا العبور", "الجزيرة الثقافية، 20 سبتمبر 2026", None, "https://www.al-jazirah.com/2026/20260920/cu1.htm", '2026-09-20'),
+            ("الدراسات الثقافية: تشكّل الحقل وحدود التلقي", "المجلة العربية، أغسطس 2025", None, "https://arabicmagazine.net/Arabic/articleDetails.aspx?Id=10813", '2025-08-00'),
+            ("الترجمة وتحليق العنقاء: رحلة النصوص من رماد اللغة إلى تجدد الروح", "مجلة ساتا، العدد الثالث، أبريل 2025 (الرابط يفتح العدد كاملًا)", None,
+             "https://www.flipsnack.com/F6B5CECC5A8/%E2%80%93z9ehgdrqwd/full-view.html", '2025-04-00'),
+            ("مقدمة كتاب «الإبل في الثقافة العربية»", "مجمع الملك سلمان العالمي للغة العربية", None, None, None),
+]
+
+X_ESSAYS = [
+            ("من الفهرس المطبوع إلى البيانات المفتوحة: (نوافذ) والإنسانيات الرقمية", "5 أكتوبر 2026", None, "https://x.com/ibalfraih/status/2107189951796335097", '2026-10-05'),
+            ("هل يمكن إنقاذ الجامعة بإضعافها؟ تأملات في تجربة جامعة إكستر", "7 أغسطس 2026", None, "https://x.com/ibalfraih/status/2085683881148113124", '2026-08-07'),
+            ("سوق العمل بوصفه حجة مضلِّلة", "23 أبريل 2026", None, "https://x.com/ibalfraih/status/2047384740550914541", '2026-04-23'),
+]
+
+INTERVIEWS = [
+            ('<span dir="ltr" lang="en">Writing Is Rediscovering the Tangible</span>', "حاوره أحمد الحقيل. ArabLit، أكتوبر 2026، بالإنجليزية", None,
+             "https://arablit.org/2026/10/08/writing-is-rediscovering-the-tangible/", '2026-10-08'),
+            ("كرسي الأدب السعودي أصدر أكثر من 100 كتاب ودراسة وترجمة", "حاوره علي القحطاني. الجزيرة الثقافية، يونيو 2024", None,
+             "https://www.al-jazirah.com/2024/20240607/cm3.htm", '2024-06-07'),
+]
 
 PAGES = {}
 
@@ -376,30 +402,11 @@ PAGES["articles"] = ("المقالات والحوارات", "المقـــال�
     "مقالات كتبها، وحوارات صحفية أُجريت معه.",
     "\n".join([
         h2("مقالات", "مقـــالات"),
-        thabat([
-            ('<span dir="ltr" lang="en">After Eighteen Novels: The Long Silence of Rabee Jaber</span>', "ArabLit، ديسمبر 2026، بالإنجليزية", None,
-             "https://arablit.org/2026/12/16/after-eighteen-novels-the-long-silence-of-rabee-jaber/"),
-            ("أن تعود المدينة إلى الإنسان (2‑2)", "صحيفة الجزيرة، 11 ديسمبر 2026", None, "https://www.al-jazirah.com/2026/20261211/ph1.htm"),
-            ("جائزة الأمير عبدالعزيز بن عيّاف مدخلًا إلى سؤال الأنسنة والعلوم الإنسانية (1‑2)", "صحيفة الجزيرة، 10 ديسمبر 2026", None, "https://www.al-jazirah.com/2026/20261210/ph1.htm"),
-            ("العالم القادم عبر (نوافذ): في سياسات الترجمة وجغرافيا العبور", "الجزيرة الثقافية، 20 سبتمبر 2026", None, "https://www.al-jazirah.com/2026/20260920/cu1.htm"),
-            ("الدراسات الثقافية: تشكّل الحقل وحدود التلقي", "المجلة العربية، أغسطس 2025", None, "https://arabicmagazine.net/Arabic/articleDetails.aspx?Id=10813"),
-            ("الترجمة وتحليق العنقاء: رحلة النصوص من رماد اللغة إلى تجدد الروح", "مجلة ساتا، العدد الثالث، أبريل 2025 (الرابط يفتح العدد كاملًا)", None,
-             "https://www.flipsnack.com/F6B5CECC5A8/%E2%80%93z9ehgdrqwd/full-view.html"),
-            ("مقدمة كتاب «الإبل في الثقافة العربية»", "مجمع الملك سلمان العالمي للغة العربية", None, None),
-        ]),
+        thabat([r[:4] for r in ARTICLES]),
         h2("مقالات في منصة X", "مقـــالات في منصة X"),
-        thabat([
-            ("من الفهرس المطبوع إلى البيانات المفتوحة: (نوافذ) والإنسانيات الرقمية", "5 أكتوبر 2026", None, "https://x.com/ibalfraih/status/2107189951796335097"),
-            ("هل يمكن إنقاذ الجامعة بإضعافها؟ تأملات في تجربة جامعة إكستر", "7 أغسطس 2026", None, "https://x.com/ibalfraih/status/2085683881148113124"),
-            ("سوق العمل بوصفه حجة مضلِّلة", "23 أبريل 2026", None, "https://x.com/ibalfraih/status/2047384740550914541"),
-        ]),
+        thabat([r[:4] for r in X_ESSAYS]),
         h2("حوارات", "حـــوارات"),
-        thabat([
-            ('<span dir="ltr" lang="en">Writing Is Rediscovering the Tangible</span>', "حاوره أحمد الحقيل. ArabLit، أكتوبر 2026، بالإنجليزية", None,
-             "https://arablit.org/2026/10/08/writing-is-rediscovering-the-tangible/"),
-            ("كرسي الأدب السعودي أصدر أكثر من 100 كتاب ودراسة وترجمة", "حاوره علي القحطاني. الجزيرة الثقافية، يونيو 2024", None,
-             "https://www.al-jazirah.com/2024/20240607/cm3.htm"),
-        ]),
+        thabat([r[:4] for r in INTERVIEWS]),
     ]))
 
 PAGES["projects"] = ("المشاريع", "المشـــاريع",
@@ -505,7 +512,7 @@ def home():
 """
     main = f"""    <div class="title-page">
       <div class="title-text">
-        <h1 class="identity rotating" aria-label="الأدب، النقد، الهوية، التراث، السينما، الفنون، الكتابة، الترجمة، الدراسات المقارنة، الإنسانيات الرقمية"><span class="pairs" aria-hidden="true"><span class="pair is-on"><b>الأدب</b> <i>∵</i> <b>النقد</b></span><span class="pair"><b>الهوية</b> <i>∵</i> <b>التراث</b></span><span class="pair"><b>السينما</b> <i>∵</i> <b>الفنون</b></span><span class="pair"><b>الكتابة</b> <i>∵</i> <b>الترجمة</b></span><span class="pair"><b>الدراسات المقارنة</b><i class="stack">∵</i><b>الإنسانيات الرقمية</b></span></span></h1>
+        <h1 class="identity rotating" aria-label="الأدب، النقد، الهوية، التراث، السينما، الفنون، الكتابة، الترجمة، الدراسات الثقافية، الدراسات المقارنة، الإنسانيات الرقمية"><span class="pairs" aria-hidden="true"><span class="pair is-on"><b>الأدب</b> <i>∵</i> <b>النقد</b></span><span class="pair"><b>الهوية</b> <i>∵</i> <b>التراث</b></span><span class="pair"><b>السينما</b> <i>∵</i> <b>الفنون</b></span><span class="pair"><b>الكتابة</b> <i>∵</i> <b>الترجمة</b></span><span class="pair"><b>الدراسات الثقافية</b><i class="stack">∵</i><b>الدراسات المقارنة</b><i class="stack">∵</i><b>الإنسانيات الرقمية</b></span></span></h1>
       </div>
       <div class="prints-wrap">
         <div class="prints" aria-label="صور">
@@ -515,6 +522,7 @@ def home():
       </div>
     </div>
 
+{latest_section(LATEST[:9], "أحدث الإضافات", "أحـــدث الإضافات", "latest/", "عرض الكل", "السابق", "التالي", "→", "←", "أحدث الإضافات")}
     <div class="safha">
       <div class="matn"><p>{matn}</p></div>
       <ol class="fihris">
@@ -630,6 +638,66 @@ if POSTS:
 else:
     blog_body = '    <p class="empty">لم تُنشر مقالات بعد.</p>'
 PAGES["blog"] = ("المدونة", "المدونـــة", "مقالات عامة يكتبها إبراهيم الفريح.", blog_body)
+
+
+# أحدث الإضافات: تُجمع تلقائيًّا من المدونة والمقالات والحوارات والمشاركات، وتُرتَّب من الأحدث إلى الأقدم
+KIND_ONE = {"paper": "ورقة علمية", "lecture": "محاضرة", "panel": "جلسة حوارية", "chair": "إدارة ندوة", "media": "لقاء إعلامي"}
+
+
+def ar_date(iso):
+    y, m, d = iso.split("-")
+    return (f"{int(d)} " if d != "00" else "") + f"{AR_MONTHS[int(m) - 1]} {y}"
+
+
+def month_key(text, months):
+    m = re.search(r"(\d{4})", text)
+    for i, name in enumerate(months):
+        if name in text and m:
+            return f"{m.group(1)}-{i + 1:02d}-00"
+    return None
+
+
+def collect_latest(posts, rows_by_cat, talks, kinds, months, base, blog_href, blog_cat, fmt_date):
+    items = []
+    for p in posts:
+        items.append({"sort": p["sort"], "cat": blog_cat, "title": p["title"], "date": p["date"], "href": blog_href(p)})
+    for rows, cat in rows_by_cat:
+        for t, _, _, h, d in rows:
+            if d:
+                items.append({"sort": d, "cat": cat, "title": t, "date": fmt_date(d), "href": h or f"{base}articles/"})
+    for d, text, kind in talks:
+        k = month_key(d, months)
+        if k:
+            items.append({"sort": k, "cat": kinds[kind], "title": text, "date": d, "href": f"{base}talks/"})
+    return sorted(items, key=lambda x: x["sort"], reverse=True)
+
+
+def latest_section(items, heading, kashida, all_href, all_label, prev_label, next_label, prev_arrow, next_arrow, label):
+    lis = "\n".join(
+        f'        <li><a href="{x["href"]}"><span class="cat">{x["cat"]}</span><span class="title">{x["title"]}</span><span class="date">{x["date"]}</span></a></li>'
+        for x in items)
+    return f"""    <section class="latest" aria-label="{label}">
+      <div class="latest-head">
+        <h2 aria-label="{heading}">{kashida}</h2>
+        <div class="latest-nav">
+          <button type="button" class="prev" aria-label="{prev_label}">{prev_arrow}</button>
+          <button type="button" class="next" aria-label="{next_label}">{next_arrow}</button>
+          <a class="all" href="{all_href}">{all_label}</a>
+        </div>
+      </div>
+      <ol class="latest-track">
+{lis}
+      </ol>
+    </section>
+"""
+
+
+LATEST = collect_latest(POSTS, [(ARTICLES, "مقالة"), (X_ESSAYS, "مقالة في منصة X"), (INTERVIEWS, "حوار")], TALKS, KIND_ONE, AR_MONTHS,
+                        "", lambda p: f'blog/{p["slug"]}/', "المدونة", ar_date)
+PAGES["latest"] = ("أحدث الإضافات", "أحـــدث الإضافات", "كل ما أُضيف إلى الموقع، من الأحدث إلى الأقدم.",
+    '    <ul class="thabat latest-all">\n' + "\n".join(
+        f'      <li>\n        <span class="cat">{x["cat"]}</span>\n        <span class="title"><a href="{x["href"].replace("blog/", "../blog/", 1) if x["href"].startswith("blog/") else ("../" + x["href"] if not x["href"].startswith("http") else x["href"])}">{x["title"]}</a></span>\n        <span class="data">{x["date"]}</span>\n      </li>'
+        for x in LATEST) + "\n    </ul>")
 
 
 def post_page(x):

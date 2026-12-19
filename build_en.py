@@ -49,8 +49,8 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219w">
-<script src="{base}assets/site.js?v=1219h" defer></script>
+<link rel="stylesheet" href="{base}assets/style.css?v=1219z">
+<script src="{base}assets/site.js?v=1219i" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
 <div class="sheet">
@@ -163,6 +163,31 @@ TALKS = [
 ]
 assert len(TALKS) == len(ar.TALKS)
 KINDS = [("all", "All"), ("paper", "Papers"), ("lecture", "Lectures"), ("panel", "Panels"), ("chair", "Sessions chaired"), ("media", "Media")]
+
+# (title, data, note, href, publication date for ordering)
+ARTICLES = [
+            ("After Eighteen Novels: The Long Silence of Rabee Jaber", "ArabLit, December 2026", None,
+             "https://arablit.org/2026/12/16/after-eighteen-novels-the-long-silence-of-rabee-jaber/", '2026-12-16'),
+            (AR("أن تعود المدينة إلى الإنسان (2‑2)"), "When the city returns to people, part 2. Al-Jazirah, 11 December 2026, in Arabic", None, "https://www.al-jazirah.com/2026/20261211/ph1.htm", '2026-12-11'),
+            (AR("جائزة الأمير عبدالعزيز بن عيّاف مدخلًا إلى سؤال الأنسنة والعلوم الإنسانية (1‑2)"), "The Prince Abdulaziz bin Ayyaf Award as a way into humanization and the humanities, part 1. Al-Jazirah, 10 December 2026, in Arabic", None, "https://www.al-jazirah.com/2026/20261210/ph1.htm", '2026-12-10'),
+            (AR("العالم القادم عبر (نوافذ): في سياسات الترجمة وجغرافيا العبور"), "The world arriving through Nawafidh: on the politics of translation. Al-Jazirah cultural supplement, 20 September 2026, in Arabic", None, "https://www.al-jazirah.com/2026/20260920/cu1.htm", '2026-09-20'),
+            (AR("الدراسات الثقافية: تشكّل الحقل وحدود التلقي"), "On cultural studies: the formation of the field and the limits of its reception. Al-Majalla Al-Arabiya, August 2025", None, "https://arabicmagazine.net/Arabic/articleDetails.aspx?Id=10813", '2025-08-00'),
+            (AR("الترجمة وتحليق العنقاء: رحلة النصوص من رماد اللغة إلى تجدد الروح"), "Translation and the flight of the phoenix. SATA magazine, issue 3, April 2025, in Arabic (link opens the full issue)", None, "https://www.flipsnack.com/F6B5CECC5A8/%E2%80%93z9ehgdrqwd/full-view.html", '2025-04-00'),
+            (AR("مقدمة كتاب «الإبل في الثقافة العربية»"), "Introduction to the book Camels in Arab Culture. King Salman Global Academy for Arabic Language", None, None, None),
+]
+
+X_ESSAYS = [
+            (AR("من الفهرس المطبوع إلى البيانات المفتوحة: (نوافذ) والإنسانيات الرقمية"), "From printed index to open data: Nawafidh and the digital humanities. 5 October 2026, in Arabic", None, "https://x.com/ibalfraih/status/2107189951796335097", '2026-10-05'),
+            (AR("هل يمكن إنقاذ الجامعة بإضعافها؟ تأملات في تجربة جامعة إكستر"), "Can a university be saved by weakening it? On the University of Exeter. 7 August 2026, in Arabic", None, "https://x.com/ibalfraih/status/2085683881148113124", '2026-08-07'),
+            (AR("سوق العمل بوصفه حجة مضلِّلة"), "The labour market as a misleading argument. 23 April 2026, in Arabic", None, "https://x.com/ibalfraih/status/2047384740550914541", '2026-04-23'),
+]
+
+INTERVIEWS = [
+            ("Writing Is Rediscovering the Tangible", "Interviewed by Ahmed Alhokail. ArabLit, October 2026", None,
+             "https://arablit.org/2026/10/08/writing-is-rediscovering-the-tangible/", '2026-10-08'),
+            (AR("كرسي الأدب السعودي أصدر أكثر من 100 كتاب ودراسة وترجمة"), "On the Saudi Literature Chair and its more than 100 books, studies and translations. Interviewed by Ali Al-Qahtani. Al-Jazirah cultural supplement, June 2024, in Arabic", None,
+             "https://www.al-jazirah.com/2024/20240607/cm3.htm", '2024-06-07'),
+]
 
 PAGES = {}
 PAGES["bio"] = ("About",
@@ -308,29 +333,11 @@ PAGES["articles"] = ("Essays and Interviews",
     "Essays he wrote and press interviews with him. Arabic pieces are listed under their Arabic titles.",
     "\n".join([
         h2("Essays"),
-        thabat([
-            ("After Eighteen Novels: The Long Silence of Rabee Jaber", "ArabLit, December 2026", None,
-             "https://arablit.org/2026/12/16/after-eighteen-novels-the-long-silence-of-rabee-jaber/"),
-            (AR("أن تعود المدينة إلى الإنسان (2‑2)"), "When the city returns to people, part 2. Al-Jazirah, 11 December 2026, in Arabic", None, "https://www.al-jazirah.com/2026/20261211/ph1.htm"),
-            (AR("جائزة الأمير عبدالعزيز بن عيّاف مدخلًا إلى سؤال الأنسنة والعلوم الإنسانية (1‑2)"), "The Prince Abdulaziz bin Ayyaf Award as a way into humanization and the humanities, part 1. Al-Jazirah, 10 December 2026, in Arabic", None, "https://www.al-jazirah.com/2026/20261210/ph1.htm"),
-            (AR("العالم القادم عبر (نوافذ): في سياسات الترجمة وجغرافيا العبور"), "The world arriving through Nawafidh: on the politics of translation. Al-Jazirah cultural supplement, 20 September 2026, in Arabic", None, "https://www.al-jazirah.com/2026/20260920/cu1.htm"),
-            (AR("الدراسات الثقافية: تشكّل الحقل وحدود التلقي"), "On cultural studies: the formation of the field and the limits of its reception. Al-Majalla Al-Arabiya, August 2025", None, "https://arabicmagazine.net/Arabic/articleDetails.aspx?Id=10813"),
-            (AR("الترجمة وتحليق العنقاء: رحلة النصوص من رماد اللغة إلى تجدد الروح"), "Translation and the flight of the phoenix. SATA magazine, issue 3, April 2025, in Arabic (link opens the full issue)", None, "https://www.flipsnack.com/F6B5CECC5A8/%E2%80%93z9ehgdrqwd/full-view.html"),
-            (AR("مقدمة كتاب «الإبل في الثقافة العربية»"), "Introduction to the book Camels in Arab Culture. King Salman Global Academy for Arabic Language", None, None),
-        ]),
+        thabat([r[:4] for r in ARTICLES]),
         h2("Essays on X"),
-        thabat([
-            (AR("من الفهرس المطبوع إلى البيانات المفتوحة: (نوافذ) والإنسانيات الرقمية"), "From printed index to open data: Nawafidh and the digital humanities. 5 October 2026, in Arabic", None, "https://x.com/ibalfraih/status/2107189951796335097"),
-            (AR("هل يمكن إنقاذ الجامعة بإضعافها؟ تأملات في تجربة جامعة إكستر"), "Can a university be saved by weakening it? On the University of Exeter. 7 August 2026, in Arabic", None, "https://x.com/ibalfraih/status/2085683881148113124"),
-            (AR("سوق العمل بوصفه حجة مضلِّلة"), "The labour market as a misleading argument. 23 April 2026, in Arabic", None, "https://x.com/ibalfraih/status/2047384740550914541"),
-        ]),
+        thabat([r[:4] for r in X_ESSAYS]),
         h2("Interviews"),
-        thabat([
-            ("Writing Is Rediscovering the Tangible", "Interviewed by Ahmed Alhokail. ArabLit, October 2026", None,
-             "https://arablit.org/2026/10/08/writing-is-rediscovering-the-tangible/"),
-            (AR("كرسي الأدب السعودي أصدر أكثر من 100 كتاب ودراسة وترجمة"), "On the Saudi Literature Chair and its more than 100 books, studies and translations. Interviewed by Ali Al-Qahtani. Al-Jazirah cultural supplement, June 2024, in Arabic", None,
-             "https://www.al-jazirah.com/2024/20240607/cm3.htm"),
-        ]),
+        thabat([r[:4] for r in INTERVIEWS]),
     ]))
 
 PAGES["projects"] = ("Projects",
@@ -387,6 +394,33 @@ else:
 PAGES["blog"] = ("Blog", "General essays by Ibrahim Alfraih. They are written and published in Arabic.", blog_body)
 
 
+EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+KIND_ONE = {"paper": "Paper", "lecture": "Lecture", "panel": "Panel", "chair": "Session chaired", "media": "Media"}
+
+
+def en_date(iso):
+    y, m, d = iso.split("-")
+    return (f"{int(d)} " if d != "00" else "") + f"{EN_MONTHS[int(m) - 1]} {y}"
+
+
+LATEST = ar.collect_latest(
+    [dict(p, title=AR(p["title"]), date=en_date(p["sort"])) for p in ar.POSTS],
+    [(ARTICLES, "Essay"), (X_ESSAYS, "Essay on X"), (INTERVIEWS, "Interview")], TALKS, KIND_ONE, EN_MONTHS,
+    "", lambda p: f'../blog/{p["slug"]}/', "Blog", en_date)
+
+
+def _rel(h):
+    if h.startswith("http") or h.startswith("../"):
+        return "../" + h if h.startswith("../") else h
+    return "../" + h
+
+
+PAGES["latest"] = ("Latest additions", "Everything added to the site, newest first.",
+    '    <ul class="thabat latest-all">\n' + "\n".join(
+        f'      <li>\n        <span class="cat">{x["cat"]}</span>\n        <span class="title"><a href="{_rel(x["href"])}">{x["title"]}</a></span>\n        <span class="data">{x["date"]}</span>\n      </li>'
+        for x in LATEST) + "\n    </ul>")
+
+
 def home():
     nav = "\n".join(f'      <li><a href="{s}/">{n}</a></li>' for s, n in NAV)
     lem = lambda href, text: f'<a class="lemma" href="{href}">{text}</a>'
@@ -422,7 +456,7 @@ def home():
 """
     main = f"""    <div class="title-page">
       <div class="title-text">
-        <h1 class="identity rotating" aria-label="Literature, Criticism, Identity, Heritage, Cinema, the Arts, Writing, Translation, Comparative Studies, Digital Humanities"><span class="pairs" aria-hidden="true"><span class="pair is-on"><b>Literature</b> <i>∵</i> <b>Criticism</b></span><span class="pair"><b>Identity</b> <i>∵</i> <b>Heritage</b></span><span class="pair"><b>Cinema</b> <i>∵</i> <b>the Arts</b></span><span class="pair"><b>Writing</b> <i>∵</i> <b>Translation</b></span><span class="pair"><b>Comparative Studies</b><i class="stack">∵</i><b>Digital Humanities</b></span></span></h1>
+        <h1 class="identity rotating" aria-label="Literature, Criticism, Identity, Heritage, Cinema, the Arts, Writing, Translation, Cultural Studies, Comparative Studies, Digital Humanities"><span class="pairs" aria-hidden="true"><span class="pair is-on"><b>Literature</b> <i>∵</i> <b>Criticism</b></span><span class="pair"><b>Identity</b> <i>∵</i> <b>Heritage</b></span><span class="pair"><b>Cinema</b> <i>∵</i> <b>the Arts</b></span><span class="pair"><b>Writing</b> <i>∵</i> <b>Translation</b></span><span class="pair"><b>Cultural Studies</b><i class="stack">∵</i><b>Comparative Studies</b><i class="stack">∵</i><b>Digital Humanities</b></span></span></h1>
       </div>
       <div class="prints-wrap">
         <div class="prints" aria-label="Photos">
@@ -432,6 +466,7 @@ def home():
       </div>
     </div>
 
+{ar.latest_section(LATEST[:9], "Latest additions", "Latest additions", "latest/", "View all", "Previous", "Next", "←", "→", "Latest additions")}
     <div class="safha">
       <div class="matn"><p>{matn}</p></div>
       <ol class="fihris">

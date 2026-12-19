@@ -533,3 +533,51 @@ html[lang="en"] .title-page h1.identity.rotating { font-size: clamp(2rem, 4.4vw,
 .videos + .thabat { margin-top: 2.5rem; }
 .title-page h1.identity.rotating .pair:has(i.stack) { justify-self: start; width: fit-content; }
 .title-page h1.identity.rotating .pair i.stack { text-align: center; }
+
+/* القسم الافتتاحي: مسافة علوية معتدلة بعد شريط التنقل، دون ارتفاع إلزامي */
+.home .title-page { min-height: 0; padding-top: clamp(40px, 4vw, 60px); padding-bottom: clamp(28px, 3.5vw, 48px); }
+.home .prints-wrap { max-width: 22rem; justify-self: center; width: 100%; }
+
+/* أحدث الإضافات */
+.latest { border-top: 1px solid var(--rule); padding-top: clamp(1.4rem, 3vw, 2.2rem); margin-bottom: clamp(3rem, 7vw, 5.5rem); }
+.latest-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.latest-head h2 { margin: 0; }
+.latest-nav { display: flex; align-items: center; gap: 0.35rem; }
+.latest-nav button { font: inherit; font-size: 1.05rem; line-height: 1; width: 2rem; height: 2rem; display: inline-grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; background: none; color: var(--ink); cursor: pointer; transition: border-color .3s, color .3s, opacity .3s; }
+.latest-nav button:hover:not(:disabled), .latest-nav button:focus-visible { border-color: var(--rubric); color: var(--rubric); }
+.latest-nav button:disabled { opacity: 0.3; cursor: default; }
+.latest-nav .all { margin-inline-start: 0.8rem; font-size: 0.95rem; color: var(--rubric); text-decoration: none; border-bottom: 1px solid currentColor; }
+.latest-track { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: calc(100% / 3);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.latest-track::-webkit-scrollbar { display: none; }
+.latest-track li { scroll-snap-align: start; border-inline-start: 1px solid var(--rule); min-width: 0; }
+.latest-track li:first-child { border-inline-start-color: transparent; }
+.latest-track a { display: flex; flex-direction: column; gap: 0.45rem; height: 100%; padding: 0.2rem clamp(1rem, 2.2vw, 1.8rem); text-decoration: none; color: inherit; }
+.latest-track li:first-child a { padding-inline-start: 0; }
+.latest-track .cat { color: var(--rubric); font-size: 0.85rem; }
+.latest-track .title { color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.12rem; line-height: 1.65;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; transition: color .3s; }
+.latest-track .date { color: var(--ink-soft); font-size: 0.82rem; margin-top: auto; }
+.latest-track a:hover .title, .latest-track a:focus-visible .title { color: var(--rubric); }
+html[lang="en"] .latest-track .title { font-weight: 500; font-size: 1.15rem; line-height: 1.4; }
+@media (max-width: 40rem) {
+  .latest-track { grid-auto-columns: 100%; }
+  .latest-track li { border-inline-start-color: transparent; }
+  .latest-track a { padding-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .latest-track { scroll-behavior: auto; } }
+.latest-all .cat { display: block; color: var(--rubric); font-size: 0.85rem; }
+.home .prints-wrap { max-width: 18rem; }
+.title-page h1.identity.rotating .pair i.stack { font-size: 0.6em; line-height: 0.9; padding: 0.05em 0; }
+@media (max-width: 52rem) {
+  .home .prints-wrap { max-width: 15rem; }
+  .title-page h1.identity.rotating .pair { align-self: start; }
+}
+@media (max-width: 52rem) {
+  .title-page h1.identity.rotating .pair { align-self: center; }
+  .home .title-page { gap: 1.6rem; }
+}
+@media (max-width: 40rem) {
+  .title-page h1.identity.rotating { font-size: 2rem; line-height: 1.25; }
+}
+@media (max-width: 40rem) { .latest-track .date { margin-top: 0.3rem; } .latest-track a { height: auto; } }
