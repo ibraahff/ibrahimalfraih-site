@@ -254,7 +254,7 @@ X_ESSAYS = [
 ]
 
 INTERVIEWS = [
-            ('<span dir="ltr" lang="en">Writing Is Rediscovering the Tangible</span>', "حاوره أحمد الحقيل. ArabLit، أكتوبر 2026، بالإنجليزية", None,
+            ('<span dir="ltr" lang="en">Writing Is Rediscovering the Tangible</span>', "حواره مع أحمد الحقيل. ArabLit، أكتوبر 2026، بالإنجليزية", None,
              "https://arablit.org/2026/10/08/writing-is-rediscovering-the-tangible/", '2026-10-08'),
             ("كرسي الأدب السعودي أصدر أكثر من 100 كتاب ودراسة وترجمة", "حاوره علي القحطاني. الجزيرة الثقافية، يونيو 2024", None,
              "https://www.al-jazirah.com/2024/20240607/cm3.htm", '2024-06-07'),
