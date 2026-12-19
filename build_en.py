@@ -7,7 +7,7 @@ import build as ar
 ROOT = ar.ROOT
 OUT = os.path.join(ROOT, "en")
 NAV = [("bio", "About"), ("translations", "Translations"), ("research", "Research"), ("talks", "Talks"),
-       ("articles", "Essays and Interviews"), ("blog", "Blog"), ("projects", "Projects"), ("contact", "Contact")]
+       ("articles", "Essays and Interviews"), ("blog", "Blog"), ("contact", "Contact")]  # projects hidden for now
 WHAT = {
     "bio": "Education, appointments and awards",
     "translations": "Translated books and work in preparation",
@@ -368,8 +368,8 @@ def home():
     lem = lambda href, text: f'<a class="lemma" href="{href}">{text}</a>'
     matn = ("Ibrahim Alfraih is an " + lem("bio/", "academic") + ", a " + lem("translations/", "translator")
             + " and an adviser on cultural and academic affairs. He works on " + lem("research/", "contemporary Saudi literature")
-            + ", cultural and comparative studies, translation and cinema. He supervises the " + lem("projects/", "Saudi Literature Chair")
-            + " at King Saud University and founded the Arabic Literary and Cultural Studies Network, " + lem("projects/", "ALCSN")
+            + ", cultural and comparative studies, translation and cinema. He supervises the " + lem("https://saudi-literature.com", "Saudi Literature Chair")
+            + " at King Saud University and founded the Arabic Literary and Cultural Studies Network, " + lem("https://alcsn.substack.com", "ALCSN")
             + ". He " + lem("talks/", "speaks") + " at conferences and seminars, and his "
             + lem("articles/", "essays and interviews") + " appear in the press.")
     news = [("brussels", "September 2026", "Paper at the ESPRit conference on periodicals and the world, Brussels"),
