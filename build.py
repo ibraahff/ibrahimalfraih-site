@@ -584,7 +584,7 @@ def home():
 {latest_section(LATEST[:9], "أحدث الإضافات", "أحـــدث الإضافات", "latest/", "عرض الكل", "السابق", "التالي", "→", "←", "أحدث الإضافات")}    </div>
 
 
-{latest}    <section class="memories">
+    <section class="memories">
       <h2 aria-label="صور">صـــور</h2>
       <ul>
         <li><figure class="print"><button type="button" class="zoom" data-full="assets/img/wing.jpg" data-caption="في طائرة العودة إلى الوطن، أبريل 2020"><img src="assets/img/wing.jpg" alt="جناح طائرة فوق الغيم وقت الغروب" loading="lazy"></button>

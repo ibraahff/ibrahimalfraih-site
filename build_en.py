@@ -469,7 +469,7 @@ def home():
 {ar.latest_section(LATEST[:9], "Latest additions", "Latest additions", "latest/", "View all", "Previous", "Next", "←", "→", "Latest additions")}    </div>
 
 
-{latest}    <section class="memories">
+    <section class="memories">
       <h2>Photographs</h2>
       <ul>
         <li><figure class="print"><button type="button" class="zoom" data-full="../assets/img/wing.jpg" data-caption="On the flight home, April 2020"><img src="../assets/img/wing.jpg" alt="An aircraft wing above the clouds at sunset" loading="lazy"></button>
