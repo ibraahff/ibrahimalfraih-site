@@ -184,7 +184,7 @@ X_ESSAYS = [
 ]
 
 INTERVIEWS = [
-            ("Writing Is Rediscovering the Tangible", "His interview with Ahmed Alhokail. ArabLit, October 2026", None,
+            ("Writing Is Rediscovering the Tangible", "Interview with Ahmed Alhokail. ArabLit, October 2026", None,
              "https://arablit.org/2026/10/08/writing-is-rediscovering-the-tangible/", '2026-10-08'),
             (AR("كرسي الأدب السعودي أصدر أكثر من 100 كتاب ودراسة وترجمة"), "On the Saudi Literature Chair and its more than 100 books, studies and translations. Interviewed by Ali Al-Qahtani. Al-Jazirah cultural supplement, June 2024, in Arabic", None,
              "https://www.al-jazirah.com/2024/20240607/cm3.htm", '2024-06-07'),
