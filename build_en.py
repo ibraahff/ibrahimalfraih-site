@@ -48,6 +48,8 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <meta name="description" content="Personal site of Dr. Ibrahim Alfraih, Associate Professor of Literary and Cultural Studies and Dean of the College of Humanities and Social Sciences, King Saud University.">
 <link rel="alternate" hreflang="ar" href="{ar_href}">
 {ar.FONTS}
+<link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
 <link rel="stylesheet" href="{base}assets/style.css?v=1219g">
 <script src="{base}assets/site.js?v=1219g" defer></script>
