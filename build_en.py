@@ -6,7 +6,7 @@ import build as ar
 
 ROOT = ar.ROOT
 OUT = os.path.join(ROOT, "en")
-NAV = [("bio", "About"), ("translations", "Translations"), ("research", "Publications"), ("talks", "Talks"),
+NAV = [("bio", "About"), ("translations", "Translations"), ("research", "Publications"), ("talks", "Audio and Video"),
        ("articles", "Essays and Interviews"), ("blog", "Blog"), ("contact", "Contact")]  # projects hidden for now
 WHAT = {
     "bio": "Education, appointments and awards",
@@ -78,8 +78,8 @@ def page(slug, title, lead, body):
     nav = "\n".join(f'      <li><a href="../{s}/"{cur if s == slug else ""}>{n}</a></li>' for s, n in NAV)
     main = f"""    <div class="page-head">
       <h1>{title}</h1>
-      <p class="lead">{lead}</p>
-    </div>
+{f"""      <p class="lead">{lead}</p>
+""" if lead else ""}    </div>
 {body}"""
     return shell("../../", f"{title} | Ibrahim Alfraih", LOGO.format(home="../", base="../../"),
                  f'<ul class="sections">\n{nav}\n      <li><a class="lang" href="../../{slug}/" lang="ar" dir="rtl">العربية</a></li>\n    </ul>',
@@ -283,10 +283,9 @@ PAGES["research"] = ("Publications",
         prose('<a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ">His Google Scholar page</a>'),
     ]))
 
-PAGES["talks"] = ("Talks",
-    "Papers, lectures, panels and media interviews, newest first. Titles of Arabic-language talks are given in translation.",
+PAGES["talks"] = ("Audio and Video",
+    "",
     "\n".join([
-        h2("Audio and video"),
         '    <ul class="videos">',
         "\n".join(video(*v) for v in VIDEOS),
         '    </ul>',

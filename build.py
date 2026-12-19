@@ -12,7 +12,7 @@ NAV = [
     ("bio", "نبذة"),
     ("translations", "الترجمات"),
     ("research", "الإنتاج العلمي"),
-    ("talks", "المشاركات"),
+    ("talks", "صوت وصورة"),
     ("articles", "المقالات والحوارات"),
     ("blog", "المدونة"),
     # ("projects", "المشاريع"),  مخفية مؤقتًا حتى يراجعها
@@ -120,7 +120,8 @@ def page(slug, title, kashida, lead, body):
     nav = "\n".join(f'      <li><a href="../{s}/"{cur if s == slug else ""}>{n}</a></li>' for s, n in NAV)
     main = f"""    <div class="page-head">
       <h1 aria-label="{title}">{kashida}</h1>
-      <p class="lead">{lead}</p>
+{f"""
+      <p class="lead">{lead}</p>""" if lead else ""}
     </div>
 {body}"""
     return shell("../", f"{title} | إبراهيم الفريح", '<a class="logo" href="../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../assets/img/signature.png?v=2" alt="إبراهيم الفريح" width="267" height="64"></a>',
@@ -349,10 +350,9 @@ PAGES["research"] = ("الإنتاج العلمي", "الإنتـــاج الع
         prose('<a href="https://scholar.google.com/citations?user=lIjFvCMAAAAJ">صفحته في Google Scholar</a>'),
     ]))
 
-PAGES["talks"] = ("المشاركات", "المشاركـــات",
-    "أوراق علمية ومحاضرات وجلسات حوارية ولقاءات إعلامية، من الأحدث إلى الأقدم.",
+PAGES["talks"] = ("صوت وصورة", "صـــوت وصورة",
+    "",
     "\n".join([
-        h2("صوت وصورة", "صـــوت وصورة"),
         '    <ul class="videos">',
         "\n".join(video(*v) for v in VIDEOS),
         '    </ul>',
@@ -475,7 +475,7 @@ def home():
     left = "\n".join([
         note("chair", "هـ", "https://saudi-literature.com", "كرسي الأدب السعودي", "يشرف عليه منذ عام 2023."),
         note("alsun", "و", "https://alcsn.substack.com", "شبكة «ألسن»", "يرأس تحرير نشرتها، وتصدر بالعربية والإنجليزية."),
-        note("talks", "ز", "talks/", "المشاركات", f"{len(TALKS)} مشاركة وأربعة لقاءات مصورة.",
+        note("talks", "ز", "talks/", "صوت وصورة", f"{len(TALKS)} مشاركة وأربعة لقاءات مصورة.",
              '<img class="wide" src="https://i.ytimg.com/vi/X9KpVIHDa70/mqdefault.jpg" alt="محاضرة نشأة الكتاب العربي">'),
         note("articles", "ح", "articles/", "المقالات والحوارات", "مقالات وترجمات وحوارات صحفية."),
     ])
