@@ -10,7 +10,7 @@
   --touch-light: #c9965c;
   --dark: #1a130d;          /* حمرة العناوين في المخطوطات */
   --rule: #0e0e0e26;
-  --display: "Year of the Camel", "Thmanyah Serif Text", serif;
+  --display: "Thmanyah Serif Text", serif;
   --text: "Uthman Taha", "Thmanyah Serif Text", "EB Garamond", serif;
   --measure: 34rem;
 }
@@ -474,7 +474,7 @@ html[lang="ar"] .memories .story { font-family: var(--text); font-size: 1.15rem;
 .post .sub-title { color: var(--rubric); margin-top: -0.6em; }
 html[lang="en"] .memories .story, html[lang="en"] .post-card .date { font-family: var(--text); }
 html[lang="en"] [lang="ar"] { font-family: "Uthman Taha", "Thmanyah Serif Text", serif; }
-html[lang="en"] .title[lang="ar"], html[lang="en"] .posts .title { font-family: "Year of the Camel", "Thmanyah Serif Text", serif; }
+html[lang="en"] .title[lang="ar"], html[lang="en"] .posts .title { font-family: "Thmanyah Serif Text", serif; }
 html[lang="en"] .running-head .lang { font-family: "Thmanyah Serif Text", serif; }
 
 /* الواجهة: الهوية الفكرية عنوانًا، والاسم والصفة سطرًا تحتها (الاسم في التوقيع أعلى الصفحة) */
