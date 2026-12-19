@@ -91,7 +91,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220k">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220l">
 <script src="{base}assets/site.js?v=1220d" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
