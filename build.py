@@ -755,19 +755,11 @@ def series_posts():
 
 
 def series_bayan():
-    for x in series_posts():
-        paras, out, on = x["paras"], [], False
-        for b in paras:
-            if b.startswith("## "):
-                if on:
-                    break
-                on = "بيان هذه الرسائل" in b
-                continue
-            if on:
-                out.append(b)
-        if out:
-            return out
-    return []
+    """نص «بيان هذه الرسائل» محفوظ في content/series-al-ajab.md"""
+    path = os.path.join(ROOT, "content", "series-al-ajab.md")
+    if not os.path.exists(path):
+        return []
+    return [x.strip() for x in open(path, encoding="utf-8").read().split("\n\n") if x.strip()]
 
 
 def series_page():
