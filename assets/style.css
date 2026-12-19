@@ -522,3 +522,10 @@ html[lang="en"] .title-page h1.identity { line-height: 1.1; font-size: clamp(2.2
 html[lang="en"] .title-page h1.identity.rotating { font-size: clamp(2rem, 4.4vw, 3.9rem); }
 .title-page h1.identity.rotating .pair { align-self: center; }
 .title-page h1.identity.rotating .pair b { font-weight: inherit; white-space: nowrap; }
+
+.title-page h1.identity.rotating .pair i { font-family: "Thmanyah Serif Display", "Noto Sans Math", "Cambria Math", "DejaVu Sans", serif; font-size: 0.62em; vertical-align: 0.18em; padding: 0 0.15em; }
+.title-page h1.identity.rotating .pair b { display: inline; }
+.title-page h1.identity.rotating .pair i.stack { display: block; padding: 0.05em 0; line-height: 1.1; vertical-align: 0; }
+.title-page h1.identity.rotating .pair:has(i.stack) b { display: block; }
+.title-page h1.identity.rotating .pair i { font-size: 0.85em; vertical-align: 0.05em; }
+.title-page h1.identity.rotating .pair i.stack { line-height: 1; padding: 0.1em 0 0.15em; }

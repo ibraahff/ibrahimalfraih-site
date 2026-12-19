@@ -49,7 +49,7 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1219r">
+<link rel="stylesheet" href="{base}assets/style.css?v=1219t">
 <script src="{base}assets/site.js?v=1219h" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -386,7 +386,7 @@ def home():
 """
     main = f"""    <div class="title-page">
       <div class="title-text">
-        <h1 class="identity rotating" aria-label="Literature, Criticism, Identity, Heritage, Cinema, the Arts, Writing, Translation, Comparative Studies, Digital Humanities"><span class="pairs" aria-hidden="true"><span class="pair is-on"><b>Literature</b> <i>·</i> <b>Criticism</b></span><span class="pair"><b>Identity</b> <i>·</i> <b>Heritage</b></span><span class="pair"><b>Cinema</b> <i>·</i> <b>the Arts</b></span><span class="pair"><b>Writing</b> <i>·</i> <b>Translation</b></span><span class="pair"><b>Comparative Studies</b> <i>·</i> <b>Digital Humanities</b></span></span></h1>
+        <h1 class="identity rotating" aria-label="Literature, Criticism, Identity, Heritage, Cinema, the Arts, Writing, Translation, Comparative Studies, Digital Humanities"><span class="pairs" aria-hidden="true"><span class="pair is-on"><b>Literature</b> <i>∵</i> <b>Criticism</b></span><span class="pair"><b>Identity</b> <i>∵</i> <b>Heritage</b></span><span class="pair"><b>Cinema</b> <i>∵</i> <b>the Arts</b></span><span class="pair"><b>Writing</b> <i>∵</i> <b>Translation</b></span><span class="pair"><b>Comparative Studies</b><i class="stack">∵</i><b>Digital Humanities</b></span></span></h1>
       </div>
       <div class="prints-wrap">
         <div class="prints" aria-label="Photos">
