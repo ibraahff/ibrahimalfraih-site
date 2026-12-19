@@ -273,8 +273,20 @@ PAGES["articles"] = ("Essays and Interviews",
     "\n".join([
         h2("Essays"),
         thabat([
-            (AR("الدراسات الثقافية: تشكّل الحقل وحدود التلقي"), "On cultural studies: the formation of the field and the limits of its reception. Al-Majalla Al-Arabiya, 2025", None, None),
+            ("After Eighteen Novels: The Long Silence of Rabee Jaber", "ArabLit, December 2026", None,
+             "https://arablit.org/2026/12/16/after-eighteen-novels-the-long-silence-of-rabee-jaber/"),
+            (AR("أن تعود المدينة إلى الإنسان (2‑2)"), "When the city returns to people, part 2. Al-Jazirah, 11 December 2026, in Arabic", None, "https://www.al-jazirah.com/2026/20261211/ph1.htm"),
+            (AR("جائزة الأمير عبدالعزيز بن عيّاف مدخلًا إلى سؤال الأنسنة والعلوم الإنسانية (1‑2)"), "The Prince Abdulaziz bin Ayyaf Award as a way into humanization and the humanities, part 1. Al-Jazirah, 10 December 2026, in Arabic", None, "https://www.al-jazirah.com/2026/20261210/ph1.htm"),
+            (AR("العالم القادم عبر (نوافذ): في سياسات الترجمة وجغرافيا العبور"), "The world arriving through Nawafidh: on the politics of translation. Al-Jazirah cultural supplement, 20 September 2026, in Arabic", None, "https://www.al-jazirah.com/2026/20260920/cu1.htm"),
+            (AR("الدراسات الثقافية: تشكّل الحقل وحدود التلقي"), "On cultural studies: the formation of the field and the limits of its reception. Al-Majalla Al-Arabiya, August 2025", None, "https://arabicmagazine.net/Arabic/articleDetails.aspx?Id=10813"),
+            (AR("الترجمة وتحليق العنقاء: رحلة النصوص من رماد اللغة إلى تجدد الروح"), "Translation and the flight of the phoenix. SATA magazine, issue 3, April 2025, in Arabic (link opens the full issue)", None, "https://www.flipsnack.com/F6B5CECC5A8/%E2%80%93z9ehgdrqwd/full-view.html"),
             (AR("مقدمة كتاب «الإبل في الثقافة العربية»"), "Introduction to the book Camels in Arab Culture. King Salman Global Academy for Arabic Language", None, None),
+        ]),
+        h2("Essays on X"),
+        thabat([
+            (AR("من الفهرس المطبوع إلى البيانات المفتوحة: (نوافذ) والإنسانيات الرقمية"), "From printed index to open data: Nawafidh and the digital humanities. 5 October 2026, in Arabic", None, "https://x.com/ibalfraih/status/2107189951796335097"),
+            (AR("هل يمكن إنقاذ الجامعة بإضعافها؟ تأملات في تجربة جامعة إكستر"), "Can a university be saved by weakening it? On the University of Exeter. 7 August 2026, in Arabic", None, "https://x.com/ibalfraih/status/2085683881148113124"),
+            (AR("سوق العمل بوصفه حجة مضلِّلة"), "The labour market as a misleading argument. 23 April 2026, in Arabic", None, "https://x.com/ibalfraih/status/2047384740550914541"),
         ]),
         h2("Interviews with him"),
         thabat([
