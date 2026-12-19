@@ -38,7 +38,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
 def footer(base):
     return f"""  <footer class="colophon">
     <img class="sig" src="{base}assets/img/signature-light.png?v=2" alt="إبراهيم الفريح" width="246" height="59">
-    <span class="rights">جميع الحقوق محفوظة © {YEAR} إبراهيم بن عبدالرحمن الفريح</span>
+    <span class="rights">جميع الحقوق محفوظة © {YEAR} إبراهيم الفريح</span>
     <ul>
       <li><a href="https://x.com/ibalfraih" dir="ltr" lang="en">X</a></li>
       <li><a href="https://www.linkedin.com/in/ibalfraih" dir="ltr" lang="en">LinkedIn</a></li>
@@ -58,7 +58,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="الموقع الشخصي للدكتور إبراهيم بن عبدالرحمن الفريح، أستاذ الدراسات الأدبية والثقافية المشارك وعميد كلية العلوم الإنسانية والاجتماعية بجامعة الملك سعود.">
+<meta name="description" content="الموقع الشخصي للدكتور إبراهيم الفريح، أستاذ الدراسات الأدبية والثقافية المشارك وعميد كلية العلوم الإنسانية والاجتماعية بجامعة الملك سعود.">
 {FONTS}
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
