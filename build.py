@@ -91,7 +91,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220h">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220i">
 <script src="{base}assets/site.js?v=1220d" defer></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -740,10 +740,76 @@ PAGES["latest"] = ("أحدث الإضافات", "أحـــدث الإضافات
         for x in LATEST) + "\n    </ul>")
 
 
+
+# صفحة السلسلة: «العَجَب مما استحسنه العَرَب»
+SERIES = {
+    "slug": "al-ajab",
+    "key": "العجب مما استحسنه العرب",
+    "title": "العَجَب مما استحسنه العَرَب",
+    "subtitle": "رسائل في غرائب العادات المستحدثة ومثالبها",
+}
+
+
+def series_posts():
+    return sorted([x for x in POSTS if SERIES["key"] in x.get("series", "")], key=lambda x: x["sort"])
+
+
+def series_bayan():
+    for x in series_posts():
+        paras, out, on = x["paras"], [], False
+        for b in paras:
+            if b.startswith("## "):
+                if on:
+                    break
+                on = "بيان هذه الرسائل" in b
+                continue
+            if on:
+                out.append(b)
+        if out:
+            return out
+    return []
+
+
+def series_page():
+    nav = "\n".join(f'      <li><a href="../../{s}/"' + (' aria-current="page"' if s == "blog" else "") + f'>{n}</a></li>' for s, n in NAV)
+    items = "\n".join(
+        f'      <li><a href="../{x["slug"]}/"><span class="date">{x["date"]}</span><span class="title">{x["title"]}</span>'
+        + (f'<span class="sub">{x["subtitle"]}</span>' if x["subtitle"] else "") + '</a></li>' for x in series_posts())
+    main = f"""    <div class="page-head">
+      <p class="post-series">سلسلة رسائل</p>
+      <h1>{SERIES["title"]}</h1>
+      <p class="lead">{SERIES["subtitle"]}</p>
+    </div>
+    <article class="post">
+      <h2>بيان هذه الرسائل</h2>
+{render_post(series_bayan())}
+    </article>
+    <section class="series-list">
+      <h2>الرسائل</h2>
+      <ol class="posts">
+{items}
+      </ol>
+    </section>
+    <p class="more"><a href="../">كل المقالات</a></p>"""
+    return shell("../../", f'{SERIES["title"]} | إبراهيم الفريح', '<a class="logo" href="../../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../../assets/img/signature.png?v=2" alt="إبراهيم الفريح" width="267" height="64"></a>',
+                 f'<ul class="sections">\n{nav}\n    </ul>', main, "inner post-page")
+
+
+if series_posts():
+    _d = os.path.join(ROOT, "blog", SERIES["slug"])
+    os.makedirs(_d, exist_ok=True)
+    with open(os.path.join(_d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(series_page())
+    print("built series", SERIES["slug"])
+
+
 def post_page(x):
     nav = "\n".join(f'      <li><a href="../../{s}/"' + (' aria-current="page"' if s == "blog" else "") + f'>{n}</a></li>' for s, n in NAV)
     body = render_post(x["paras"])
-    ser = f'\n      <p class="post-series">{x["series"]}</p>' if x["series"] else ""
+    ser_text = x["series"]
+    if ser_text and SERIES["key"] in ser_text:
+        ser_text = f'<a href="../{SERIES["slug"]}/">{ser_text}</a>'
+    ser = f'\n      <p class="post-series">{ser_text}</p>' if x["series"] else ""
     sub = f'\n      <p class="lead">{x["subtitle"]}</p>' if x["subtitle"] else ""
     main = f"""    <div class="page-head">
       <p class="post-date">{x["date"]}</p>{ser}
