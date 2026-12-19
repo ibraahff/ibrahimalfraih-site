@@ -475,3 +475,12 @@ html[lang="en"] .memories .story, html[lang="en"] .post-card .date { font-family
 html[lang="en"] [lang="ar"] { font-family: "Uthman Taha", "Thmanyah Serif Text", serif; }
 html[lang="en"] .title[lang="ar"], html[lang="en"] .posts .title { font-family: "Year of the Camel", "Thmanyah Serif Text", serif; }
 html[lang="en"] .running-head .lang { font-family: "Thmanyah Serif Text", serif; }
+
+/* الواجهة: الهوية الفكرية عنوانًا، والاسم والصفة سطرًا تحتها (الاسم في التوقيع أعلى الصفحة) */
+.title-page h1.identity { white-space: normal; line-height: 1.35; }
+.title-page h1.identity span { display: block; }
+.title-page h1.identity i { font-style: normal; color: var(--rubric); font-weight: 400; padding: 0 .08em; }
+html[lang="en"] .title-page h1.identity { line-height: 1.1; font-size: clamp(2.2rem, 5vw, 4.4rem); }
+.title-page h1.identity span { white-space: nowrap; }
+.title-page .byline { margin: clamp(1.6rem, 4vw, 2.6rem) 0 0; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--rubric); line-height: 1.8; }
+.title-page .byline strong { color: var(--ink); font-weight: 700; }

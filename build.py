@@ -437,11 +437,8 @@ def home():
 """
     main = f"""    <div class="title-page">
       <div class="title-text">
-        <h1 aria-label="إبراهيم الفريح">إبراهيـــم الفريـــح</h1>
-        <ul class="roles">
-          <li>أستاذ الدراسات الأدبية والثقافية المشارك</li>
-          <li>عميد كلية العلوم الإنسانية والاجتماعية، جامعة الملك سعود</li>
-        </ul>
+        <h1 class="identity" aria-label="الأدب، الثقافة، النقد، الترجمة"><span>الأدب <i>·</i> الثقافة</span><span>النقد <i>·</i> الترجمة</span></h1>
+        <p class="byline"><strong>إبراهيم الفريح</strong>، أستاذ الدراسات الأدبية والثقافية المشارك، جامعة الملك سعود</p>
       </div>
       <div class="prints-wrap">
         <div class="prints" aria-label="صور">
