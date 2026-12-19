@@ -531,3 +531,5 @@ html[lang="en"] .title-page h1.identity.rotating { font-size: clamp(2rem, 4.4vw,
 .title-page h1.identity.rotating .pair i.stack { line-height: 1; padding: 0.1em 0 0.15em; }
 @media (min-width: 58rem) { .with-figure .portrait-shot { margin-top: -9.5rem; } }
 .videos + .thabat { margin-top: 2.5rem; }
+.title-page h1.identity.rotating .pair:has(i.stack) { justify-self: start; width: fit-content; }
+.title-page h1.identity.rotating .pair i.stack { text-align: center; }
