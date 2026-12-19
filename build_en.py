@@ -10,10 +10,10 @@ NAV = [("bio", "About"), ("translations", "Translations"), ("research", "Researc
        ("articles", "Essays and Interviews"), ("blog", "Blog"), ("contact", "Contact")]  # projects hidden for now
 WHAT = {
     "bio": "Education, appointments and awards",
-    "translations": "Translated books and work in preparation",
+    "translations": "Translated books, translations for Mana and Hekmah, and work in preparation",
     "research": "Journal articles and book chapters",
     "talks": "Conferences, lectures and recorded interviews",
-    "articles": "Essays, translations and press interviews",
+    "articles": "Essays and press interviews",
     "blog": "His general essays, published here in Arabic",
     "projects": "Saudi Literature Chair, ALCSN, and editorial work",
     "contact": "Email and accounts",
@@ -212,7 +212,7 @@ PAGES["bio"] = ("About",
     ]))
 
 PAGES["translations"] = ("Translations",
-    "Two books translated from English into Arabic, and three books in preparation.",
+    "Two books translated from English into Arabic, shorter translations for the Mana and Hekmah platforms, and three books in preparation. Arabic pieces are listed under their Arabic titles.",
     "\n".join([
         '    <ul class="books">',
         book("../../", "cover-rise", "The Rise of the Arabic Book", "Beatrice Gruendler. Arabic edition: Dar Mana, 2022",
@@ -220,6 +220,18 @@ PAGES["translations"] = ("Translations",
         book("../../", "cover-critique", "Is Critique Secular?", "Talal Asad, Wendy Brown, Judith Butler, Saba Mahmood. Arabic edition: Dar Jadawel, 2017"),
         '    </ul>',
         '    ' + figure("../../", "gruendler", PHOTOS[1][1], "wide"),
+        h2("Translations for the Mana platform"),
+        thabat([
+            (AR("المخطوطات العربية"), "Arabic manuscripts, by Beatrice Gruendler. April 2021", None, None),
+            (AR("المحاكاة السردية بوصفها سبيلًا إلى معرفة الذات وتطويرها"), "On narrative simulation as a path to self-knowledge. March 2021", None, None),
+            (AR("هل يتمحور السرد الأدبي حول الحقيقة أو المعنى؟"), "On whether literary narrative turns on truth or meaning. November 2020", None, None),
+        ]),
+        h2("Translations for the Hekmah platform"),
+        thabat([
+            (AR("الفكر الديني والعاطفة العلمانية: انقسام غير قابل للقياس"), "On religious reason and secular affect. March 2018", None, None),
+            (AR("حوار مع الروائي الياباني هاروكي موراكامي"), "An interview with the Japanese novelist Haruki Murakami. August 2016", None, None),
+            (AR("حوار مع صبا محمود: الحرية الدينية والأقليات والإسلام"), "An interview with Saba Mahmood on religious freedom, minorities and Islam. March 2016", None, None),
+        ]),
         h2("In preparation"),
         thabat([
             ("Ghostwriting: The Hidden Author and the Making of Voice in the Modern Age", "Authored book, in Arabic", None, None),
@@ -269,7 +281,7 @@ PAGES["talks"] = ("Talks",
     ]))
 
 PAGES["articles"] = ("Essays and Interviews",
-    "Essays he wrote, texts he translated, and press interviews with him. Arabic pieces are listed under their Arabic titles.",
+    "Essays he wrote and press interviews with him. Arabic pieces are listed under their Arabic titles.",
     "\n".join([
         h2("Essays"),
         thabat([
@@ -294,18 +306,6 @@ PAGES["articles"] = ("Essays and Interviews",
              "https://arablit.org/2026/10/08/writing-is-rediscovering-the-tangible/"),
             (AR("كرسي الأدب السعودي أصدر أكثر من 100 كتاب ودراسة وترجمة"), "On the Saudi Literature Chair and its more than 100 books, studies and translations. Interviewed by Ali Al-Qahtani. Al-Jazirah cultural supplement, June 2024, in Arabic", None,
              "https://www.al-jazirah.com/2024/20240607/cm3.htm"),
-        ]),
-        h2("Translations for the Mana platform"),
-        thabat([
-            (AR("المخطوطات العربية"), "Arabic manuscripts, by Beatrice Gruendler. April 2021", None, None),
-            (AR("المحاكاة السردية بوصفها سبيلًا إلى معرفة الذات وتطويرها"), "On narrative simulation as a path to self-knowledge. March 2021", None, None),
-            (AR("هل يتمحور السرد الأدبي حول الحقيقة أو المعنى؟"), "On whether literary narrative turns on truth or meaning. November 2020", None, None),
-        ]),
-        h2("Translations for the Hekmah platform"),
-        thabat([
-            (AR("الفكر الديني والعاطفة العلمانية: انقسام غير قابل للقياس"), "On religious reason and secular affect. March 2018", None, None),
-            (AR("حوار مع الروائي الياباني هاروكي موراكامي"), "An interview with the Japanese novelist Haruki Murakami. August 2016", None, None),
-            (AR("حوار مع صبا محمود: الحرية الدينية والأقليات والإسلام"), "An interview with Saba Mahmood on religious freedom, minorities and Islam. March 2016", None, None),
         ]),
     ]))
 
