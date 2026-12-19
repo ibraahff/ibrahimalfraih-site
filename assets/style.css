@@ -487,4 +487,4 @@ html[lang="en"] .title-page h1.identity { line-height: 1.1; font-size: clamp(2.2
 .title-page .byline strong { color: var(--ink); font-weight: 700; }
 
 /* صورة صفحة النبذة: ترتفع لتحاذي العنوان على الشاشات العريضة */
-@media (min-width: 68rem) { .with-figure .portrait-shot { margin-top: -13.5rem; } }
+@media (min-width: 58rem) { .with-figure .portrait-shot { margin-top: -13.5rem; } }
