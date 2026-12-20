@@ -1,7 +1,9 @@
 # إعداد محرر Pages CMS (https://app.pagescms.org) لكتابة تدوينات المدونة
 media:
-  input: assets/img
-  output: assets/img
+  - name: default
+    label: الصور
+    input: assets/img
+    output: assets/img
 content:
   - name: posts
     label: المدونة
@@ -38,6 +40,23 @@ content:
       - name: image
         label: الصورة تحت العنوان الفرعي
         type: image
+        options:
+          media: default
       - name: body
         label: النص
         type: rich-text
+        description: "ظلّل الكلمة لتظهر أدوات التنسيق (عريض، مائل، رابط، عنوان). اكتب / لإدراج صورة أو بيت شعر أو عنوان باب أو سطر الختام."
+        options:
+          format: markdown
+          media: default
+          path: ""
+          extensions: [jpg, jpeg, png, webp, gif]
+          maxsize: 5MB
+          rename: safe
+          snippets:
+            - label: بيت شعر
+              source: "> الشطر الأول / الشطر الثاني"
+            - label: عنوان باب
+              source: "## باب في …"
+            - label: سطر الختام
+              source: "^ وكتبه إبراهيم الفريح…"
