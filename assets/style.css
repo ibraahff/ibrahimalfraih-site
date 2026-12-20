@@ -752,3 +752,12 @@ html[lang="ar"] .pub-page .pub-head [dir="ltr"],html[lang="ar"] .pub-page .pub-b
 .sijill.contact + .section-head + .subscribe,.inner > .subscribe:not(.post-page .subscribe){margin-inline:0;text-align:start;border:0;padding-inline:0}
 .inner:not(.post-page) .subscribe{margin:1rem 0 0;padding:0;border:0;text-align:start}
 .inner:not(.post-page) .subscribe iframe{margin:0}
+.subscribe-form{display:flex;max-width:30rem;margin:0 auto;border:1px solid var(--ink)}
+.inner:not(.post-page) .subscribe-form{margin:0}
+.subscribe-form input{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:.65rem .9rem;border:0;background:var(--paper);color:var(--ink);text-align:right}
+.subscribe-form input::placeholder{color:var(--ink-soft);direction:rtl}
+.subscribe-form input:focus{outline:2px solid var(--rubric);outline-offset:-2px}
+.subscribe-form button{font:inherit;font-size:1.05rem;padding:.65rem 1.6rem;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+.subscribe-form button:hover{background:var(--rubric)}
+.subscribe .subscribe-alt{color:var(--ink-soft)}
+.post-page .subscribe{border-bottom:0;padding-bottom:0}

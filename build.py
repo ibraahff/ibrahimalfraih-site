@@ -93,7 +93,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220nl">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220sf">
 <script src="{base}assets/site.js?v=1220og" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
@@ -267,11 +267,15 @@ SUBSTACK = "https://ialfraih.substack.com"
 
 
 def subscribe_box(title="اشترك في النشرة"):
+    head = f"      <h2>{title}</h2>\n" if title else ""
     return f"""    <aside class="subscribe">
-      <h2>{title}</h2>
-      <p>تصلك الرسائل الجديدة وجديد الموقع في بريدك.</p>
-      <iframe src="{SUBSTACK}/embed" title="نموذج الاشتراك في النشرة البريدية" loading="lazy" scrolling="no"></iframe>
-      <p class="subscribe-alt"><a href="{SUBSTACK}" dir="ltr" lang="en">ialfraih.substack.com</a></p>
+{head}      <p>تصلك الرسائل الجديدة وجديد الموقع في بريدك.</p>
+      <form class="subscribe-form" action="{SUBSTACK}/api/v1/free?nojs=true" method="post" target="_blank">
+        <label class="visually-hidden" for="sub-email">بريدك الإلكتروني</label>
+        <input id="sub-email" type="email" name="email" required placeholder="اكتب بريدك" autocomplete="email" dir="ltr">
+        <button type="submit">اشترك</button>
+      </form>
+      <p class="subscribe-alt">بعد الضغط تُفتح صفحة النشرة لتأكيد الاشتراك.</p>
     </aside>"""
 
 
@@ -455,7 +459,7 @@ PAGES["contact"] = ("التواصل", "التواصـــل",
             ("Web of Science", '<a href="https://www.webofscience.com/wos/author/record/AFQ-8548-2022" dir="ltr" lang="en">' + icon("wos") + 'AFQ-8548-2022</a>'),
         ], "contact"),
         h2("النشرة البريدية", "النشـــرة البريدية"),
-        subscribe_box("").replace("<h2></h2>\n      ", ""),
+        subscribe_box(""),
         h2("نشرة ألسن", "نشـــرة ألسن"),
         '    <div class="newsletter">',
         '      <p class="nl-title">نشرة شبكة الدراسات الأدبية والثقافية العربية (ألسن)</p>',
