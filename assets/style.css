@@ -761,3 +761,15 @@ html[lang="ar"] .pub-page .pub-head [dir="ltr"],html[lang="ar"] .pub-page .pub-b
 .subscribe-form button:hover{background:var(--rubric)}
 .subscribe .subscribe-alt{color:var(--ink-soft)}
 .post-page .subscribe{border-bottom:0;padding-bottom:0}
+
+/* ── النشرة في أسفل الموقع ── */
+.colophon .foot-subscribe{grid-column:1/-1;justify-self:center;width:min(30rem,100%);margin:0 0 1.5rem;text-align:center}
+.colophon .foot-subscribe label{display:block;margin-bottom:.6rem;color:#ffffffd9}
+.colophon .foot-subscribe div{display:flex;border:1px solid #ffffff80}
+.colophon .foot-subscribe input{flex:1;min-width:0;font:inherit;padding:.6rem .9rem;border:0;background:transparent;color:#fff;text-align:start}
+html[lang="ar"] .colophon .foot-subscribe input{text-align:right}
+.colophon .foot-subscribe input::placeholder{color:#ffffff99}
+.colophon .foot-subscribe input:focus{outline:2px solid var(--touch-light);outline-offset:-2px}
+.colophon .foot-subscribe button{font:inherit;padding:.6rem 1.4rem;border:0;background:#fff;color:var(--dark);cursor:pointer}
+.colophon .foot-subscribe button:hover{background:var(--touch-light)}
+body:has(main .subscribe) .foot-subscribe{display:none}

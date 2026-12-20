@@ -310,3 +310,10 @@ document.addEventListener("click", function (ev) {
   q.addEventListener("input", function () { clearTimeout(timer); if (data) timer = setTimeout(run, 120); });
   q.focus();
 })();
+
+/* رسالة عربية حين يكون البريد فارغًا أو غير صحيح */
+document.querySelectorAll('input[type="email"][name="email"]').forEach(function (i) {
+  if (document.documentElement.lang !== "ar") return;
+  i.addEventListener("invalid", function () { i.setCustomValidity(i.value ? "اكتب بريدًا صحيحًا، مثل name@example.com" : "اكتب بريدك أولًا"); });
+  i.addEventListener("input", function () { i.setCustomValidity(""); });
+});

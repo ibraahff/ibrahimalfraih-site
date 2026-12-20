@@ -25,6 +25,10 @@ AR = lambda s: f'<span dir="rtl" lang="ar">{s}</span>'
 def footer(base):
     return f"""  <footer class="colophon">
     <img class="sig" src="{base}assets/img/signature-light.png?v=2" alt="Ibrahim Alfraih" width="246" height="59">
+    <form class="foot-subscribe" action="https://ialfraih.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+      <label for="foot-email">Subscribe to the newsletter (in Arabic)</label>
+      <div><input id="foot-email" type="email" name="email" required placeholder="Your email" autocomplete="email"><button type="submit">Subscribe</button></div>
+    </form>
     <span class="rights">© {ar.YEAR} Ibrahim Alfraih. All rights reserved.</span>
     <ul class="social">
 {ar.social_list()}
@@ -50,8 +54,8 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220sf">
-<script src="{base}assets/site.js?v=1220og" defer></script>
+<link rel="stylesheet" href="{base}assets/style.css?v=1220ft">
+<script src="{base}assets/site.js?v=1220ft" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
