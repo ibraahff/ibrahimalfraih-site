@@ -690,3 +690,7 @@ html[lang="en"] .post-card:hover .go .q-arrow { transform: scaleX(-1) translateX
 .newsletter .nl-title { font-family: var(--display); font-weight: 700; font-size: 1.2rem; margin: 0 0 0.4rem; }
 .newsletter .prose { margin-bottom: 0.8rem; }
 .newsletter .nl-link .ico { margin-inline-end: 0.5em; color: var(--rubric); }
+.post-page .post-img{margin:2rem auto;text-align:center}
+.post-page .post-img img,.post-page p img{max-width:100%;height:auto;border-radius:2px}
+.post-page ol,.post-page ul:not(.refs){padding-inline-start:1.5em;margin:1rem 0}
+.post-page em{font-style:italic}

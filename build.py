@@ -92,7 +92,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220sn">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220ed">
 <script src="{base}assets/site.js?v=1220d" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
@@ -616,8 +616,21 @@ def home():
 AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
 
+def _img_src(u):
+    u = u.strip().split(" ")[0].strip("<>")
+    if u.startswith(("http://", "https://", "/")):
+        return u
+    return "/assets/img/" + os.path.basename(u)
+
+
 def inline(s):
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", lambda m: f'<img src="{_img_src(m.group(2))}" alt="{m.group(1)}" loading="lazy">', s)
+    s = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)[^)]*\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\*\*(.+?)\*\*|__(.+?)__", lambda m: f"<strong>{m.group(1) or m.group(2)}</strong>", s)
+    s = re.sub(r"(?<!\*)\*(?![\s*])(.+?)(?<![\s*])\*(?!\*)|(?<![\w_])_(?![\s_])(.+?)(?<![\s_])_(?![\w_])", lambda m: f"<em>{m.group(1) or m.group(2)}</em>", s)
+    s = re.sub(r"~~(.+?)~~", r"<del>\1</del>", s)
+    s = re.sub(r"\\([\\`*_{}\[\]()#+\-.!>^%~|])", r"\1", s)
+    return s.replace("  \n", "<br>").replace("\\\n", "<br>")
 
 
 def plain(s):
@@ -633,18 +646,27 @@ def render_post(blocks):
             out.append('      <ul class="refs">\n' + "\n".join(f"        <li>{inline(r)}</li>" for r in refs) + "\n      </ul>")
             refs.clear()
     for b in blocks:
+        b = re.sub(r"^\\([>^%])", r"\1", b)  # المحرر قد يهرّب الرموز في أول السطر
+        if re.fullmatch(r"!\[[^\]]*\]\([^)]+\)", b):
+            close(); out.append(f'      <figure class="post-img">{inline(b)}</figure>'); continue
+        if re.match(r"[*+] ", b):
+            b = "- " + b[2:]
+        if b.startswith("- ") and "\n" in b:
+            close(); out.append("      <ul>" + "".join(f"<li>{inline(re.sub(r'^[-*+] ', '', l))}</li>" for l in b.split("\n") if l.strip()) + "</ul>"); continue
+        if re.match(r"\d+[.)] ", b):
+            close(); out.append("      <ol>" + "".join(f"<li>{inline(re.sub(r'^\d+[.)] ', '', l))}</li>" for l in b.split("\n") if l.strip()) + "</ol>"); continue
         if b.startswith("- "):
             refs.append(b[2:]); continue
         close()
         if b.startswith("### "):
-            out.append(f"      <h3>{b[4:]}</h3>")
+            out.append(f"      <h3>{inline(b[4:])}</h3>")
         elif b.startswith("## "):
-            out.append(f"      <h2>{b[3:]}</h2>")
+            out.append(f"      <h2>{inline(b[3:])}</h2>")
         elif b.startswith("> "):
             rows = []
             for line in b.split("\n"):
                 halves = [h.strip() for h in line.lstrip("> ").split(" / ")]
-                rows.append('<span class="bayt">' + "".join(f"<span>{h}</span>" for h in halves) + "</span>")
+                rows.append('<span class="bayt">' + "".join(f"<span>{inline(h)}</span>" for h in halves) + "</span>")
             out.append('      <p class="verse">' + "".join(rows) + "</p>")
         elif b.startswith("% "):
             out.append(f'      <p class="sub-title">{b[2:]}</p>')
