@@ -93,7 +93,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220og">
+<link rel="stylesheet" href="{base}assets/style.css?v=1220nl">
 <script src="{base}assets/site.js?v=1220og" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
@@ -260,6 +260,21 @@ INTERVIEWS = [
             ("كرسي الأدب السعودي أصدر أكثر من 100 كتاب ودراسة وترجمة", "حاوره علي القحطاني. الجزيرة الثقافية، يونيو 2024", None,
              "https://www.al-jazirah.com/2024/20240607/cm3.htm", '2024-06-07'),
 ]
+
+
+# نموذج الاشتراك في النشرة البريدية (Substack: ialfraih.substack.com)
+SUBSTACK = "https://ialfraih.substack.com"
+
+
+def subscribe_box(title="اشترك في النشرة"):
+    return f"""    <aside class="subscribe">
+      <h2>{title}</h2>
+      <p>تصلك الرسائل الجديدة وجديد الموقع في بريدك.</p>
+      <iframe src="{SUBSTACK}/embed" title="نموذج الاشتراك في النشرة البريدية" loading="lazy" scrolling="no"></iframe>
+      <p class="subscribe-alt"><a href="{SUBSTACK}" dir="ltr" lang="en">ialfraih.substack.com</a></p>
+    </aside>"""
+
+
 
 PAGES = {}
 
@@ -439,6 +454,8 @@ PAGES["contact"] = ("التواصل", "التواصـــل",
             ("ResearchGate", '<a href="https://www.researchgate.net/profile/Ibrahim-Alfraih-3" dir="ltr" lang="en">' + icon("researchgate") + 'ResearchGate</a>'),
             ("Web of Science", '<a href="https://www.webofscience.com/wos/author/record/AFQ-8548-2022" dir="ltr" lang="en">' + icon("wos") + 'AFQ-8548-2022</a>'),
         ], "contact"),
+        h2("النشرة البريدية", "النشـــرة البريدية"),
+        subscribe_box("").replace("<h2></h2>\n      ", ""),
         h2("نشرة ألسن", "نشـــرة ألسن"),
         '    <div class="newsletter">',
         '      <p class="nl-title">نشرة شبكة الدراسات الأدبية والثقافية العربية (ألسن)</p>',
@@ -820,6 +837,7 @@ def series_page():
 {items}
       </ol>
     </section>
+{subscribe_box()}
     <nav class="post-foot"><a href="../">العودة إلى المدونة{ARROW}</a></nav>"""
     return shell("../../", f'{SERIES["title"]} | إبراهيم الفريح', '<a class="logo" href="../../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../../assets/img/signature.png?v=2" alt="إبراهيم الفريح" width="267" height="64"></a>',
                  f'<ul class="sections">\n{nav}\n    </ul>', main, "inner post-page")
@@ -854,6 +872,7 @@ def post_page(x):
 {cover}    <article class="post">
 {body}
     </article>
+{subscribe_box()}
     <nav class="post-foot">{back}</nav>"""
     return shell("../../", f'{x["title"]} | إبراهيم الفريح', '<a class="logo" href="../../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../../assets/img/signature.png?v=2" alt="إبراهيم الفريح" width="267" height="64"></a>',
                  f'<ul class="sections">\n{nav}\n    </ul>', main, "inner post-page")
