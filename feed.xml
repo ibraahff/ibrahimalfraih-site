@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>مدونة إبراهيم الفريح</title>
+  <link>https://ibrahimalfraih.com/blog/</link>
+  <atom:link href="https://ibrahimalfraih.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>رسائل ومقالات ينشرها إبراهيم الفريح في موقعه</description>
+  <language>ar</language>
+  <item>
+    <title>إعلام الأنام بمساوئ القيام إلى الطعام</title>
+    <link>https://ibrahimalfraih.com/blog/ialam-alanam/</link>
+    <guid>https://ibrahimalfraih.com/blog/ialam-alanam/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <description>رسالة في ذمّ البوفيه وفساد مذهب أهله في الضيافة</description>
+  </item>
+</channel>
+</rss>

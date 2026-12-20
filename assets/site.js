@@ -253,3 +253,60 @@
   photo(items[0].dataset.photo);
   schedule();
 })();
+
+/* نسخ صيغة الاستشهاد */
+document.addEventListener("click", function (ev) {
+  var b = ev.target.closest && ev.target.closest(".cite-copy");
+  if (!b) return;
+  var src = b.previousElementSibling, t = src ? src.innerText.trim() : "";
+  var done = function () { var o = b.textContent; b.textContent = b.dataset.done || "✓"; setTimeout(function () { b.textContent = o; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
+  else { var r = document.createRange(); r.selectNodeContents(src); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); done(); } catch (e) {} }
+});
+
+/* البحث في الموقع */
+(function () {
+  var q = document.querySelector(".site-search input");
+  if (!q) return;
+  var list = document.querySelector(".search-results"), count = document.querySelector(".search-count"), data = null;
+  var norm = function (s) {
+    return (s || "").toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي")
+      .replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/[‑–—]/g, "-").normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  };
+  var esc = function (s) { return (s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var base = location.pathname.indexOf("/en/") === 0 ? "/" : "/";
+  function snippet(x, words) {
+    if (!x) return "";
+    var n = norm(x), i = n.indexOf(words[0]);
+    if (i < 0) return "";
+    var a = Math.max(0, i - 60), b = Math.min(x.length, i + 120);
+    return (a ? "…" : "") + x.slice(a, b) + (b < x.length ? "…" : "");
+  }
+  function run() {
+    var words = norm(q.value).split(/\s+/).filter(function (w) { return w.length > 1; });
+    history.replaceState(null, "", q.value ? "?q=" + encodeURIComponent(q.value) : location.pathname);
+    if (!words.length) { list.innerHTML = ""; count.textContent = ""; return; }
+    var hits = [];
+    data.forEach(function (e) {
+      var t = norm(e.t), all = t + " " + norm(e.s) + " " + norm(e.p) + " " + norm(e.x);
+      if (!words.every(function (w) { return all.indexOf(w) >= 0; })) return;
+      var score = words.reduce(function (s, w) { return s + (t.indexOf(w) >= 0 ? 3 : 0); }, 0);
+      hits.push([score, e]);
+    });
+    hits.sort(function (a, b) { return b[0] - a[0]; });
+    count.textContent = hits.length ? hits.length + " " + q.dataset.count : q.dataset.none;
+    list.innerHTML = hits.slice(0, 60).map(function (h) {
+      var e = h[1], u = /^(https?:|mailto:)/.test(e.u) ? e.u : base + e.u, sn = e.x ? snippet(e.x, words) : e.s;
+      return '<li><span class="where">' + esc(e.p) + '</span><a href="' + esc(u) + '">' + esc(e.t) + "</a>" + (sn ? '<span class="sub">' + esc(sn) + "</span>" : "") + "</li>";
+    }).join("");
+  }
+  fetch(q.dataset.index).then(function (r) { return r.json(); }).then(function (d) {
+    data = d;
+    var p = new URLSearchParams(location.search).get("q");
+    if (p) q.value = p;
+    run();
+  });
+  var timer;
+  q.addEventListener("input", function () { clearTimeout(timer); if (data) timer = setTimeout(run, 120); });
+  q.focus();
+})();

@@ -3,6 +3,7 @@
 التشغيل: python3 build.py
 المحتوى مأخوذ من سيرة الدكتور إبراهيم المحدثة (نوفمبر 2026) ومصادر مسجلة في sources.txt خارج المستودع."""
 import os
+import pubs
 import re, datetime
 YEAR = datetime.date.today().year
 
@@ -92,8 +93,8 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220ed">
-<script src="{base}assets/site.js?v=1220d" defer></script>
+<link rel="stylesheet" href="{base}assets/style.css?v=1220og">
+<script src="{base}assets/site.js?v=1220og" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -351,25 +352,11 @@ PAGES["research"] = ("كتب وأبحاث", "كتـــب وأبحاث",
              "كتاب جماعي في ثمانية فصول، كتب مقدمته العامة وفصلًا عن تحولات السينما السعودية المؤسسية"),
         '    </ul>',
         h2("فصول في كتب", "فصـــول في كتب"),
-        '    <ul class="books" dir="ltr" lang="en">',
-        '      <li class="book"><div class="cover"><img src="../assets/img/cover-arab-women-revolutionaries.jpg" alt="" loading="lazy"></div><div><span class="title">Troubling Gender in Contemporary Saudi Women’s Fiction: Ambiguity, Embodiment, and Resistance</span><span class="data">In Radical Voices of Change: Contemporary Arab Women Revolutionaries, edited by Raad Khair Allah, 2026</span></div></li>',
-        '      <li class="book"><div class="cover"><img src="../assets/img/cover-necessary-travel.jpg" alt="" loading="lazy"></div><div><span class="title">Blurring the Boundaries of History and Fiction: Re-imagining the Past and Re-defining the Present through the Lens of Saudi Women Novelists</span><span class="data">With Zahia Salhi. In Necessary Travel: New Area Studies and Canada in Comparative Perspective, edited by Susan Hodgett and Patrick James, 2018</span></div></li>',
-        '    </ul>',
+        pubs.pub_list(pubs.by_section("chapter"), "ar"),
         h2("أبحاث محكّمة بالإنجليزية", "أبحـــاث محكّمة بالإنجليزية"),
-        thabat([
-            ("Writing the Body: Gender and Identity in Rajaa Alem’s Khatam", "With Hessa Almufarih. Contemporary Women’s Writing, 2026", None,
-             "https://academic.oup.com/cww/article-abstract/doi/10.1093/cww/vpag007/8756884"),
-            ("Exploring the Metaphors of the Body in the Novels of Rajaa Alem: Special Focus on Khātam and Ḥubbā", "With Hessa Almufarih. British Journal of Middle Eastern Studies, 2024", None,
-             "https://www.tandfonline.com/doi/abs/10.1080/13530194.2023.2215186"),
-            ("Sexuality and the Politics of the Body in Zainab Hifni’s Features", "With Zahia Salhi. Journal of Gender Studies, 2022", None,
-             "https://www.tandfonline.com/doi/abs/10.1080/09589236.2020.1799766"),
-        ], ltr=True),
+        pubs.pub_list(pubs.by_section("article-en"), "ar"),
         h2("أبحاث محكّمة بالعربية", "أبحـــاث محكّمة بالعربية"),
-        thabat([
-            ("عصيّ على الترجمة: دراسة مقارنة لمناهج ترجمات المستعربين الإنجليزية لمقامات الحريري", "مجلة العلوم الإنسانية، جامعة حائل، العدد 21، المجلد الأول، مارس 2024، ص 193 إلى 204", None, None),
-            ("الذات المبدعة في مواجهة الجائحة: تجليات جائحة كورونا في نماذج روائية عربية", "حولية كلية اللغة العربية بجرجا، جامعة الأزهر، العدد 26، 2022", None, None),
-            ("مراجعة علمية لكتاب The Rise of the Arabic Book لبياتريس غروندلر", "المركز: مجلة الدراسات العربية، 2022، ص 250 إلى 256", None, None),
-        ]),
+        pubs.pub_list(pubs.by_section("article-ar"), "ar"),
         h2("قيد الإعداد", "قيـــد الإعداد"),
         thabat([
             ("كتابة الظل: المؤلف الخفي وصناعة الصوت في العصر الحديث", "تأليف", None, None),
@@ -721,6 +708,13 @@ else:
     blog_body = '    <p class="empty">لم تُنشر مقالات بعد.</p>'
 PAGES["blog"] = ("المدونة", "المدونـــة", "", blog_body)
 
+PAGES["search"] = ("بحث في الموقع", "بحـــث في الموقع", "",
+    '    <form class="site-search" role="search" onsubmit="return false">'
+    '<label for="q" class="visually-hidden">ابحث في الموقع</label>'
+    '<input id="q" type="search" placeholder="ابحث في المقالات والأبحاث والترجمات واللقاءات…" autocomplete="off" '
+    'data-index="index.json" data-none="لا نتائج. جرّب كلمة أخرى." data-count="نتيجة"></form>\n'
+    '    <p class="search-count" aria-live="polite"></p>\n    <ol class="search-results"></ol>')
+
 
 # أحدث الإضافات: تُجمع تلقائيًّا من المدونة والمقالات والحوارات والمشاركات، وتُرتَّب من الأحدث إلى الأقدم
 KIND_ONE = {"paper": "ورقة علمية", "lecture": "محاضرة", "panel": "جلسة حوارية", "chair": "إدارة ندوة", "media": "لقاء إعلامي"}
@@ -881,3 +875,55 @@ for slug, (title, kashida, lead, body) in PAGES.items():
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
         f.write(page(slug, title, kashida, lead, body))
     print("built", slug)
+
+
+# صفحة لكل بحث: وسوم Google Scholar وصيغ الاستشهاد (البيانات في pubs.py)
+def pub_page(p):
+    nav = "\n".join(f'      <li><a href="../../{s}/"' + (' aria-current="page"' if s == "research" else "") + f'>{n}</a></li>' for s, n in NAV)
+    html_ = shell("../../", f'{p["title"]} | إبراهيم الفريح', '<a class="logo" href="../../" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="../../assets/img/signature.png?v=2" alt="إبراهيم الفريح" width="267" height="64"></a>',
+                  f'<ul class="sections">\n{nav}\n      <li><a class="lang" href="../../en/research/{p["slug"]}/" lang="en" dir="ltr">English</a></li>\n    </ul>',
+                  pubs.item_main(p, "ar"), "inner pub-page")
+    if p["lang"] == "ar":
+        html_ = html_.replace("</title>", "</title>\n" + pubs.scholar_meta(p, f'{pubs.SITE}/research/{p["slug"]}/'), 1)
+    return html_
+
+
+for p in pubs.PUBS:
+    d = os.path.join(ROOT, "research", p["slug"])
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(pub_page(p))
+print("built", len(pubs.PUBS), "publication pages")
+
+
+# خلاصة RSS للمدونة
+def feed():
+    from email.utils import format_datetime
+    e = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    items = "".join(
+        f"""  <item>
+    <title>{e(x["title"])}</title>
+    <link>{pubs.SITE}/blog/{x["slug"]}/</link>
+    <guid>{pubs.SITE}/blog/{x["slug"]}/</guid>
+    <pubDate>{format_datetime(datetime.datetime.strptime(x["sort"], "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc))}</pubDate>
+    <description>{e(x["subtitle"] or x["excerpt"])}</description>
+  </item>
+""" for x in POSTS)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>مدونة إبراهيم الفريح</title>
+  <link>{pubs.SITE}/blog/</link>
+  <atom:link href="{pubs.SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>رسائل ومقالات ينشرها إبراهيم الفريح في موقعه</description>
+  <language>ar</language>
+{items}</channel>
+</rss>
+"""
+
+
+with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
+    f.write(feed())
+
+import seo
+seo.run(ROOT)

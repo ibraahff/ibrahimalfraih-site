@@ -8,6 +8,8 @@ on:
       - "assets/**"
       - "build.py"
       - "build_en.py"
+      - "pubs.py"
+      - "seo.py"
   workflow_dispatch:
 permissions:
   contents: write

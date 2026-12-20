@@ -3,6 +3,7 @@
 Arabic titles of talks and works are given in English translation; the translations are ours unless the work has a published English title."""
 import os
 import build as ar
+import pubs
 
 ROOT = ar.ROOT
 OUT = os.path.join(ROOT, "en")
@@ -49,8 +50,8 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220ed">
-<script src="{base}assets/site.js?v=1220d" defer></script>
+<link rel="stylesheet" href="{base}assets/style.css?v=1220og">
+<script src="{base}assets/site.js?v=1220og" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -282,25 +283,11 @@ PAGES["research"] = ("Publications",
         '<span class="note">A collective volume in eight chapters; he wrote its general introduction and a chapter on the institutional transformation of Saudi cinema</span></div></li>',
         '    </ul>',
         h2("Book chapters"),
-        '    <ul class="books" dir="ltr" lang="en">',
-        '      <li class="book"><div class="cover"><img src="../../assets/img/cover-arab-women-revolutionaries.jpg" alt="" loading="lazy"></div><div><span class="title">Troubling Gender in Contemporary Saudi Women’s Fiction: Ambiguity, Embodiment, and Resistance</span><span class="data">In Radical Voices of Change: Contemporary Arab Women Revolutionaries, edited by Raad Khair Allah, 2026</span></div></li>',
-        '      <li class="book"><div class="cover"><img src="../../assets/img/cover-necessary-travel.jpg" alt="" loading="lazy"></div><div><span class="title">Blurring the Boundaries of History and Fiction: Re-imagining the Past and Re-defining the Present through the Lens of Saudi Women Novelists</span><span class="data">With Zahia Salhi. In Necessary Travel: New Area Studies and Canada in Comparative Perspective, edited by Susan Hodgett and Patrick James, 2018</span></div></li>',
-        '    </ul>',
+        pubs.pub_list(pubs.by_section("chapter"), "en"),
         h2("Peer-reviewed articles in English"),
-        thabat([
-            ("Writing the Body: Gender and Identity in Rajaa Alem’s Khatam", "With Hessa Almufarih. Contemporary Women’s Writing, 2026", None,
-             "https://academic.oup.com/cww/article-abstract/doi/10.1093/cww/vpag007/8756884"),
-            ("Exploring the Metaphors of the Body in the Novels of Rajaa Alem: Special Focus on Khātam and Ḥubbā", "With Hessa Almufarih. British Journal of Middle Eastern Studies, 2024", None,
-             "https://www.tandfonline.com/doi/abs/10.1080/13530194.2023.2215186"),
-            ("Sexuality and the Politics of the Body in Zainab Hifni’s Features", "With Zahia Salhi. Journal of Gender Studies, 2022", None,
-             "https://www.tandfonline.com/doi/abs/10.1080/09589236.2020.1799766"),
-        ]),
+        pubs.pub_list(pubs.by_section("article-en"), "en"),
         h2("Peer-reviewed articles in Arabic"),
-        thabat([
-            ("Untranslatable: a comparative study of the approaches taken in Arabists’ English translations of al-Hariri’s Maqamat", "Journal of Human Sciences, University of Hail, issue 21, vol. 1, March 2024, pp. 193 to 204", None, None),
-            ("The creative self facing the pandemic: Covid-19 in a selection of Arabic novels", "Annals of the Faculty of Arabic Language in Girga, Al-Azhar University, issue 26, 2022", None, None),
-            ("Review of Beatrice Gruendler’s The Rise of the Arabic Book", "Al-Markaz: Majallat al-Dirasat al-Arabiyya, 2022, pp. 250 to 256", None, None),
-        ]),
+        pubs.pub_list(pubs.by_section("article-ar"), "en"),
         h2("In preparation"),
         thabat([
             ("Ghostwriting: The Hidden Author and the Making of Voice in the Modern Age", "Authored book, in Arabic", None, None),
@@ -398,6 +385,13 @@ if ar.POSTS:
 else:
     blog_body = '    <p class="empty">No essays have been published yet.</p>'
 PAGES["blog"] = ("Blog", "", blog_body)
+
+PAGES["search"] = ("Search", "",
+    '    <form class="site-search" role="search" onsubmit="return false">'
+    '<label for="q" class="visually-hidden">Search the site</label>'
+    '<input id="q" type="search" placeholder="Search essays, publications, translations and talks…" autocomplete="off" '
+    'data-index="index.json" data-none="No results. Try another word." data-count="results"></form>\n'
+    '    <p class="search-count" aria-live="polite"></p>\n    <ol class="search-results"></ol>')
 
 
 EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -507,3 +501,26 @@ for slug, (title, lead, body) in PAGES.items():
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
         f.write(page(slug, title, lead, body))
     print("built en", slug)
+
+
+# a page for each publication: Google Scholar tags and citation formats (data in pubs.py)
+def pub_page(p):
+    nav = "\n".join(f'      <li><a href="../../{s}/"' + (' aria-current="page"' if s == "research" else "") + f'>{n}</a></li>' for s, n in NAV)
+    html_ = shell("../../../", f'{p.get("en_title") or p["title"]} | Ibrahim Alfraih', LOGO.format(home="../../", base="../../../"),
+                  f'<ul class="sections">\n{nav}\n      <li><a class="lang" href="../../../research/{p["slug"]}/" lang="ar" dir="rtl">العربية</a></li>\n    </ul>',
+                  pubs.item_main(p, "en"), "inner pub-page", ar_href=f"../../../research/{p['slug']}/")
+    if p["lang"] == "en":
+        html_ = html_.replace("</title>", "</title>\n" + pubs.scholar_meta(p, f'{pubs.SITE}/en/research/{p["slug"]}/'), 1)
+    return html_
+
+
+for p in pubs.PUBS:
+    d = os.path.join(OUT, "research", p["slug"])
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(pub_page(p))
+print("built", len(pubs.PUBS), "en publication pages")
+
+
+import seo
+seo.run(ar.ROOT)
