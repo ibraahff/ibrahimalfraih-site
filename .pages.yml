@@ -1,0 +1,43 @@
+# إعداد محرر Pages CMS (https://app.pagescms.org) لكتابة تدوينات المدونة
+media:
+  input: assets/img
+  output: assets/img
+content:
+  - name: posts
+    label: المدونة
+    type: collection
+    path: posts
+    filename: "{fields.slug}.md"
+    exclude: [_template.md]
+    view:
+      fields: [title, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: العنوان
+        type: string
+        required: true
+      - name: subtitle
+        label: العنوان الفرعي
+        type: string
+      - name: series
+        label: السلسلة
+        type: string
+        description: "اختياري. لرسائل «العجب مما استحسنه العرب» اكتب: من سلسلة «العجب مما استحسنه العرب»، رسائل في غرائب العادات المستحدثة ومثالبها"
+      - name: slug
+        label: رابط التدوينة
+        type: string
+        required: true
+        description: "بحروف لاتينية صغيرة وشرطات، مثل **ialam-alanam**. يصير رابط التدوينة ibrahimalfraih.com/blog/الرابط"
+      - name: date
+        label: تاريخ النشر
+        type: date
+        required: true
+      - name: image
+        label: الصورة تحت العنوان الفرعي
+        type: image
+      - name: body
+        label: النص
+        type: rich-text

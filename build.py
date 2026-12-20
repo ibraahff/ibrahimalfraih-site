@@ -664,13 +664,26 @@ def load_posts():
     for name in sorted(os.listdir(folder)):
         if name.startswith("_") or not name.endswith(".md"):
             continue
-        head, _, text = open(os.path.join(folder, name), encoding="utf-8").read().partition("\n---\n")
-        meta = dict((k.strip(), v.strip()) for k, _, v in (line.partition(":") for line in head.splitlines() if ":" in line))
+        raw = open(os.path.join(folder, name), encoding="utf-8").read().replace("\r\n", "\n")
+        if raw.startswith("---\n"):  # رأس قياسي (كما يحفظه المحرر)
+            raw = raw[4:]
+        head, _, text = raw.partition("\n---\n")
+        meta = {}
+        for line in head.splitlines():
+            if ":" not in line or line.startswith((" ", "-", "#")):
+                continue
+            k, _, v = line.partition(":")
+            v = v.strip()
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                v = v[1:-1].replace("''", "'") if v[0] == "'" else v[1:-1].replace('\\"', '"')
+            meta[k.strip()] = v
+        meta["date"] = str(meta["date"])[:10]
+        meta["image"] = os.path.basename(meta.get("image", "") or "")
         y, m, d = meta["date"].split("-")
         paras = [x.strip() for x in text.split("\n\n") if x.strip()]
         first = plain(next(x for x in paras if not x.startswith(("#", ">", "-", "^", "%"))))
         excerpt = first if len(first) <= 190 else first[:190].rsplit(" ", 1)[0] + "…"
-        posts.append({"slug": name[:-3], "title": meta["title"], "subtitle": meta.get("subtitle", ""), "series": meta.get("series", ""), "image": meta.get("image", ""), "sort": meta["date"],
+        posts.append({"slug": meta.get("slug") or name[:-3], "title": meta["title"], "subtitle": meta.get("subtitle", ""), "series": meta.get("series", ""), "image": meta.get("image", ""), "sort": meta["date"],
                       "date": f"{int(d)} {AR_MONTHS[int(m) - 1]} {y}", "paras": paras, "excerpt": excerpt})
     return sorted(posts, key=lambda x: x["sort"], reverse=True)
 
