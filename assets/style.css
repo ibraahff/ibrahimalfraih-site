@@ -773,3 +773,5 @@ html[lang="ar"] .colophon .foot-subscribe input{text-align:right}
 .colophon .foot-subscribe button{font:inherit;padding:.6rem 1.4rem;border:0;background:#fff;color:var(--dark);cursor:pointer}
 .colophon .foot-subscribe button:hover{background:var(--touch-light)}
 body:has(main .subscribe) .foot-subscribe{display:none}
+.inner .newsletter p, .newsletter p.prose, .newsletter p{max-width:none !important}
+.newsletter{max-width:none}
