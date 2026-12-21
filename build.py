@@ -97,7 +97,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1221km">
+<link rel="stylesheet" href="{base}assets/style.css?v=1221lp">
 <script src="{base}assets/site.js?v=1220ft" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
@@ -183,6 +183,7 @@ PHOTOS = [
     ("kapsarc", "تكريم الفائزين بجائزة كابسارك للغة العربية، مسار الترجمة، ديسمبر 2025"),
     ("brussels", "ورقته في مؤتمر ESPRit عن الدوريات والعالم، بروكسل، سبتمبر 2026"),
     ("acla", "في مؤتمر الجمعية الأمريكية للأدب المقارن ACLA 2026، مونتريال، فبراير 2026"),
+    ("literary-partner", "محكّمًا في النسخة الخامسة من مبادرة «الشريك الأدبي»، مع د. عبداللطيف الواصل الرئيس التنفيذي لهيئة الأدب والنشر والترجمة، وأ. خالد البكر الرئيس التنفيذي لمركز برنامج جودة الحياة، وأ. خالد الصامطي مدير عام قطاع الأدب في الهيئة، يوليو 2026"),
     ("philosophy", "مع د. حمّو النقاري ود. عبدالرزاق بلعقروز، مؤتمر الرياض الدولي للفلسفة، ديسمبر 2025"),
     ("camels", "مؤتمر الإبل في الثقافة العربية، جامعة الملك سعود، يناير 2025"),
     ("kitab-munataf", "مع د. سعد البازعي ود. رضوان السيد بعد تسجيل حلقة من برنامج «كتاب ومنعطف»، أبريل 2025"),

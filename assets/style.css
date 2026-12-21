@@ -782,3 +782,4 @@ body:has(main .subscribe) .foot-subscribe{display:none}
 @media (max-width:40rem){.news ul{grid-template-columns:1fr;max-width:22rem}}
 .prints [data-pos="7"] { z-index: 0; transform: translate(1.6rem, 2.6rem) rotate(4deg); }
 .prints [data-pos="8"] { z-index: 0; transform: translate(-1.8rem, 2.8rem) rotate(-3deg); }
+.prints [data-pos="9"] { z-index: 0; transform: translate(1.4rem, 3rem) rotate(6deg); }

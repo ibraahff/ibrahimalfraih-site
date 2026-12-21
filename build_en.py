@@ -54,7 +54,7 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1221km">
+<link rel="stylesheet" href="{base}assets/style.css?v=1221lp">
 <script src="{base}assets/site.js?v=1220ft" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
@@ -117,6 +117,7 @@ PHOTOS = [
     ("kapsarc", "Winners of the KAPSARC Arabic Language Award, translation track, December 2025"),
     ("brussels", "Presenting at the ESPRit conference on periodicals and the world, Brussels, September 2026"),
     ("acla", "At the American Comparative Literature Association conference (ACLA 2026), Montréal, February 2026"),
+    ("literary-partner", "As a judge for the fifth edition of the Literary Partner initiative, with Dr. Abdullatif Al-Wasel, CEO of the Literature, Publishing and Translation Commission; Khalid Al-Bakr, CEO of the Quality of Life Program Center; and Khalid Al-Samti, Director General of the Commission’s Literature Sector, July 2026"),
     ("philosophy", "With Dr. Hammou Naqari and Dr. Abderrazak Belagrouz, Riyadh International Philosophy Conference, December 2025"),
     ("camels", "Conference on Camels in Arab Culture, King Saud University, January 2025"),
     ("kitab-munataf", "With Dr. Saad Al-Bazei and Dr. Ridwan al-Sayyid after recording an episode of Kitab wa Munataf, April 2025"),
