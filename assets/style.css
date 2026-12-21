@@ -780,3 +780,4 @@ body:has(main .subscribe) .foot-subscribe{display:none}
 .news li:nth-child(4) .print{transform:translateY(1.2rem) rotate(-2deg);z-index:1}
 @media (max-width:64rem){.news ul{grid-template-columns:repeat(2,1fr);gap:3rem 1.5rem;max-width:44rem;margin-inline:auto}}
 @media (max-width:40rem){.news ul{grid-template-columns:1fr;max-width:22rem}}
+.prints [data-pos="7"] { z-index: 0; transform: translate(1.6rem, 2.6rem) rotate(4deg); }
