@@ -775,3 +775,8 @@ html[lang="ar"] .colophon .foot-subscribe input{text-align:right}
 body:has(main .subscribe) .foot-subscribe{display:none}
 .inner .newsletter p, .newsletter p.prose, .newsletter p{max-width:none !important}
 .newsletter{max-width:none}
+/* آخر المشاركات: أربع بطاقات */
+.news ul{grid-template-columns:repeat(4,1fr);gap:0 1rem}
+.news li:nth-child(4) .print{transform:translateY(1.2rem) rotate(-2deg);z-index:1}
+@media (max-width:64rem){.news ul{grid-template-columns:repeat(2,1fr);gap:3rem 1.5rem;max-width:44rem;margin-inline:auto}}
+@media (max-width:40rem){.news ul{grid-template-columns:1fr;max-width:22rem}}

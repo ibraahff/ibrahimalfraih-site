@@ -97,7 +97,7 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220nw">
+<link rel="stylesheet" href="{base}assets/style.css?v=1221ac">
 <script src="{base}assets/site.js?v=1220ft" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
@@ -565,6 +565,7 @@ def home():
         note("articles", "ح", "articles/", "مقالات وحوارات", "مقالات وحوارات صحفية."),
     ])
     news = [("brussels", "سبتمبر 2026", "ورقة في مؤتمر ESPRit عن الدوريات والعالم، بروكسل"),
+            ("acla", "فبراير 2026", "في مؤتمر الجمعية الأمريكية للأدب المقارن ACLA 2026، مونتريال"),
             ("kapsarc", "ديسمبر 2025", "المرتبة الأولى في جائزة كابسارك للغة العربية، مسار الترجمة"),
             ("philosophy", "ديسمبر 2025", "مؤتمر الرياض الدولي للفلسفة")]
     cards = "\n".join(

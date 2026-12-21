@@ -54,7 +54,7 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1220nw">
+<link rel="stylesheet" href="{base}assets/style.css?v=1221ac">
 <script src="{base}assets/site.js?v=1220ft" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
@@ -435,6 +435,7 @@ def home():
             + ". He " + lem("talks/", "speaks") + " at conferences and seminars, and his "
             + lem("articles/", "essays and interviews") + " appear in the press.")
     news = [("brussels", "September 2026", "Paper at the ESPRit conference on periodicals and the world, Brussels"),
+            ("acla", "February 2026", "At the American Comparative Literature Association (ACLA 2026), Montréal"),
             ("kapsarc", "December 2025", "First place, KAPSARC Arabic Language Award, translation track"),
             ("philosophy", "December 2025", "Riyadh International Philosophy Conference")]
     cards = "\n".join(
