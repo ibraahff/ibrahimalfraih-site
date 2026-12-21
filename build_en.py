@@ -54,8 +54,8 @@ def shell(base, title, head_right, head_left, main, main_class="", body_class=""
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1221lp">
-<script src="{base}assets/site.js?v=1220ft" defer></script>
+<link rel="stylesheet" href="{base}assets/style.css?v=1221ns">
+<script src="{base}assets/site.js?v=1221ns" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -438,9 +438,13 @@ def home():
             + ". He " + lem("talks/", "speaks") + " at conferences and seminars, and his "
             + lem("articles/", "essays and interviews") + " appear in the press.")
     news = [("brussels", "September 2026", "Paper at the ESPRit conference on periodicals and the world, Brussels"),
+            ("literary-partner", "July 2026", "Judge, fifth edition of the Literary Partner initiative"),
             ("acla", "February 2026", "At the American Comparative Literature Association (ACLA 2026), Montréal"),
             ("kapsarc", "December 2025", "First place, KAPSARC Arabic Language Award, translation track"),
-            ("philosophy", "December 2025", "Riyadh International Philosophy Conference")]
+            ("philosophy", "December 2025", "Riyadh International Philosophy Conference"),
+            ("bookfair", "October 2025", "Riyadh International Book Fair"),
+            ("kitab-munataf", "April 2025", "Guest on Kitab wa Munataf with Dr. Saad Al-Bazei and Dr. Ridwan al-Sayyid"),
+            ("camels", "January 2025", "Conference on Camels in Arab Culture, King Saud University")]
     cards = "\n".join(
         f'        <li><a class="print" href="talks/"><img src="../assets/img/{n}.jpg" alt="" loading="lazy"><span class="date">{d}</span><span class="title">{x}</span></a></li>'
         for n, d, x in news)
@@ -490,9 +494,13 @@ def home():
 
     <section class="news">
       <h2>Recent talks</h2>
-      <ul>
+      <div class="news-strip" data-auto="5">
+        <button type="button" class="news-nav prev" aria-label="Previous">←</button>
+        <ul>
 {cards}
-      </ul>
+        </ul>
+        <button type="button" class="news-nav next" aria-label="Next">→</button>
+      </div>
       <p class="more"><a href="talks/">All talks and recorded interviews</a></p>
     </section>"""
     return shell("../", "Ibrahim Alfraih", LOGO.format(home="./", base="../"),

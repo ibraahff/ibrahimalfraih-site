@@ -97,8 +97,8 @@ def shell(base, title, head_right, head_left, main, main_class="", before="", bo
 <link rel="icon" type="image/png" sizes="16x16" href="{base}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{base}assets/fonts.css">
-<link rel="stylesheet" href="{base}assets/style.css?v=1221lp">
-<script src="{base}assets/site.js?v=1220ft" defer></script>
+<link rel="stylesheet" href="{base}assets/style.css?v=1221ns">
+<script src="{base}assets/site.js?v=1221ns" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4fe59d3-a80c-4d97-a36a-3ac11690a0ce"></script>
 </head>
 <body{(' class="' + body_class + '"') if body_class else ""}>
@@ -568,9 +568,13 @@ def home():
         note("articles", "ح", "articles/", "مقالات وحوارات", "مقالات وحوارات صحفية."),
     ])
     news = [("brussels", "سبتمبر 2026", "ورقة في مؤتمر ESPRit عن الدوريات والعالم، بروكسل"),
+            ("literary-partner", "يوليو 2026", "محكّمًا في النسخة الخامسة من مبادرة «الشريك الأدبي»"),
             ("acla", "فبراير 2026", "في مؤتمر الجمعية الأمريكية للأدب المقارن ACLA 2026، مونتريال"),
             ("kapsarc", "ديسمبر 2025", "المرتبة الأولى في جائزة كابسارك للغة العربية، مسار الترجمة"),
-            ("philosophy", "ديسمبر 2025", "مؤتمر الرياض الدولي للفلسفة")]
+            ("philosophy", "ديسمبر 2025", "مؤتمر الرياض الدولي للفلسفة"),
+            ("bookfair", "أكتوبر 2025", "معرض الرياض الدولي للكتاب"),
+            ("kitab-munataf", "أبريل 2025", "ضيفًا في برنامج «كتاب ومنعطف» مع د. سعد البازعي ود. رضوان السيد"),
+            ("camels", "يناير 2025", "مؤتمر الإبل في الثقافة العربية، جامعة الملك سعود")]
     cards = "\n".join(
         f'        <li><a class="print" href="talks/"><img src="assets/img/{n}.jpg" alt="" loading="lazy"><span class="date">{d}</span><span class="title">{x}</span></a></li>'
         for n, d, x in news)
@@ -620,9 +624,13 @@ def home():
 
     <section class="news">
       <h2 aria-label="آخر المشاركات">آخـــر المشاركات</h2>
-      <ul>
+      <div class="news-strip" data-auto="5">
+        <button type="button" class="news-nav prev" aria-label="السابق">→</button>
+        <ul>
 {cards}
-      </ul>
+        </ul>
+        <button type="button" class="news-nav next" aria-label="التالي">←</button>
+      </div>
       <p class="more"><a href="talks/">كل المشاركات واللقاءات المصورة</a></p>
     </section>"""
     return shell("", "إبراهيم الفريح", '<a class="logo" href="./" aria-label="إبراهيم الفريح، الصفحة الرئيسة"><img src="assets/img/signature.png?v=2" alt="إبراهيم الفريح" width="267" height="64"></a>',

@@ -783,3 +783,20 @@ body:has(main .subscribe) .foot-subscribe{display:none}
 .prints [data-pos="7"] { z-index: 0; transform: translate(1.6rem, 2.6rem) rotate(4deg); }
 .prints [data-pos="8"] { z-index: 0; transform: translate(-1.8rem, 2.8rem) rotate(-3deg); }
 .prints [data-pos="9"] { z-index: 0; transform: translate(1.4rem, 3rem) rotate(6deg); }
+
+/* آخر المشاركات: شريط متحرك */
+.news-strip{position:relative}
+.news .news-strip ul{display:flex;grid-template-columns:none;gap:1.6rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2.5rem 1rem 3rem;margin:0;max-width:none}
+.news .news-strip ul::-webkit-scrollbar{display:none}
+.news .news-strip li{flex:0 0 calc((100% - 3*1.6rem)/4);scroll-snap-align:start}
+.news .news-strip li:nth-child(odd) .print{transform:rotate(2.5deg)}
+.news .news-strip li:nth-child(even) .print{transform:translateY(1.2rem) rotate(-2.5deg)}
+.news .news-strip li:nth-child(3n) .print{transform:rotate(3.5deg) translateY(.4rem)}
+.news .news-strip li .print:hover,.news .news-strip li .print:focus-visible{transform:translateY(-0.6rem) rotate(0) scale(1.04);z-index:3}
+.news-nav{position:absolute;top:42%;z-index:5;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
+.news-nav:hover{background:var(--ink);color:var(--paper)}
+.news-nav.prev{inset-inline-start:-1.2rem}
+.news-nav.next{inset-inline-end:-1.2rem}
+.news-nav[disabled]{opacity:.25;cursor:default}
+@media (max-width:64rem){.news .news-strip li{flex-basis:calc((100% - 1.6rem)/2)}.news .news-strip ul{max-width:none}}
+@media (max-width:40rem){.news .news-strip li{flex-basis:78%}.news-nav{display:none}}

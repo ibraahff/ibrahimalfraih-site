@@ -317,3 +317,31 @@ document.querySelectorAll('input[type="email"][name="email"]').forEach(function 
   i.addEventListener("invalid", function () { i.setCustomValidity(i.value ? "اكتب بريدًا صحيحًا، مثل name@example.com" : "اكتب بريدك أولًا"); });
   i.addEventListener("input", function () { i.setCustomValidity(""); });
 });
+
+/* آخر المشاركات: شريط يتحرك وحده ويتوقف عند المرور أو اللمس */
+(function () {
+  document.querySelectorAll(".news-strip").forEach(function (strip) {
+    var ul = strip.querySelector("ul"), prev = strip.querySelector(".prev"), next = strip.querySelector(".next");
+    var rtl = getComputedStyle(ul).direction === "rtl", sign = rtl ? -1 : 1;
+    var step = function () { var li = ul.querySelector("li"); return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(ul).columnGap || 0) : ul.clientWidth; };
+    var pos = function () { return Math.abs(ul.scrollLeft); };
+    var max = function () { return ul.scrollWidth - ul.clientWidth - 2; };
+    var update = function () { if (prev) prev.disabled = pos() <= 2; if (next) next.disabled = pos() >= max(); };
+    var go = function (d) { ul.scrollBy({ left: sign * d * step(), behavior: "smooth" }); };
+    if (prev) prev.addEventListener("click", function () { go(-1); stop(); });
+    if (next) next.addEventListener("click", function () { go(1); stop(); });
+    ul.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
+    update();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var secs = parseFloat(strip.dataset.auto || 0), timer = null, paused = false;
+    function tick() { if (paused || document.hidden) return; if (pos() >= max()) ul.scrollTo({ left: 0, behavior: "smooth" }); else go(1); }
+    function start() { if (!reduce && secs && !timer) timer = setInterval(tick, secs * 1000); }
+    function stop() { clearInterval(timer); timer = null; paused = true; setTimeout(function () { paused = false; start(); }, 12000); }
+    strip.addEventListener("mouseenter", function () { paused = true; });
+    strip.addEventListener("mouseleave", function () { paused = false; });
+    strip.addEventListener("focusin", function () { paused = true; });
+    strip.addEventListener("focusout", function () { paused = false; });
+    ul.addEventListener("touchstart", stop, { passive: true });
+    start();
+  });
+})();
