@@ -5,6 +5,7 @@
 import os
 import pubs
 import re, datetime
+import html as _h
 YEAR = datetime.date.today().year
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -648,6 +649,33 @@ def _img_src(u):
     return "/assets/img/" + os.path.basename(u)
 
 
+def _img_ratio(src):
+    """نسبة عرض الصورة إلى ارتفاعها (JPEG أو PNG)، لتتساوى ارتفاعات الصور في الصف الواحد."""
+    try:
+        data = open(os.path.join(ROOT, src.lstrip("/")), "rb").read()
+        if data[:8] == b"\x89PNG\r\n\x1a\n":
+            return int.from_bytes(data[16:20], "big") / int.from_bytes(data[20:24], "big")
+        i = 2
+        while i < len(data) - 9:
+            if data[i + 1] in (0xC0, 0xC1, 0xC2):
+                return int.from_bytes(data[i + 7:i + 9], "big") / int.from_bytes(data[i + 5:i + 7], "big")
+            i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    except (OSError, ZeroDivisionError):
+        pass
+    return 1
+
+
+def post_figure(imgs):
+    cap = imgs[0][0].strip()
+    tags = []
+    for _, u in imgs:
+        src = _img_src(u)
+        flex = f' style="flex:{_img_ratio(src):.3f} 1 0"' if len(imgs) > 1 else ""
+        tags.append(f'<img src="{src}" alt="{_h.escape(cap, quote=True)}" loading="lazy"{flex}>')
+    body = f'<div class="post-row">{"".join(tags)}</div>' if len(imgs) > 1 else tags[0]
+    return f'<figure class="post-img">{body}' + (f"<figcaption>{_h.escape(cap)}</figcaption>" if cap else "") + "</figure>"
+
+
 def inline(s):
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", lambda m: f'<img src="{_img_src(m.group(2))}" alt="{m.group(1)}" loading="lazy">', s)
     s = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)[^)]*\)", r'<a href="\2">\1</a>', s)
@@ -672,8 +700,8 @@ def render_post(blocks):
             refs.clear()
     for b in blocks:
         b = re.sub(r"^\\([>^%])", r"\1", b)  # المحرر قد يهرّب الرموز في أول السطر
-        if re.fullmatch(r"!\[[^\]]*\]\([^)]+\)", b):
-            close(); out.append(f'      <figure class="post-img">{inline(b)}</figure>'); continue
+        if re.fullmatch(r"(!\[[^\]]*\]\([^)]+\)\s*)+", b):  # صورة أو صف صور، ونص الأولى تعليق يظهر تحتها
+            close(); out.append("      " + post_figure(re.findall(r"!\[([^\]]*)\]\(([^)]+)\)", b))); continue
         if re.match(r"[*+] ", b):
             b = "- " + b[2:]
         if b.startswith("- ") and "\n" in b:

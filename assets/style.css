@@ -693,6 +693,9 @@ html[lang="en"] .post-card:hover .go .q-arrow { transform: scaleX(-1) translateX
 .post-page .post-img{margin:2rem auto;text-align:center}
 .post-page .post-img img,.post-page p img{max-width:100%;height:auto;border-radius:2px}
 .post-page ol,.post-page ul:not(.refs){padding-inline-start:1.5em;margin:1rem 0}
+.post-page .post-row{display:flex;gap:.7rem;align-items:flex-start}
+.post-page .post-row img{min-width:0;width:0}
+.post-page .post-img figcaption{font-size:.72em;color:var(--ink-soft);line-height:1.8;padding-top:.5rem}
 .post-page em{font-style:italic}
 
 /* ── زر الاستشهاد ── */
