@@ -649,20 +649,20 @@ def _img_src(u):
     return "/assets/img/" + os.path.basename(u)
 
 
-def _img_ratio(src):
-    """نسبة عرض الصورة إلى ارتفاعها (JPEG أو PNG)، لتتساوى ارتفاعات الصور في الصف الواحد."""
+def _img_size(src):
+    """عرض الصورة وارتفاعها (JPEG أو PNG)."""
     try:
         data = open(os.path.join(ROOT, src.lstrip("/")), "rb").read()
         if data[:8] == b"\x89PNG\r\n\x1a\n":
-            return int.from_bytes(data[16:20], "big") / int.from_bytes(data[20:24], "big")
+            return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
         i = 2
         while i < len(data) - 9:
             if data[i + 1] in (0xC0, 0xC1, 0xC2):
-                return int.from_bytes(data[i + 7:i + 9], "big") / int.from_bytes(data[i + 5:i + 7], "big")
+                return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
             i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
-    except (OSError, ZeroDivisionError):
+    except OSError:
         pass
-    return 1
+    return 1, 1
 
 
 def post_figure(imgs):
@@ -670,7 +670,8 @@ def post_figure(imgs):
     tags = []
     for _, u in imgs:
         src = _img_src(u)
-        flex = f' style="flex:{_img_ratio(src):.3f} 1 0"' if len(imgs) > 1 else ""
+        w, h = _img_size(src)
+        flex = f' style="flex:{w / h:.3f} 1 0"' if len(imgs) > 1 else ""  # لتتساوى ارتفاعات صور الصف
         tags.append(f'<img src="{src}" alt="{_h.escape(cap, quote=True)}" loading="lazy"{flex}>')
     body = f'<div class="post-row">{"".join(tags)}</div>' if len(imgs) > 1 else tags[0]
     return f'<figure class="post-img">{body}' + (f"<figcaption>{_h.escape(cap)}</figcaption>" if cap else "") + "</figure>"
@@ -907,7 +908,9 @@ def post_page(x):
     if ser_text and SERIES["key"] in ser_text:
         ser_text = f'<a href="../{SERIES["slug"]}/">{ser_text}</a>'
     ser = f'\n      <p class="post-series">{ser_text}</p>' if x["series"] else ""
-    cover = (f'    <figure class="post-cover"><img src="../../assets/img/{x["image"]}" alt="" loading="eager"></figure>\n'
+    cw = _img_size("assets/img/" + x["image"])[0] if x.get("image") else 0
+    small = f' style="width:{cw}px;max-width:100%;margin-inline:auto;box-shadow:none"' if 1 < cw < 500 else ""  # الصورة الصغيرة بحجمها، لا تُمطّ
+    cover = (f'    <figure class="post-cover"><img src="../../assets/img/{x["image"]}" alt="" loading="eager"{small}></figure>\n'
              if x.get("image") else "")
     if x["series"] and SERIES["key"] in x["series"]:
         back = f'<a href="../{SERIES["slug"]}/">رسائل «{SERIES["title"]}»{ARROW}</a><a href="../">المدونة{ARROW}</a>'
