@@ -808,3 +808,9 @@ body:has(main .subscribe) .foot-subscribe{display:none}
 .post-page .post .pull { float: left; width: 38%; box-sizing: border-box; margin: .5em 1.6em .8em 0; padding: .1em 1em .1em 0; border-right: 3px solid var(--touch-light); font-family: var(--display); font-weight: 700; font-size: 1.12em; line-height: 1.8; color: var(--rubric); text-align: right; text-wrap: pretty; }
 .post-page .post :is(h2, h3, figure, .verse, .signoff, ol, ul) { clear: both; }
 @media (max-width: 640px) { .post-page .post .pull { float: none; width: auto; margin: 1.6em 0; } }
+/* والشاشة العريضة تتسع لها في الهامش خارج النص */
+@media (min-width: 1240px) {
+  .post-page .post { position: relative; }
+  .post-page .post .pull { --side: min(14.5rem, calc((100vw - 48rem) / 2 - 4.2rem)); float: none; position: absolute; left: calc(-1 * var(--side) - 2.2rem); width: var(--side); margin: .6em 0 0; padding: .7em 0 0; border-right: 0; border-top: 3px solid var(--touch-light); font-weight: 500; font-size: .92em; line-height: 1.85; }
+}
+@media (min-width: 1240px) and (max-width: 1380px) { .post-page .post .pull { font-size: .76em; line-height: 1.8; } }
