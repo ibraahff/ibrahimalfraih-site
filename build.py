@@ -692,7 +692,7 @@ def plain(s):
 
 
 def render_post(blocks):
-    """فقرات المقالة: ## باب، ### عنوان فرعي، > بيت شعر (الشطران بينهما /)، - مرجع، ^ خاتمة صغيرة."""
+    """فقرات المقالة: ## باب، ### عنوان فرعي، > بيت شعر (الشطران بينهما /)، >> عبارة مُبرَزة، - مرجع، ^ خاتمة صغيرة."""
     out, refs = [], []
 
     def close():
@@ -722,6 +722,8 @@ def render_post(blocks):
                 halves = [h.strip() for h in line.lstrip("> ").split(" / ")]
                 rows.append('<span class="bayt">' + "".join(f"<span>{inline(h)}</span>" for h in halves) + "</span>")
             out.append('      <p class="verse">' + "".join(rows) + "</p>")
+        elif b.startswith(">> "):  # عبارة مُبرَزة
+            out.append(f'      <p class="pull">{inline(b[3:])}</p>')
         elif b.startswith("% "):
             out.append(f'      <p class="sub-title">{b[2:]}</p>')
         elif b.startswith("^ "):

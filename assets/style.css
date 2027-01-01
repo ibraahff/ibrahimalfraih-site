@@ -803,3 +803,6 @@ body:has(main .subscribe) .foot-subscribe{display:none}
 .news-nav[disabled]{opacity:.25;cursor:default}
 @media (max-width:64rem){.news .news-strip li{flex-basis:calc((100% - 1.6rem)/2)}.news .news-strip ul{max-width:none}}
 @media (max-width:40rem){.news .news-strip li{flex-basis:78%}.news-nav{display:none}}
+
+/* العبارة المُبرَزة: سطر يبدأ بـ >> في ملف المقالة */
+.post-page .post .pull { margin: 2.2em auto; padding: 1.1em .4em 1.2em; max-width: 30em; border-block: 1px solid var(--touch-light); text-align: center; text-wrap: balance; font-family: var(--display); font-weight: 700; font-size: 1.22em; line-height: 1.85; color: var(--rubric); }
