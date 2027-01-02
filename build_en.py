@@ -287,7 +287,7 @@ PAGES["research"] = ("Publications",
         h2("Books"),
         '    <ul class="books">',
         '      <li class="book"><div class="cover"><img src="../../assets/img/cover-saudi-cinema.jpg" alt="Cover of Saudi Cinema: Contexts and Modes" loading="lazy"></div>'
-        '<div><span class="title">Saudi Cinema: Contexts and Modes</span><span class="data">Editor. King Saud University Press, in Arabic: ' + AR("السينما السعودية: السياقات والأنماط") + '</span>'
+        '<div><span class="title"><a href="https://saudi-literature.com/cinema/p937888620">Saudi Cinema: Contexts and Modes</a></span><span class="data">Editor. King Saud University Press, in Arabic: ' + AR("السينما السعودية: السياقات والأنماط") + '</span>'
         '<span class="note">A collective volume in eight chapters; he wrote its general introduction and a chapter on the institutional transformation of Saudi cinema</span></div></li>',
         '    </ul>',
         h2("Book chapters"),

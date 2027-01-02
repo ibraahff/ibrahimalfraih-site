@@ -166,10 +166,11 @@ def figure(base, name, caption, cls=""):
             f'<img src="{base}assets/img/{name}.jpg" alt="{caption}" loading="lazy"></button><figcaption>{caption}</figcaption></figure>')
 
 
-def book(base, img, title, data, note=None):
+def book(base, img, title, data, note=None, url=None):
     n = f'<span class="note">{note}</span>' if note else ""
+    t = f'<a href="{url}">{title}</a>' if url else title
     return (f'      <li class="book"><div class="cover"><img src="{base}assets/img/{img}.jpg" alt="غلاف كتاب {title}" loading="lazy"></div>'
-            f'<div><span class="title">{title}</span><span class="data">{data}</span>{n}</div></li>')
+            f'<div><span class="title">{t}</span><span class="data">{data}</span>{n}</div></li>')
 
 
 def video(vid, title, source):
@@ -377,7 +378,8 @@ PAGES["research"] = ("كتب وأبحاث", "كتـــب وأبحاث",
         h2("كتب", "كتـــب"),
         '    <ul class="books">',
         book("../", "cover-saudi-cinema", "السينما السعودية: السياقات والأنماط", "تحرير. دار جامعة الملك سعود للنشر",
-             "كتاب جماعي في ثمانية فصول، كتب مقدمته العامة وفصلًا عن تحولات السينما السعودية المؤسسية"),
+             "كتاب جماعي في ثمانية فصول، كتب مقدمته العامة وفصلًا عن تحولات السينما السعودية المؤسسية",
+             url="https://saudi-literature.com/cinema/p937888620"),
         '    </ul>',
         h2("فصول في كتب", "فصـــول في كتب"),
         pubs.pub_list(pubs.by_section("chapter"), "ar"),
