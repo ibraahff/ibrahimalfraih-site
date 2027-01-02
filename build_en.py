@@ -175,6 +175,7 @@ KINDS = [("all", "All"), ("paper", "Papers"), ("lecture", "Lectures"), ("panel",
 
 # (title, data, note, href, publication date for ordering)
 ARTICLES = [
+            (AR("حين تُتيح الجامعة العالم لطلابها"), "When the university opens the world to its students. Makkah newspaper, 31 December 2026, in Arabic", None, "https://www.makkahnews.sa/5534884.html", '2026-12-31'),
             ("After Eighteen Novels: The Long Silence of Rabee Jaber", "ArabLit, December 2026", None,
              "https://arablit.org/2026/12/16/after-eighteen-novels-the-long-silence-of-rabee-jaber/", '2026-12-16'),
             (AR("أن تعود المدينة إلى الإنسان: جائزة الأمير عبدالعزيز بن عياف مدخلًا إلى سؤال الأنسنة والعلوم الإنسانية (2-2)"), "When the city returns to people: the Prince Abdulaziz bin Ayyaf Award as a way into humanization and the humanities, part 2. Al-Jazirah, 11 December 2026, in Arabic", None, "https://www.al-jazirah.com/2026/20261211/ph1.htm", '2026-12-11'),

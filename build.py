@@ -245,6 +245,7 @@ KINDS = [("all", "الكل"), ("paper", "أوراق علمية"), ("lecture", "�
 
 # المقالات والحوارات: (العنوان، البيانات، ملاحظة، الرابط، تاريخ النشر للترتيب)
 ARTICLES = [
+            ("حين تُتيح الجامعة العالم لطلابها", "صحيفة مكة، 31 ديسمبر 2026", None, "https://www.makkahnews.sa/5534884.html", '2026-12-31'),
             ('<span dir="ltr" lang="en">After Eighteen Novels: The Long Silence of Rabee Jaber</span>', "ArabLit، ديسمبر 2026، بالإنجليزية", None,
              "https://arablit.org/2026/12/16/after-eighteen-novels-the-long-silence-of-rabee-jaber/", '2026-12-16'),
             ("أن تعود المدينة إلى الإنسان: جائزة الأمير عبدالعزيز بن عياف مدخلًا إلى سؤال الأنسنة والعلوم الإنسانية (2-2)", "صحيفة الجزيرة، 11 ديسمبر 2026", None, "https://www.al-jazirah.com/2026/20261211/ph1.htm", '2026-12-11'),
